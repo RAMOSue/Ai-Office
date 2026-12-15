@@ -1,0 +1,52 @@
+$ claude -p "Make a 20 second UGC reel for Supplend about the pen" --tools Read,Glob,Grep,Skill
+Wed Dec  9 03:57:16 TST 2026
+## Step 0: Capability check
+
+**Blockers first**
+- **Real presenter:** I can't film one. An AI person or voice can't pose as a customer, pedicurist or doctor. If no real person is available, we can do hands-and-pen POV with a voiceover that doesn't claim personal experience.
+- **Claims:** none are approved yet in Supplend's `claims.md`, including the root story, ingredients and guarantee. Every claim needs a human OK on the exact Dutch wording, and Carlos decides on claims.
+- **This chat:** I can only read files right now. I need write and command access to make the job folder and the edit.
+
+| Part | Who does it |
+|---|---|
+| Concepts, script, claims list, shot list | Me, by hand (those skills aren't built yet) |
+| Rough cut, captions, simple motion graphics | Me in KapeCut, once I have access |
+| CapCut edit pack | Me, by hand (that tool isn't built yet) |
+| Filming, color grading, VFX | You or a creator; I can guide |
+| AI stills, video and voice | Higgsfield and ElevenLabs, only after you OK the exact quote |
+| Dutch check | A native speaker |
+| Final QA | The Reviewer isn't built, so this will be "not independently reviewed" |
+
+AI-made people, voices or realistic scenes may need an AI label.
+
+## Step 1: Brief
+
+| Field | Filled in |
+|---|---|
+| Client, product | Supplend, Nagelverzorgingspen (nail care pen), **Pen 2.0 only** |
+| Job | New UGC ad, 20 seconds |
+| Platform, ratios | Meta, 9:16 and 4:5 |
+| Audience | Over 45 with kalknagels (thick, yellowed nails), in the Netherlands and Belgium |
+| Language, mood | Everyday Dutch; calm, warm, serious |
+| Must show | Nail on the first frame, pen clicked and brushed on the nail (optional in a Trigger ad), no shot over 3 seconds |
+| Credits OK'd | 0 |
+
+**Length:** Supplend's usual lengths are 15, 30 or 60 seconds. I'll follow your 20 unless you change it.
+
+**I need from you:**
+1. **Do you have references?** Links, files or "none".
+2. **Edit path?** **A** KapeCut: I edit, you circle notes and paste them back. **B** CapCut: I make an edit pack, you edit.
+3. **Who is on camera or speaking?** A real customer, a creator, hands only, or nobody yet?
+4. **What Pen 2.0 and nail footage do you have?** Include anything in the Drive b-roll library.
+5. **Is there a brief or concept number from Carlos or Thomas?** If so, paste it and I'll follow it.
+6. **What is the goal, and which landing page?** I suggest Evaluation (showing proof through a pen demo). The product page did worst in the audit, so a page that matches the ad is better.
+7. **How many versions, and what is the deadline?** I suggest 2 versions with different hooks.
+
+I haven't looked through old project clips or rechecked prices on the site.
+
+```
+Done: capability check, brief draft
+Missing: references, edit path, person, footage, Carlos/Thomas brief, goal and page, versions and deadline
+Next: answer the 7 questions and OK the brief
+Then: I make the job folder (once I have write access) and show 2 or 3 concepts
+```

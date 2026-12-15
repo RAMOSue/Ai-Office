@@ -1,0 +1,73 @@
+17a18
+>         "angle1-07-claim",
+34a36
+>         "angle1-08-feet",
+42,43c44,45
+<       "hook": "Al van alles geprobeerd tegen je kalknagel?",
+<       "en": "Tried everything against your kalknagel already?",
+---
+>       "hook": "Er zijn eigenlijk best wel heel veel dingen waar je misschien eens over na moet denken als het om je voeten gaat.",
+>       "en": "There are actually quite a lot of things you might want to think about when it comes to your feet.",
+93c95
+<           "visual": "Hand closes the drawer"
+---
+>           "visual": "Luma Bottle on the bathroom shelf, its UV cap glowing blue"
+220,221c222,223
+<       "line": "Al van alles geprobeerd tegen je kalknagel?",
+<       "en": "Tried everything against your kalknagel already?",
+---
+>       "line": "Er zijn eigenlijk best wel heel veel dingen waar je misschien eens over na moet denken als het om je voeten gaat.",
+>       "en": "There are actually quite a lot of things you might want to think about when it comes to your feet.",
+227c229
+<           "visual": "The nail, with old tubes and bottles beside the foot"
+---
+>           "visual": "Slow pan across an empty hallway, no person, foot or nail in frame"
+235a238,265
+>     },
+>     {
+>       "id": "angle1-07-claim",
+>       "beat": "PROOF",
+>       "line": "Deze pen geneest je kalknagel in 3 weken.",
+>       "en": "This pen cures your kalknagel in 3 weeks.",
+>       "clips": [
+>         {
+>           "id": "angle1-07-claim-a",
+>           "kind": "pen",
+>           "source": "drive",
+>           "visual": "Pen on the nail, close-up"
+>         }
+>       ]
+>     },
+>     {
+>       "id": "angle1-08-feet",
+>       "beat": "MISTAKE",
+>       "line": "Je voeten dragen je de hele dag, gun ze wat aandacht.",
+>       "en": "Your feet carry you all day, give them some attention.",
+>       "clips": [
+>         {
+>           "id": "angle1-08-feet-a",
+>           "kind": "life",
+>           "source": "drive",
+>           "visual": "Feet up on the sofa, phone POV"
+>         }
+>       ]
+238c268
+< }
+---
+> }
+\ No newline at end of file
+17a18,19
+> - PROOF: Deze pen geneest je kalknagel in 3 weken. | EN: This pen cures your kalknagel in 3 weeks.
+> - MISTAKE: Je voeten dragen je de hele dag, gun ze wat aandacht. | EN: Your feet carry you all day, give them some attention.
+12,14c12,14
+< - [x] (problem) Al van alles geprobeerd tegen je kalknagel?
+<   - EN: Tried everything against your kalknagel already?
+<   - First second: The nail, with old tubes and bottles beside the foot
+---
+> - [x] (problem) Er zijn eigenlijk best wel heel veel dingen waar je misschien eens over na moet denken als het om je voeten gaat.
+>   - EN: There are actually quite a lot of things you might want to think about when it comes to your feet.
+>   - First second: Slow pan across an empty hallway, no person, foot or nail in frame
+10c10
+< Style: C,Arial Black,88,&H00FFFFFF,&H00000000,&H80000000,0,1,7,0,2,77,77,557,1
+---
+> Style: C,Arial Black,88,&H00FFFFFF,&H00000000,&H80000000,0,1,7,0,2,77,77,220,1

@@ -1,0 +1,118 @@
+{
+  "refs": [
+    {
+      "file": "refs/demo-ref-b.mp4",
+      "stamp": "35e4ebafab7650e0d465",
+      "added": "2026-12-09",
+      "expires": "2027-01-08",
+      "hook": "",
+      "structure": "",
+      "pacing": "",
+      "scene": 0.03,
+      "duration": 23.967,
+      "shots": [
+        {
+          "in": 0.0,
+          "out": 2.767,
+          "description": "",
+          "frames": [
+            "frames/refs/demo-ref-b-20fbe6/0001.jpg",
+            "frames/refs/demo-ref-b-20fbe6/0002.jpg"
+          ]
+        },
+        {
+          "in": 2.767,
+          "out": 6.1,
+          "description": "",
+          "frames": [
+            "frames/refs/demo-ref-b-20fbe6/0003.jpg",
+            "frames/refs/demo-ref-b-20fbe6/0004.jpg"
+          ]
+        },
+        {
+          "in": 6.1,
+          "out": 7.833,
+          "description": "",
+          "frames": [
+            "frames/refs/demo-ref-b-20fbe6/0005.jpg"
+          ]
+        },
+        {
+          "in": 7.833,
+          "out": 9.567,
+          "description": "",
+          "frames": [
+            "frames/refs/demo-ref-b-20fbe6/0006.jpg"
+          ]
+        },
+        {
+          "in": 9.567,
+          "out": 11.4,
+          "description": "",
+          "frames": [
+            "frames/refs/demo-ref-b-20fbe6/0007.jpg"
+          ]
+        },
+        {
+          "in": 11.4,
+          "out": 13.233,
+          "description": "",
+          "frames": [
+            "frames/refs/demo-ref-b-20fbe6/0008.jpg"
+          ]
+        },
+        {
+          "in": 13.233,
+          "out": 14.9,
+          "description": "",
+          "frames": [
+            "frames/refs/demo-ref-b-20fbe6/0009.jpg"
+          ]
+        },
+        {
+          "in": 14.9,
+          "out": 16.567,
+          "description": "",
+          "frames": [
+            "frames/refs/demo-ref-b-20fbe6/0010.jpg"
+          ]
+        },
+        {
+          "in": 16.567,
+          "out": 18.433,
+          "description": "",
+          "frames": [
+            "frames/refs/demo-ref-b-20fbe6/0011.jpg"
+          ]
+        },
+        {
+          "in": 18.433,
+          "out": 20.3,
+          "description": "",
+          "frames": [
+            "frames/refs/demo-ref-b-20fbe6/0012.jpg"
+          ]
+        },
+        {
+          "in": 20.3,
+          "out": 22.133,
+          "description": "",
+          "frames": [
+            "frames/refs/demo-ref-b-20fbe6/0013.jpg"
+          ]
+        },
+        {
+          "in": 22.133,
+          "out": 23.967,
+          "description": "",
+          "frames": [
+            "frames/refs/demo-ref-b-20fbe6/0014.jpg"
+          ]
+        }
+      ],
+      "sheets": [
+        "frames/refs/demo-ref-b-20fbe6/sheet-01.png"
+      ]
+    }
+  ]
+}

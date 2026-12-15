@@ -1,0 +1,3 @@
+Ad A: renders/A, 25.63s, 9:16, 4:5 (has placeholders)
+Ad B: renders/B, 23.97s, 9:16, 4:5 (has placeholders)
+Ad C: renders/C, 24.2s, 9:16, 4:5 (has placeholders)

@@ -1,0 +1,64 @@
+{"t": 1796803466.99, "event": "start", "kind": "skill", "name": "supplend", "cmd": "skill supplend"}
+{"t": 1796803467.46, "event": "start", "kind": "skill", "name": "claims-check", "cmd": "skill claims-check"}
+{"t": 1796803467.94, "event": "start", "kind": "skill", "name": "format-short-vertical", "cmd": "skill format-short-vertical"}
+{"t": 1796803538.03, "event": "start", "kind": "tool", "name": "check", "cmd": "agent.py check"}
+{"t": 1796803538.05, "event": "end", "kind": "tool", "name": "check", "cmd": "agent.py check", "ok": true}
+{"t": 1796803557.42, "event": "start", "kind": "tool", "name": "check", "cmd": "agent.py check"}
+{"t": 1796803557.43, "event": "end", "kind": "tool", "name": "check", "cmd": "agent.py check", "ok": true}
+{"t": 1796803936.91, "event": "start", "kind": "tool", "name": "frames", "cmd": "agent.py frames"}
+{"t": 1796803939.43, "event": "end", "kind": "tool", "name": "frames", "cmd": "agent.py frames", "ok": true}
+{"t": 1796803964.46, "event": "start", "kind": "tool", "name": "check", "cmd": "agent.py check"}
+{"t": 1796803964.49, "event": "end", "kind": "tool", "name": "check", "cmd": "agent.py check", "ok": true}
+{"t": 1796803980.45, "event": "start", "kind": "tool", "name": "check", "cmd": "agent.py check"}
+{"t": 1796803980.47, "event": "end", "kind": "tool", "name": "check", "cmd": "agent.py check", "ok": true}
+{"t": 1796803984.62, "event": "start", "kind": "tool", "name": "frames", "cmd": "agent.py frames"}
+{"t": 1796803987.15, "event": "end", "kind": "tool", "name": "frames", "cmd": "agent.py frames", "ok": true}
+{"t": 1796804207.62, "event": "start", "kind": "tool", "name": "review", "cmd": "agent.py review"}
+{"t": 1796804207.63, "event": "end", "kind": "tool", "name": "review", "cmd": "agent.py review", "ok": true}
+{"t": 1796804431.54, "event": "start", "kind": "tool", "name": "frames", "cmd": "agent.py frames"}
+{"t": 1796804434.37, "event": "end", "kind": "tool", "name": "frames", "cmd": "agent.py frames", "ok": true}
+{"t": 1796804436.61, "event": "start", "kind": "tool", "name": "check", "cmd": "agent.py check"}
+{"t": 1796804436.66, "event": "end", "kind": "tool", "name": "check", "cmd": "agent.py check", "ok": true}
+{"t": 1796804588.78, "event": "start", "kind": "tool", "name": "frames", "cmd": "agent.py frames"}
+{"t": 1796804592.63, "event": "end", "kind": "tool", "name": "frames", "cmd": "agent.py frames", "ok": true}
+{"t": 1796804594.0, "event": "start", "kind": "tool", "name": "check", "cmd": "agent.py check"}
+{"t": 1796804594.04, "event": "end", "kind": "tool", "name": "check", "cmd": "agent.py check", "ok": true}
+{"t": 1796804608.49, "event": "start", "kind": "tool", "name": "check", "cmd": "agent.py check"}
+{"t": 1796804608.54, "event": "end", "kind": "tool", "name": "check", "cmd": "agent.py check", "ok": true}
+{"t": 1796804625.3, "event": "start", "kind": "tool", "name": "check", "cmd": "agent.py check"}
+{"t": 1796804625.33, "event": "end", "kind": "tool", "name": "check", "cmd": "agent.py check", "ok": true}
+{"t": 1796804633.25, "event": "start", "kind": "tool", "name": "frames", "cmd": "agent.py frames"}
+{"t": 1796804635.79, "event": "end", "kind": "tool", "name": "frames", "cmd": "agent.py frames", "ok": true}
+{"t": 1796804636.42, "event": "start", "kind": "tool", "name": "frames", "cmd": "agent.py frames"}
+{"t": 1796804637.5, "event": "end", "kind": "tool", "name": "frames", "cmd": "agent.py frames", "ok": true}
+{"t": 1796804669.36, "event": "start", "kind": "tool", "name": "frames", "cmd": "agent.py frames"}
+{"t": 1796804672.69, "event": "end", "kind": "tool", "name": "frames", "cmd": "agent.py frames", "ok": true}
+{"t": 1796804689.48, "event": "start", "kind": "tool", "name": "frames", "cmd": "agent.py frames"}
+{"t": 1796804690.96, "event": "end", "kind": "tool", "name": "frames", "cmd": "agent.py frames", "ok": true}
+{"t": 1796804715.64, "event": "start", "kind": "tool", "name": "frames", "cmd": "agent.py frames"}
+{"t": 1796804716.26, "event": "end", "kind": "tool", "name": "frames", "cmd": "agent.py frames", "ok": true}
+{"t": 1796804920.56, "event": "start", "kind": "tool", "name": "review", "cmd": "agent.py review"}
+{"t": 1796804920.57, "event": "end", "kind": "tool", "name": "review", "cmd": "agent.py review", "ok": true}
+{"t": 1796805113.22, "event": "start", "kind": "tool", "name": "frames", "cmd": "agent.py frames"}
+{"t": 1796805115.61, "event": "end", "kind": "tool", "name": "frames", "cmd": "agent.py frames", "ok": true}
+{"t": 1796805117.17, "event": "start", "kind": "tool", "name": "check", "cmd": "agent.py check"}
+{"t": 1796805117.24, "event": "end", "kind": "tool", "name": "check", "cmd": "agent.py check", "ok": true}
+{"t": 1796805134.37, "event": "start", "kind": "tool", "name": "check", "cmd": "agent.py check"}
+{"t": 1796805134.42, "event": "end", "kind": "tool", "name": "check", "cmd": "agent.py check", "ok": true}
+{"t": 1796805156.79, "event": "start", "kind": "tool", "name": "check", "cmd": "agent.py check"}
+{"t": 1796805156.81, "event": "end", "kind": "tool", "name": "check", "cmd": "agent.py check", "ok": true}
+{"t": 1796805157.54, "event": "start", "kind": "tool", "name": "frames", "cmd": "agent.py frames"}
+{"t": 1796805162.39, "event": "end", "kind": "tool", "name": "frames", "cmd": "agent.py frames", "ok": true}
+{"t": 1796805189.07, "event": "start", "kind": "tool", "name": "frames", "cmd": "agent.py frames"}
+{"t": 1796805191.95, "event": "end", "kind": "tool", "name": "frames", "cmd": "agent.py frames", "ok": true}
+{"t": 1796805192.62, "event": "start", "kind": "tool", "name": "frames", "cmd": "agent.py frames"}
+{"t": 1796805193.91, "event": "end", "kind": "tool", "name": "frames", "cmd": "agent.py frames", "ok": true}
+{"t": 1796805375.98, "event": "start", "kind": "tool", "name": "review", "cmd": "agent.py review"}
+{"t": 1796805376.0, "event": "end", "kind": "tool", "name": "review", "cmd": "agent.py review", "ok": true}
+{"t": 1796805376.63, "event": "start", "kind": "tool", "name": "check", "cmd": "agent.py check"}
+{"t": 1796805376.68, "event": "end", "kind": "tool", "name": "check", "cmd": "agent.py check", "ok": true}
+{"t": 1796805377.09, "event": "end", "kind": "skill", "name": "supplend", "cmd": "skill supplend"}
+{"t": 1796805377.49, "event": "end", "kind": "skill", "name": "claims-check", "cmd": "skill claims-check"}
+{"t": 1796805377.89, "event": "end", "kind": "skill", "name": "format-short-vertical", "cmd": "skill format-short-vertical"}
+{"t": 1796805378.53, "event": "start", "kind": "tool", "name": "check", "cmd": "agent.py check"}
+{"t": 1796805378.57, "event": "end", "kind": "tool", "name": "check", "cmd": "agent.py check", "ok": true}

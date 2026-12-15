@@ -1,0 +1,47 @@
+{
+  "l1-talk": {
+    "file": "l1-talk.mp4",
+    "provider": "placeholder",
+    "sig": "08dae902f1ea684b5dff",
+    "hash": "9522879a0123b0c04996",
+    "card": "3fe4a6380f2a60d8611d"
+  },
+  "l1-b": {
+    "file": "l1-b.mp4",
+    "provider": "yours",
+    "sig": "cf19eb05cf2051b3bd5e",
+    "hash": null
+  },
+  "l2-a": {
+    "file": "l2-a.mp4",
+    "provider": "yours",
+    "sig": "e82e6571a9f5bfb8efc1",
+    "hash": null
+  },
+  "l2-b": {
+    "file": "l2-b.mp4",
+    "provider": "placeholder",
+    "sig": "7a20966e92e30bb403a9",
+    "hash": "c61786f2c2c8ada0f3fc",
+    "card": "0ef8c339ad0e2b0da319"
+  },
+  "l3-a": {
+    "file": "l3-a.mp4",
+    "provider": "placeholder",
+    "sig": "783ec81ef8377612a852",
+    "hash": "110c8cee75f1e2afe426",
+    "card": "c1ca6b749ce50b04d9cc"
+  },
+  "l4-a": {
+    "file": "l4-a.mp4",
+    "provider": "yours",
+    "sig": "6e182e3d266cb12f7c8b",
+    "hash": null
+  },
+  "l4-b": {
+    "file": "l4-b.mp4",
+    "provider": "yours",
+    "sig": "b1ebc6185c4f418bb447",
+    "hash": null
+  }
+}

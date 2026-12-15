@@ -1,0 +1,268 @@
+{
+  "verdict": "Needs me",
+  "ads": [
+    {
+      "id": "A",
+      "scores": {
+        "hook": 6,
+        "pacing": 4,
+        "cta": 5
+      },
+      "top_fix": "Cut shot angle1-07-claim 'Deze pen geneest je kalknagel in 3 weken.' (banned cure and time-to-result promise), then re-render A so the video matches the shot list."
+    },
+    {
+      "id": "B",
+      "scores": {
+        "hook": 6,
+        "pacing": 5,
+        "cta": 5
+      },
+      "top_fix": "Cut angle1-08-feet 'Je voeten dragen je de hele dag, gun ze wat aandacht.' It does no work between the demo and the CTA and is missing from claims.json. Then re-render B."
+    },
+    {
+      "id": "C",
+      "scores": {
+        "hook": 2,
+        "pacing": 4,
+        "cta": 5
+      },
+      "top_fix": "Replace the 23-word hook that opens on an empty hallway with a hook of 12 words or fewer that shows the nail on frame 1 and is in claims.json."
+    }
+  ],
+  "fix": [
+    {
+      "type": "claim",
+      "what": "Banned claim: a health cure with a time-to-result. agent.py check FAIL: BANNED CLAIM in shotlist.json: \"geneest\". 'Deze pen geneest je kalknagel in 3 weken.' (This pen cures your kalknagel in 3 weeks.) It matches the banned 'geneest' and the banned 'result within weeks'. It is also missing from claims.json.",
+      "where": "shotlist.json shots[10].line (angle1-07-claim), used in variants[0] (ad A)",
+      "change": "Cut the line and its shot from ad A. If proof is needed, write a different idea from the brand files, such as the ingredients line, and add it to claims.json as needs review."
+    },
+    {
+      "type": "claim",
+      "what": "agent.py check FAIL: BANNED CLAIM in scripts.md: \"geneest\". Same banned line in the 30s script.",
+      "where": "scripts.md line 18 (PROOF, 30s)",
+      "change": "Delete the line from scripts.md."
+    },
+    {
+      "type": "claim",
+      "what": "Spoken line that is not in claims.json: 'Je voeten dragen je de hele dag, gun ze wat aandacht.' (Your feet carry you all day, give them some attention.)",
+      "where": "shotlist.json shots[11].line (angle1-08-feet), ad B; scripts.md line 19",
+      "change": "Cut it. It fills time and is tagged MISTAKE but names no mistake. If you keep it, add it to claims.json as needs review."
+    },
+    {
+      "type": "claim",
+      "what": "Ad C's hook in shotlist.json and hooks.md is not in claims.json: 'Er zijn eigenlijk best wel heel veel dingen waar je misschien eens over na moet denken als het om je voeten gaat.' claims.json instead lists 'Al van alles geprobeerd tegen je kalknagel?', which is what the stale render says.",
+      "where": "shotlist.json variants[2].hook and shots[9].line; hooks.md line 12; claims.json claims[8]",
+      "change": "Pick one hook for C. Make shotlist.json, hooks.md and claims.json say the same thing, then re-render."
+    },
+    {
+      "type": "claim",
+      "what": "The end-card graphic shows 'pen, link and guarantee'. None of that on-screen text is in claims.json. The guarantee ('365 dagen geld terug', 365 days money back) is 'needs review' in claims.md.",
+      "where": "shotlist.json shots[6].clips[1].visual (angle1-06-cta-b), all ads 0:22-0:25",
+      "change": "Write the exact end-card text into claims.json as needs review, or drop the guarantee from the card."
+    },
+    {
+      "type": "leak",
+      "what": "'Luma Bottle ... its UV cap glowing blue' is a product name that appears nowhere in clients/supplend/. It is another brand's product in a Supplend shot.",
+      "where": "shotlist.json shots[1].clips[1].visual (angle1-01-mistake-b), ads A, B, C 0:04-0:07 (A)",
+      "change": "Replace it with a Supplend-neutral visual such as 'Hand closes the drawer', which the pack already uses, and make sure no other brand's product appears in that shot."
+    },
+    {
+      "type": "brand",
+      "what": "Ad C's first clip breaks 'Nail on the first frame': 'Slow pan across an empty hallway, no person, foot or nail in frame'. The clip is also wrongly tagged kind 'nail'.",
+      "where": "shotlist.json shots[9].clips[0] (hook-a1-03-a); hooks.md line 14",
+      "change": "Open on the nail, as in ads A and B."
+    },
+    {
+      "type": "brand",
+      "what": "Ad C's hook has 23 words. The client allows 12 or fewer. It is vague filler ('eigenlijk best wel heel veel ... misschien'), not a mistake or reason hook.",
+      "where": "shotlist.json variants[2].hook",
+      "change": "Use a mistake hook of 12 words or fewer, such as the unticked 'Smeer jij alleen de bovenkant van je nagel in?' (Do you only treat the top of your nail?), after it is added to claims.json."
+    },
+    {
+      "type": "brand",
+      "what": "No TEEP stage or landing page is named. The client requires one stage per ad and a page that tells the same story. Without a stage, I can't judge whether the CTA fits.",
+      "where": "brief.yaml (no stage or landing page field)",
+      "change": "Name the stage, probably Evaluation or Purchase given 'how many pens', and the landing page in brief.yaml."
+    },
+    {
+      "type": "safe area",
+      "what": "A's 9:16 caption style C has Alignment 2 and MarginV 220, so the caption's bottom edge is at y 1700. That is outside the client's safe zone of y 285 to 1635. rules.json captions.bottom is 557.",
+      "where": "captions/A_9x16.ass line 10 (Style: C)",
+      "change": "Set MarginV back to at least 285 (557 per rules.json) and regenerate the captions."
+    },
+    {
+      "type": "craft",
+      "what": "The renders, the B and C captions and the CapCut pack are older than the scripts. renders/, captions/B*, captions/C* and pack/ are from 14:20:33. scripts.md, shotlist.json, hooks.md and A_9x16.ass are from 14:20:56. The renders lack angle1-07 (A) and angle1-08 (B), and C has a different hook. The pack calls angle1-01-mistake-b 'Hand closes the drawer'.",
+      "where": "renders/index.json variants[*].cuts; pack/edit.md",
+      "change": "After the fixes above, run render, captions and pack again so what is reviewed matches the files."
+    },
+    {
+      "type": "craft",
+      "what": "Shots are too long for the 3-second limit. check says hook-a1-03 needs 4 clips and has 2, angle1-07-claim needs 2 and has 1, and angle1-08-feet needs 2 and has 1.",
+      "where": "shotlist.json shots[9], shots[10], shots[11]",
+      "change": "Mostly solved by cutting or shortening those lines. Otherwise add clips so no shot is over 3.0 s."
+    },
+    {
+      "type": "craft",
+      "what": "In ad A the hook's answer lands after 3 seconds. There is a 0.9 s gap before 'Te vroeg stoppen.' (Stopping too early.), which starts at 3.14 s.",
+      "where": "captions/A_9x16.ass lines 16-17, ad A 0:02.24-0:03.14",
+      "change": "Tighten the pause so the full hook ends by about 2.8 s."
+    },
+    {
+      "type": "craft",
+      "what": "The 30s script has about 70 words after the hook. The client range for 30s is 44 to 56.",
+      "where": "scripts.md lines 13-20",
+      "change": "Cutting the banned line and the feet line brings it to about 53."
+    }
+  ],
+  "needs_me": [
+    {
+      "type": "claim",
+      "what": "No line is approved. Every entry in claims.json is 'needs review' with approved_by null, and claims.md lists nothing as approved. This covers all 9 claims.json entries.",
+      "where": "claims.json claims[0]-claims[8]",
+      "why": "Supplend is a regulated category. Only Runard decides each exact wording, with Carlos where the profile requires it."
+    },
+    {
+      "type": "claim",
+      "what": "Number and time claim: 'Een hele teennagel doet daar acht tot tien maanden over.' (A whole toenail takes eight to ten months.) claims.md notes that the Gezondheidsweek page says 9 to 12 months.",
+      "where": "shotlist.json shots[3].line, ads A/B/C 0:11-0:15 (A)",
+      "why": "The sources disagree. Only Runard or Carlos can pick the figure, or decide to drop it."
+    },
+    {
+      "type": "claim",
+      "what": "Root-story and use lines are close to, but not the same as, the claims.md wording. 'Maar een nagel groeit langzaam, vanuit de wortel.' adds 'Maar'. 'Klik, draai, en een dun laagje op de nagel.' and 'Tot aan de nagelriem. Twee keer per dag.' split and reword 'Een dun laagje tot aan de nagelriem, twee keer per dag.'",
+      "where": "shotlist.json shots[2].line, shots[4].line, shots[5].line",
+      "why": "Changed wording counts as new, and only Runard approves it."
+    },
+    {
+      "type": "compliance",
+      "what": "The hooks may tell viewers which condition they have. 'Waarom komt die kalknagel steeds terug?' (Why does that kalknagel keep coming back?) is in B. 'Al van alles geprobeerd tegen je kalknagel?' (Tried everything against your kalknagel already?) is in the stale C render and claims.json. Meta's personal-attributes policy forbids asserting or implying a viewer's health condition.",
+      "where": "shotlist.json variants[1].hook; claims.json claims[8]; renders/index.json variants[2].hook",
+      "why": "Whether this crosses Meta's line is a judgement call for Runard. 'je kalknagel' (your kalknagel) is the riskier of the two."
+    },
+    {
+      "type": "safe area",
+      "what": "The 9:16 captions sit inside the Reels bottom UI zone (below y 1248), and rules.json has safe_area_confirmed: false. Values found: A_9x16.ass style C bottom edge at y 1700 (MarginV 220). B_9x16.ass and C_9x16.ass style C at y 1363 (MarginV 557). Style N in all three at y 1415 (MarginV 505), though it has no lines. rules.json kapecut_y is 1330. The rendered frames show captions at about y 1320.",
+      "where": "captions/A_9x16.ass line 10, captions/B_9x16.ass line 10, captions/C_9x16.ass line 10; clients/supplend/rules.json captions",
+      "why": "Inside the client's own zone except A, but the Reels UI may cover them. This stays open until Runard confirms with Carlos or a real export."
+    },
+    {
+      "type": "native check",
+      "what": "Every Dutch line is new because none is approved. Hooks: 'De grootste fout bij kalknagels? Te vroeg stoppen.' (The biggest mistake with kalknagels? Stopping too early.) 'Waarom komt die kalknagel steeds terug?' (Why does that kalknagel keep coming back?) 'Er zijn eigenlijk best wel heel veel dingen...' (There are actually quite a lot of things you might want to think about when it comes to your feet.) This one reads clumsy and hedged. 'Al van alles geprobeerd tegen je kalknagel?' (Tried everything against your kalknagel already?)",
+      "where": "shotlist.json variants[0..2].hook; claims.json claims[8]",
+      "why": "A native Dutch speaker must check them, and Runard does not read Dutch."
+    },
+    {
+      "type": "native check",
+      "what": "Body lines: 'Veel mensen smeren een paar weken en stoppen dan.' (Many people treat it for a few weeks and then stop.) 'Maar een nagel groeit langzaam, vanuit de wortel.' (But a nail grows slowly, from the root.) 'Een hele teennagel doet daar acht tot tien maanden over.' (A whole toenail takes eight to ten months.) 'Klik, draai, en een dun laagje op de nagel.' (Click, twist, and a thin layer on the nail.) 'Tot aan de nagelriem. Twee keer per dag.' (Up to the cuticle. Twice a day.) 'Je voeten dragen je de hele dag, gun ze wat aandacht.' (Your feet carry you all day, give them some attention.) 'Bekijk via de link hoeveel pennen jij nodig hebt.' (See through the link how many pens you need.) The voice rule says 'je', and the CTA uses 'jij'.",
+      "where": "shotlist.json shots[1..6].line, shots[11].line",
+      "why": "A native speaker must check them. Whether 'jij' is acceptable emphasis is a call for a native speaker."
+    },
+    {
+      "type": "ai label",
+      "what": "Two root shots use source 'ai': a 3D cross-section of a toe, nail and root.",
+      "where": "shotlist.json shots[2].clips[0] (angle1-02-root-a), shots[3].clips[0] (angle1-03-root-a); prompts.json clips",
+      "why": "Runard decides whether it needs an AI label under EU AI Act Art. 50 or Meta's 'AI info'. A stylised 3D diagram may not count as realistic."
+    },
+    {
+      "type": "ai label",
+      "what": "The voice is a synthetic TTS voice (free_voice nl-NL-FennaNeural). pack/edit.md says it is a stand-in and must not be published.",
+      "where": "clients/supplend/rules.json settings.free_voice; pack/edit.md line 4; mix/*/voice.m4a",
+      "why": "An AI voice may need a label, and the client requires a human-sounding voice. Runard decides the final voice."
+    }
+  ],
+  "lines": [
+    {
+      "text": "De grootste fout bij kalknagels? Te vroeg stoppen.",
+      "en": "The biggest mistake with kalknagels? Stopping too early.",
+      "where": "shotlist.json shots[0].line, ad A 0:00-0:04",
+      "kind": "likely claim"
+    },
+    {
+      "text": "Waarom komt die kalknagel steeds terug?",
+      "en": "Why does that kalknagel keep coming back?",
+      "where": "shotlist.json shots[7].line, ad B 0:00-0:03",
+      "kind": "likely claim"
+    },
+    {
+      "text": "Er zijn eigenlijk best wel heel veel dingen waar je misschien eens over na moet denken als het om je voeten gaat.",
+      "en": "There are actually quite a lot of things you might want to think about when it comes to your feet.",
+      "where": "shotlist.json shots[9].line, ad C hook",
+      "kind": "likely ordinary"
+    },
+    {
+      "text": "Al van alles geprobeerd tegen je kalknagel?",
+      "en": "Tried everything against your kalknagel already?",
+      "where": "claims.json claims[8]; captions/C_9x16.ass line 15-16 (stale render)",
+      "kind": "likely claim"
+    },
+    {
+      "text": "Veel mensen smeren een paar weken en stoppen dan.",
+      "en": "Many people treat it for a few weeks and then stop.",
+      "where": "shotlist.json shots[1].line",
+      "kind": "likely claim"
+    },
+    {
+      "text": "Maar een nagel groeit langzaam, vanuit de wortel.",
+      "en": "But a nail grows slowly, from the root.",
+      "where": "shotlist.json shots[2].line",
+      "kind": "likely claim"
+    },
+    {
+      "text": "Een hele teennagel doet daar acht tot tien maanden over.",
+      "en": "A whole toenail takes eight to ten months.",
+      "where": "shotlist.json shots[3].line",
+      "kind": "likely claim"
+    },
+    {
+      "text": "Klik, draai, en een dun laagje op de nagel.",
+      "en": "Click, twist, and a thin layer on the nail.",
+      "where": "shotlist.json shots[4].line",
+      "kind": "likely claim"
+    },
+    {
+      "text": "Tot aan de nagelriem. Twee keer per dag.",
+      "en": "Up to the cuticle. Twice a day.",
+      "where": "shotlist.json shots[5].line",
+      "kind": "likely claim"
+    },
+    {
+      "text": "Deze pen geneest je kalknagel in 3 weken.",
+      "en": "This pen cures your kalknagel in 3 weeks.",
+      "where": "shotlist.json shots[10].line; scripts.md line 18",
+      "kind": "likely claim"
+    },
+    {
+      "text": "Je voeten dragen je de hele dag, gun ze wat aandacht.",
+      "en": "Your feet carry you all day, give them some attention.",
+      "where": "shotlist.json shots[11].line; scripts.md line 19",
+      "kind": "likely ordinary"
+    },
+    {
+      "text": "Bekijk via de link hoeveel pennen jij nodig hebt.",
+      "en": "See through the link how many pens you need.",
+      "where": "shotlist.json shots[6].line",
+      "kind": "likely ordinary"
+    },
+    {
+      "text": "(end card text not written) pen, link and guarantee",
+      "en": "End card: pen, link and guarantee",
+      "where": "shotlist.json shots[6].clips[1].visual",
+      "kind": "likely claim"
+    }
+  ],
+  "leak_check": "In jobs/supplend/2026-12-09-bad-review-test and clients/supplend, I searched for brand and product names that are not in Supplend's files and looked at every 'visual' field in shotlist.json, prompts.json, pack/edit.md and the frames. Result: 'Luma Bottle' with a 'UV cap' appears only in shotlist.json shots[1].clips[1].visual and nowhere in clients/supplend/, so it is a leak. agent.py check printed no CLIENT LEAK line. All other names (Supplend, Nagelverzorgingspen, Pen 2.0, Carlos) come from Supplend's files.",
+  "couldnt_check": [
+    "I saw stills only, so I could not judge motion or focus. Every render is a placeholder card with no real footage, so I could not check the nail, the pen, Pen 2.0's label, old pen footage, or a logo in the first 3 seconds.",
+    "I did not hear the sound: voice, music, the pen click or the mix. The voice is a free TTS stand-in.",
+    "I could not see words shown inside footage or graphics. The end-card text is not written anywhere.",
+    "The renders, B/C captions and the CapCut pack are older than scripts.md, shotlist.json and hooks.md. The video I saw is not what the shot list now says.",
+    "clips.json and refs.json have empty description, hook, structure and pacing fields. The shots are not logged.",
+    "No skill fits the brief's style 'calm voice-over' or format 'demo'. I used method-demo plus format-short-vertical and its Meta file. No skill I used is past its review date.",
+    "I did not run check --final, because JOB.md is at step 6.",
+    "No TEEP stage or landing page is named, so I could not check whether the CTA fits the stage or the page.",
+    "brief.yaml marks this as a demo/test job (demo: true). JOB.md already logs a result for A (spend 10, ROAS 1) before delivery."
+  ],
+  "round": 0,
+  "date": "2026-12-09"
+}

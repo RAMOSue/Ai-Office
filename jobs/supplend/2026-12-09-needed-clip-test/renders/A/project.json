@@ -1,0 +1,34 @@
+{
+  "name": "2026-12-09-needed-clip-test A",
+  "size": {
+    "w": 1080,
+    "h": 1920
+  },
+  "fps": 30,
+  "scenes": [
+    "scene-1.html",
+    "scene-2.html",
+    "scene-3.html",
+    "scene-4.html",
+    "scene-5.html",
+    "scene-6.html",
+    "scene-7.html"
+  ],
+  "audio": [
+    {
+      "file": "voice.m4a",
+      "start": 0,
+      "volume": 1
+    },
+    {
+      "file": "music.m4a",
+      "start": 0,
+      "volume": 1
+    },
+    {
+      "file": "sfx.m4a",
+      "start": 0,
+      "volume": 1
+    }
+  ]
+}

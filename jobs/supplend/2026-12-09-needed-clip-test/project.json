@@ -1,0 +1,24 @@
+{
+  "name": "2026-12-09-needed-clip-test all ads",
+  "size": {
+    "w": 1080,
+    "h": 1920
+  },
+  "fps": 30,
+  "scenes": [
+    "renders/A/scene-1.html",
+    "renders/A/scene-2.html",
+    "renders/A/scene-3.html",
+    "renders/A/scene-4.html",
+    "renders/A/scene-5.html",
+    "renders/A/scene-6.html",
+    "renders/A/scene-7.html"
+  ],
+  "audio": [
+    {
+      "file": "renders/A/mix.m4a",
+      "start": 0,
+      "volume": 1
+    }
+  ]
+}

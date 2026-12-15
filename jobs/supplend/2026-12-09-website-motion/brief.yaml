@@ -1,0 +1,21 @@
+# Filled 9 Dec 2026 from Runard's request ("short 2D motion graphics about https://supplend.com/, opens directly in KapeCut") and clients/supplend/.
+client: supplend
+concept:             # none given. Carlos gives concept numbers
+product: Supplend Nagelverzorgingspen (Pen 2.0)
+goal: Explain the product and brand from the website, in short 2D motion graphics. TEEP stage Exploration (find out more on supplend.com)
+job_type: new ad
+style: 2D motion graphics, kinetic type, clean and calm, Supplend site colours (#F2F1ED base)
+format: ANIM
+methods: [method-hook-body-cta]
+platforms: [Meta]
+length: 15
+ratios: ["9:16", "4:5"]
+audience: people over 45 with kalknagels, tired of trying things (Netherlands and Belgium)
+mood: calm, warm, serious. No humor
+edit_path: A
+references: [https://supplend.com/ (the website itself, facts read 9 Dec 2026). No reference ads given yet]
+footage: []
+people_available: []
+variants: 1 (A). Two more concepts are kept in concepts.md for Runard to pick
+deadline:
+credits_ok_up_to: 0  # free local tools only: no Higgsfield, no ElevenLabs

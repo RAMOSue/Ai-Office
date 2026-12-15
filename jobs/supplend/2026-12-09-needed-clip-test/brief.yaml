@@ -1,0 +1,23 @@
+# TEST JOB for build step 6: NEEDED CLIP cards, footage matching and the CapCut pack. Not a real ad.
+# The footage in footage/ is synthetic: simple drawn scenes made with Python and ffmpeg, not real phone footage.
+client: supplend
+concept: C999
+title: needed clip test
+product: Nagelverzorgingspen
+goal: test the step 6 tools
+job_type: new ad
+style: UGC
+format: UGC
+methods: []
+platforms: [Meta]
+length: 15
+ratios: ["9:16", "4:5"]
+audience: test only
+mood: calm
+edit_path: B
+references: none
+footage: [footage/]
+people_available: []
+variants: 1
+deadline:
+credits_ok_up_to: 0

@@ -1,0 +1,123 @@
+{
+  "clips": [
+    {
+      "file": "footage/clip1.mp4",
+      "stamp": "0d1bcd6672b63ea2b22d",
+      "description": "",
+      "transcript": null,
+      "scene": 0.3,
+      "duration": 2.5,
+      "shots": [
+        {
+          "in": 0.0,
+          "out": 2.5,
+          "description": "Flat cartoon drawing of a white mug of dark coffee with three steam lines, on a brown wooden table against a beige wall; medium shot, straight-on eye level, flat even light, mug centered just below the middle of a vertical frame, looks like a slow push-in (check in player). Usable as calm morning or break b-roll, or a soft hook visual; no people, text or logos.",
+          "frames": [
+            "frames/clips/clip1-0bef51/0001.jpg",
+            "frames/clips/clip1-0bef51/0002.jpg"
+          ]
+        }
+      ],
+      "sheets": [
+        "frames/clips/clip1-0bef51/sheet-01.png"
+      ]
+    },
+    {
+      "file": "footage/clip3.mp4",
+      "stamp": "0c25e31502fc85ab8a87",
+      "description": "",
+      "transcript": null,
+      "scene": 0.3,
+      "duration": 2.5,
+      "shots": [
+        {
+          "in": 0.0,
+          "out": 2.5,
+          "description": "Flat cartoon drawing of an open laptop on a grey desk, its screen showing a blue bar chart that rises left to right, against a light grey wall; medium shot, straight-on eye level, flat even light, laptop centered in the middle of a vertical frame, looks like a slow push-in (check in player). Usable as work or growth b-roll; the chart has no numbers or labels, so it shows no real result and must not be used as proof.",
+          "frames": [
+            "frames/clips/clip3-6c9746/0001.jpg",
+            "frames/clips/clip3-6c9746/0002.jpg"
+          ]
+        }
+      ],
+      "sheets": [
+        "frames/clips/clip3-6c9746/sheet-01.png"
+      ]
+    },
+    {
+      "file": "footage/clip4.mp4",
+      "stamp": "819a6d0e4960b5962ce0",
+      "description": "",
+      "transcript": null,
+      "scene": 0.3,
+      "duration": 4.2,
+      "shots": [
+        {
+          "in": 0.0,
+          "out": 2.1,
+          "description": "Flat cartoon drawing of an empty beach by day: blue sky with a yellow sun top right, a dark blue sea band with white wave lines across the middle, and sand in the lower half; wide shot, straight-on eye level, bright flat daylight, horizon a little below center of a vertical frame, looks like a slow push-in (check in player). Usable as holiday or free-time b-roll, or a day half of a day-to-night contrast; no people, text or logos.",
+          "frames": [
+            "frames/clips/clip4-ec8c08/0001.jpg",
+            "frames/clips/clip4-ec8c08/0002.jpg"
+          ]
+        },
+        {
+          "in": 2.1,
+          "out": 4.2,
+          "description": "Flat cartoon drawing of a city skyline at night: dark buildings with yellow lit windows, a pale moon top right in a dark navy sky, and a grey road with a white line at the bottom; wide shot, straight-on eye level, dark night scene lit only by the windows, buildings fill the lower two thirds of a vertical frame, buildings cropped at the right edge, looks like a slow push-in (check in player). Usable as late-night, long-hours or busy-city b-roll, or a problem beat; hard cut from the beach at 2.1 s.",
+          "frames": [
+            "frames/clips/clip4-ec8c08/0003.jpg",
+            "frames/clips/clip4-ec8c08/0004.jpg"
+          ]
+        }
+      ],
+      "sheets": [
+        "frames/clips/clip4-ec8c08/sheet-01.png"
+      ]
+    },
+    {
+      "file": "footage/clip5.mp4",
+      "stamp": "86583a0f28cbe17ede49",
+      "description": "",
+      "transcript": null,
+      "scene": 0.3,
+      "duration": 2.5,
+      "shots": [
+        {
+          "in": 0.0,
+          "out": 2.5,
+          "description": "Flat cartoon drawing of a red bicycle with black wheels standing still, side view, on green grass under a pale blue sky; medium-wide shot, straight-on eye level, flat even daylight, bike centered just below the middle of a vertical frame, looks like a slow push-in (check in player). Usable as outdoor, active or free-time b-roll; no rider, text or logos.",
+          "frames": [
+            "frames/clips/clip5-d31cff/0001.jpg",
+            "frames/clips/clip5-d31cff/0002.jpg"
+          ]
+        }
+      ],
+      "sheets": [
+        "frames/clips/clip5-d31cff/sheet-01.png"
+      ]
+    },
+    {
+      "file": "footage/pen-closeup.mp4",
+      "stamp": "a99944dfb12250228c30",
+      "description": "",
+      "transcript": null,
+      "scene": 0.3,
+      "duration": 2.5,
+      "shots": [
+        {
+          "in": 0.0,
+          "out": 2.5,
+          "description": "Flat cartoon drawing of a green plant in an orange-brown pot on a white windowsill, in front of a four-pane window with light blue sky, on a pale cream wall; medium shot, straight-on eye level, flat even daylight, pot and window in the upper-middle of a vertical frame with empty wall below, looks like a slow push-in (check in player). Usable as calm home or growth b-roll, with room for text in the lower third; no pen, product, people, text or logos are visible.",
+          "frames": [
+            "frames/clips/pen-closeup-a9e67e/0001.jpg",
+            "frames/clips/pen-closeup-a9e67e/0002.jpg"
+          ]
+        }
+      ],
+      "sheets": [
+        "frames/clips/pen-closeup-a9e67e/sheet-01.png"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,180 @@
+{
+  "id": "supplend",
+  "name": "Supplend",
+  "approver": "Carlos",
+  "example_brief": "C012, the pedicure gave up on me, 30s",
+  "concept_pattern": "C\\d{3,4}",
+  "brief": {"brand": "supplend", "product": "Supplend Nagelverzorgingspen", "market": "Netherlands and Belgium", "language": "Dutch"},
+  "language_code": "nl",
+  "defaults": {
+    "audience": "people over 45 with kalknagels, tired of trying things",
+    "platform": "Meta",
+    "offer": "365 dagen geld terug. Product page: 1 pen €19,99, 3 pens €39,98 (2+1), 5 pens €59,97 (3+2). Checked 3 Dec 2026, recheck first"
+  },
+  "product_rule": "The product is always the Supplend pen.",
+  "research_people": "Dutch and Belgian people over 45",
+  "settings": {
+    "length": 30,
+    "formats": ["9:16", "4:5"],
+    "elevenlabs_voice_id": "",
+    "free_voice": "nl-NL-FennaNeural",
+    "free_voice_rate": "-4%",
+    "music_volume": 0.14,
+    "carlos_limit": {"higgsfield": 100, "elevenlabs": 100},
+    "caption_words": 4,
+    "caption_font": "Arial Black",
+    "caption_size": 88,
+    "max_shot": 3.0,
+    "clickup_editor": "",
+    "clickup_strategist": "CAR"
+  },
+  "lengths": [15, 30, 60],
+  "words_after_hook": {"15": [16, 25], "30": [44, 56], "60": [98, 122]},
+  "words_per_second": 2.3,
+  "hook_types": ["mistake", "question", "bold claim", "problem", "POV", "testimonial"],
+  "best_hook": "mistake",
+  "hook_max_words": 12,
+  "beats": ["MOMENT", "MISTAKE", "ROOT", "DEMO", "PROOF", "CTA"],
+  "teep": {
+    "label": "TEEP stage",
+    "stages": ["Trigger", "Exploration", "Evaluation", "Purchase"],
+    "mix": [2, 3, 3, 2],
+    "split": "70/30",
+    "default": "Exploration",
+    "soft": "Trigger"
+  },
+  "who": ["me now", "future me"],
+  "bucket": ["proven", "new"],
+  "script_rules": {
+    "soft": "This is a Trigger ad: mostly MOMENT lines, at most one short DEMO line and a soft CTA. ",
+    "normal": "Beats in order: MISTAKE, ROOT, DEMO, PROOF, CTA. A beat can have several lines. The 15s cut may skip ROOT and PROOF, never DEMO. "
+  },
+  "clickup": {
+    "board": "ACE - Netherlands",
+    "styles": ["VSL", "UGC", "ANIM", "BROLL", "DEMO", "FOUNDER", "MEME", "STATIC"],
+    "destinations": ["OP", "PDP", "ADV", "LIS"],
+    "strategists": {"Carlos": "CAR", "Thomas": "THO"},
+    "editor_codes": "Pav is PAV, Christian is CHR",
+    "status": "Review (ready to schedule only when it is final and approved)"
+  },
+  "nail_first": true,
+  "pen_required": true,
+  "no_offer_first": true,
+  "no_humor": true,
+  "first_shot_kinds": ["nail", "result", "pen"],
+  "shot_kinds": {"nail": "NAIL", "pen": "PEN ON NAIL", "talking": "TALKING", "result": "REAL RESULT", "root": "ROOT", "life": "B-ROLL", "graphic": "GRAPHIC"},
+  "card_colors": {"NAIL": "0x5c4a1e", "PEN ON NAIL": "0x1e4d5c", "TALKING": "0x7a1c18", "REAL RESULT": "0x2d5c3a", "ROOT": "0x4a2a5c", "B-ROLL": "0x3d2522"},
+  "still_look": "Vertical 9:16 photo that looks like a phone snapshot, natural light, real skin texture. The subject sits in the upper middle of the frame, with room above and below. No text, numbers, logos, labels or arrows added.",
+  "pen_end_still": "Same scene at the end of the movement: the smooth brush rests on the nail, the pen label faces the camera.",
+  "still_reference": "For pen shots add the Pen 2.0 packshot as reference.",
+  "pen_look": "is it Pen 2.0, clicked and brushed? Check the label frame by frame",
+  "hero": "the nail",
+  "reuse_stop_words": ["nail"],
+  "click_to_record": "Record the real Pen 2.0 click",
+  "safe_zone": [285, 1635],
+  "subject_bottom": 1000,
+  "captions": {"color": "#ffffff", "outline": "#000000", "bottom": 557, "kapecut_y": 1330, "kapecut_note_y": 1404},
+  "results_disclaimer": "Resultaat verschilt per persoon",
+  "banned_patterns": [
+    "gene(es|ze)\\w*",
+    "99[.,]7",
+    "94\\s?%",
+    "bologna",
+    "klinisch\\w*",
+    "dood(t|en)\\b[^.?!]*schimmel",
+    "schimmel[^.?!]*\\bdood(t|en)?\\b",
+    "(binnen|in|na) (\\d+|een|twee|drie|vier|zes) (dagen|weken)\\b[^.?!]*(weg|resultaat|schimmelvrij)",
+    "(weg|resultaat|schimmelvrij)[^.?!]*(binnen|in|na) (\\d+|een|twee|drie|vier|zes) (dagen|weken)\\b"
+  ],
+  "typo_patterns": ["tea-?tree-?olie", "tea-tree olie", "thea tree", "tee tree", "tea three", "aloe vera", "kalk nagels?", "nagel verzorgings\\w*"],
+  "offer_patterns": ["€", "korting", "gratis", "actie", "aanbieding", "\\beuro\\b", "\\d\\s?%"],
+  "cta_words": ["klik", "tik", "bekijk", "kijk", "lees", "doe", "ontdek", "bestel", "probeer", "vraag", "kies", "link", "test", "keuzehulp", "geld terug"],
+  "checklist": {
+    "nail": "Nail visible in the first 3 seconds, ideally the first frame",
+    "pen": "Pen 2.0 clicked and brushed on the nail",
+    "hook": "Hook names a mistake, or the brief asks for something else",
+    "tone": "No humor, and no offer at the start",
+    "voice": "Voice sounds human",
+    "shots": "Every shot 3 seconds or shorter",
+    "safe": "Nail, pen and captions inside the 4:5 safe area",
+    "dutch": "Dutch spelling checked",
+    "claims": "Every claim allowed by claims.md",
+    "stage": "TEEP stage named and landing page matches",
+    "ratios": "Both ratios exported"
+  },
+  "result_labels": {"spend": 2000, "winner_roas": 2, "mid_roas": 1.5, "loser_spend": 500},
+  "steps": {
+    "plan": "Turns your brief into a plan",
+    "strategy": "Customer insight, TEEP stage and angle",
+    "hooks": "Dutch hooks, mistake first",
+    "scripts": "Dutch scripts with English beside them",
+    "shots": "Plans every shot, nail first",
+    "audio": "Dutch voice, soft music, pen click",
+    "clips": "Collects the clips",
+    "edit": "Cuts, captions, exports and KapeCut",
+    "review": "Runs the Supplend checklist",
+    "report": "Tells you what is ready and what needs you"
+  },
+  "files": {"product": "products/nagelverzorgingspen.md"},
+  "knows": {
+    "manager": ["claims", "product", "customer", "audit", "production", "concepts", "team"],
+    "strategist": ["claims", "product", "customer", "audit", "competitors", "concepts"],
+    "hookwriter": ["claims", "product", "customer", "audit", "concepts"],
+    "scriptwriter": ["claims", "product", "customer", "audit", "concepts"],
+    "visual": ["claims", "product", "audit", "production"],
+    "audio": ["claims", "production"],
+    "editor": ["claims", "production"],
+    "reviewer": ["claims", "product", "customer", "audit", "production"]
+  },
+  "agent_rules": {
+    "manager": {
+      "who": "Carlos Leeseman, the creative strategist, decides concepts and approves ads. The team helps Runard edit from his briefs and suggests extra hooks. It never replaces Carlos's strategy.",
+      "language_rule": "Runard does not read Dutch, so give the English meaning with any Dutch.",
+      "viewer": "Would a Dutch person over 45 believe it and feel respected?",
+      "brief_source": "A brief from Carlos or Thomas is followed as written"
+    },
+    "strategist": {
+      "who": "Carlos decides the strategy, so you fill gaps with suggestions and never change what a brief already says.",
+      "path": "Work from insight to ad: the moment, their own words, the TEEP stage, the ad, the page.",
+      "plan": "Name one TEEP stage and the landing page that continues the same story. Watch the 70/30 split and the 2/3/3/2 mix, and say where this concept helps or hurts them.",
+      "quotes": "Keep customer quotes in Dutch with the English meaning after them."
+    },
+    "hookwriter": {
+      "language_rule": "You write the first seconds, in Dutch.",
+      "voice": "said calmly, in words a Dutch person over 45 uses with a friend. Say \"je\". Mistake hooks come first: name something they do wrong or a reason it keeps coming back.",
+      "types": "The other types are question, bold claim, problem, POV and testimonial.",
+      "first_second": "The viewer sees the nail in the first second.",
+      "tone": "Serious and warm. No jokes, no shaming, and no price or deal in the hook."
+    },
+    "scriptwriter": {
+      "language_rule": "in natural spoken Dutch for people over 45, with the English meaning beside it.",
+      "voice": "Write how a calm, kind person talks: \"je\", short sentences,",
+      "spelling": "Write \"tea tree olie\" and check every spelling.",
+      "beats": "The beats are the mistake, the root story, the pen demo, proof, and a call to action that fits the TEEP stage. In the demo, describe what we see: click, twist, a thin layer up to the nagelriem, twice a day. Proof means a true fact from the brand files or the brief. Trigger ads are the exception: stay in the small human moment, show little product and end softly. Exploration sends people to read or find out, Evaluation to see the proof or the guarantee, Purchase to the deal. Use a price only in a Purchase ad.",
+      "narrator": "The narrator is a neutral voice. It never says \"I had this too\", \"my customers\" or \"as a pedicurist\" unless the brief names the real person."
+    },
+    "visual": {
+      "must_show": "The first clip of every hook shows the nail. The demo shows the new Pen 2.0 being clicked and twisted, and the brush laying a thin layer on the nail.",
+      "pace": "Something changes every 2 to 3 seconds.",
+      "framing": "Keep nail and pen in the upper middle of the frame,",
+      "kinds": "Kinds: nail, pen (the pen in use), talking (a real person or HeyGen presenter says the line), result (a real customer's nail over time), root (inside the nail), life (the situation around it), graphic (text, numbers, arrows, end card).",
+      "library": "Pen and nail shots are usually in the library, so plan ai mainly for what nobody can film, like the root. Results are always real. A whole ad should need only a few ai shots.",
+      "look": "Problem shots look like a phone filmed POV on a bed or sofa.",
+      "reference": "For the pen, refer to the packshot that goes along as reference."
+    },
+    "audio": {
+      "voice": "The voice is Dutch, calm and human. It carries the ad.",
+      "sound": "Music is a soft bed that nobody notices: warm, slow, instrumental, no lead melody, no vocals, no drop. The only sound effect is the real pen click, and it is clearly heard."
+    },
+    "editor": {
+      "rules": "the nail is on frame one, no shot is longer than 3 seconds, the pace is calm, captions are large, white and outlined, at most 5 words a line and inside the 4:5 area. Real results carry \"Resultaat verschilt per persoon\".",
+      "tracks": "separate voice, music and click tracks"
+    },
+    "reviewer": {
+      "language_rule": "Runard does not read Dutch, so explain everything in English and quote the Dutch.",
+      "viewer": "would a Dutch person over 45 with this problem stop?",
+      "cta": "is the next step clear, and does it fit the TEEP stage?",
+      "claims": "Check the Dutch like a careful native proofreader, and hold every claim against claims.md. A root-story line that is no stronger than the site's own wording is fine. Name a claim as unsure only when a careful person would really ask Carlos."
+    }
+  }
+}

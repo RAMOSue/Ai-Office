@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>EditR Studio</title>
+<link rel="stylesheet" href="./fonts.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='104' fill='%230B0B0C'/><g transform='translate(-895.6 436) scale(1.8)' fill='%23EC3927'><path d='M726.64 -105H568.32L584.07 -200H669.03Q692.93 -200 708.9 -191.48Q724.87 -182.95 731.79 -167.32Q738.7 -151.68 735.21 -130.2Q732.88 -116.35 726.64 -105ZM624.29 -105.77H649.17Q657.62 -105.77 664.27 -108.86Q670.91 -111.95 675.21 -117.45Q679.5 -122.95 680.71 -130.2Q682.59 -141.21 676.28 -147.92Q669.97 -154.63 657.36 -154.63H632.39L624.29 -105.77Z'/><path d='M540.91 0 556.66 -95H709.99Q709.68 -94.61 709.37 -94.23Q699.56 -82.18 685.26 -74.49L709.5 0H652.59L632.97 -62.55H607.12L596.75 0Z'/></g></svg>">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.js" } }
+</script>
+<style>
+  /* EditR brand: near-black, white, red. Red = rolling, green = done, amber = error. */
+  :root{
+    color-scheme:dark;
+    --panel:rgba(18,18,18,.88); --field:#1c1c1e; --text:#f5f7f4; --dim:#a9a9a9; --line:rgba(255,255,255,.14);
+    --red:#ec3927; --deep:#b3141c; --green:#6ee08a; --amber:#ffb224;
+    --display:Anton,Impact,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;overflow:hidden;font:13px/1.4 "DM Sans","Segoe UI",system-ui,sans-serif;color:var(--text);
+    background:radial-gradient(900px 620px at 50% 52%, #3a1512 0%, #190d0d 48%, #0b0b0c 100%) #0b0b0c; touch-action:none}
+  body.night{background:radial-gradient(900px 620px at 50% 52%, #170807 0%, #090505 48%, #020202 100%) #020202}
+  #app{position:fixed;inset:0}
+  canvas{display:block}
+  .labels{position:absolute;inset:0;pointer-events:none}
+  .panel{position:fixed;background:var(--panel);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:12px;z-index:5}
+  h3{margin:0 0 8px;font:400 17px/1.2 var(--display);letter-spacing:.02em;text-transform:uppercase;display:flex;align-items:center;gap:8px}
+  h3 .sp{flex:1}
+  button,select,input{font:inherit;color:var(--text);background:var(--field);border:1px solid var(--line);border-radius:8px;padding:7px 10px}
+  button{cursor:pointer;white-space:nowrap;font-weight:600} button:hover{border-color:rgba(255,255,255,.4)}
+  :focus-visible{outline:2px solid #fff;outline-offset:2px}
+  button.primary{background:var(--deep);color:#fff;border-color:var(--deep);font-weight:700} button.primary:hover{background:#cf1d20}
+  button.small{padding:4px 9px;font:600 12px/1.4 "DM Sans","Segoe UI",sans-serif;letter-spacing:0;text-transform:none}
+
+  /* bottom controls */
+  #bar{bottom:14px;left:50%;transform:translateX(-50%);padding:8px;width:min(720px,calc(100vw - 670px));min-width:420px;margin:0}
+  #bar>div{display:flex;gap:8px;align-items:center} #bar>div+div{margin-top:8px}
+  .sp{flex:1}
+  #notch .title{flex:none;line-height:0;padding-left:6px} #notch .title svg{height:32px;width:auto}
+  #rec{flex:none;font-weight:700;font-size:11px;letter-spacing:.08em;font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:6px;padding:0 6px}
+  #rec:before{content:"";width:8px;height:8px;border-radius:50%;background:#bdbdbd}
+  #rec.on:before{background:var(--red);animation:pulse 1s infinite}
+  #project{flex:0 1 150px;min-width:60px}
+  #prompt{flex:1;min-width:60px}
+  #callBtn{position:relative;display:grid;place-items:center;width:42px;height:36px;padding:6px;overflow:visible}
+  #callBtn .call-icon{width:21px;height:21px;overflow:visible}
+  #callBtn.has-calls .call-icon{animation:phone-ring .8s ease-in-out infinite;transform-origin:50% 20%}
+  #callBtn .call-badge{position:absolute;top:-7px;right:-7px;min-width:19px;height:19px;padding:0 4px;display:grid;place-items:center;border:2px solid #121212;border-radius:999px;background:#ed2635;color:#fff;font-size:10px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+  #callBtn .call-badge[hidden]{display:none}
+  @keyframes phone-ring{0%,100%{transform:rotate(0)}12%,36%,60%{transform:rotate(-13deg)}24%,48%,72%{transform:rotate(13deg)}84%{transform:rotate(0)}}
+
+  /* the Manager: decisions and chat, above the bottom controls */
+  #chat{bottom:112px;left:50%;transform:translateX(-50%);width:min(720px,calc(100vw - 670px));min-width:420px;max-height:44vh;overflow:auto;padding:14px;display:none}
+  #chat.open{display:block}
+  .call{display:flex;gap:9px;padding:5px 0} .call .dot{flex:none;margin-top:5px} .call span{color:var(--dim)}
+  #talk:not(:empty){margin-top:8px}
+  .msg{padding:6px 10px;border-radius:8px;background:rgba(255,255,255,.07);margin-top:6px;white-space:pre-line;overflow-wrap:anywhere;width:fit-content;max-width:88%}
+  .msg.me{margin-left:auto;background:var(--deep)}
+
+  /* crew (top-left) */
+  #team{top:14px;left:14px;width:314px;padding:14px;max-height:calc(100vh - 110px);overflow:auto}
+  #teamSummary{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap}
+  .agent{display:flex;gap:10px;align-items:center;padding:4px 6px;border-radius:10px;cursor:pointer;border:1px solid transparent}
+  .agent:hover{background:rgba(255,255,255,.06)} .agent.sel{border-color:var(--line);background:rgba(255,255,255,.08)}
+  .av{width:44px;height:44px;border-radius:10px;background:#2a2a2b;flex:none;overflow:hidden;border-bottom:3px solid var(--c)}
+  .av img{width:100%;height:100%;object-fit:cover;display:block}
+  .info{flex:1;min-width:0}
+  .nm{font-weight:700;display:flex;gap:4px;align-items:center;line-height:1.25} .nm span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .nm input{width:100%;padding:1px 6px;font-weight:700}
+  .pen{padding:0 5px;border:0;background:none;color:var(--dim);font-size:13px;line-height:1.2} .pen:hover{color:#fff}
+  .rl{font-size:12px;line-height:1.25}
+  .doing{color:var(--dim);font-size:11.5px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .st{font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px;background:rgba(255,255,255,.08);color:var(--dim);white-space:nowrap}
+  .st.active{background:var(--deep);color:#fff} .st.waiting{color:#fff}
+  .st.error,.st.offline{background:rgba(255,178,36,.16);color:var(--amber)} .st.done{background:rgba(110,224,138,.14);color:var(--green)}
+  @keyframes pulse{50%{opacity:.25}}
+  #agentCard{margin-top:8px;padding:10px;border-radius:10px;background:rgba(255,255,255,.06);font-size:12px}
+  #agentCard span{color:var(--dim)}
+  #agentCard .roomBtn{margin-top:8px;font:600 11px/1 inherit;padding:6px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:inherit;cursor:pointer}
+  #agentCard .roomBtn:hover{background:rgba(255,255,255,.16)}
+  .row{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+  #meetingBtn,#freeBtn{width:100%;margin-top:8px}
+  #meetingBtn.active{background:#6e1426;border-color:#e0b04a}
+
+  /* activity (right) */
+  #activity{top:14px;right:14px;width:300px;padding:14px;bottom:86px;display:flex;flex-direction:column}
+  #usage{display:grid;gap:3px;margin-bottom:14px}
+  .activity-fold{flex:none;margin-bottom:10px}
+  .activity-fold>summary{list-style:none;cursor:pointer}
+  .activity-fold>summary::-webkit-details-marker{display:none}
+  .activity-fold summary h3{margin:0 0 7px;user-select:none}
+  .activity-fold:not([open]) summary h3{margin-bottom:0}
+  .fold-preview{max-width:125px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--dim);font:500 11px/1.2 "DM Sans","Segoe UI",sans-serif}
+  .fold-chevron{color:var(--dim);font:700 15px/1 "DM Sans","Segoe UI",sans-serif;transition:transform .18s}
+  .activity-fold:not([open]) .fold-chevron{transform:rotate(-90deg)}
+  .u{display:grid;grid-template-columns:12px 1fr 40px 40px 42px 30px;gap:4px;align-items:center;font-size:12px}
+  .u b{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .u span:not(.dot){color:var(--dim);font-variant-numeric:tabular-nums;text-align:right} .u.head{font-size:11px}
+  .dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+  #feed{flex:1;overflow:auto;background:#0b0b0c;border-radius:8px;padding:8px;display:flex;flex-direction:column;gap:8px;color:#d4d4d4}
+  .ev{display:flex;gap:7px;align-items:flex-start;padding:0}
+  .ev-avatar{width:30px;height:30px;border-radius:9px;overflow:hidden;flex:none;background:#252527;border-bottom:2px solid var(--agent-color)}
+  .ev-avatar img{width:100%;height:100%;display:block;object-fit:cover}
+  .ev-body{min-width:0;flex:1}
+  .ev-head{display:flex;align-items:center;gap:5px;margin:0 0 3px;font-size:10px;line-height:1.2}
+  .ev-head b{color:var(--agent-color);font-size:11px}
+  .ev-head span{color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+  .ev-head time{margin-left:auto;color:#777;font:9px/1 Consolas,"Cascadia Code",monospace;flex:none}
+  .ev-text{padding:6px 8px;border-left:2px solid var(--agent-color);border-radius:3px 8px 8px 8px;background:rgba(255,255,255,.07);font-size:11.5px;line-height:1.35;overflow-wrap:anywhere}
+  .ev-meta{display:flex;align-items:flex-start;gap:5px;margin:3px 0 0;color:#888;font:9px/1.3 Consolas,"Cascadia Code",monospace}
+  .ev-meta code{font:inherit;color:#aaa;min-width:0;overflow-wrap:anywhere}
+  .ev-current .ev-text{background:rgba(236,57,39,.14);box-shadow:inset 0 0 0 1px rgba(236,57,39,.22)}
+  .k{flex:none;font-size:9.5px;font-weight:800;padding:1px 5px;border-radius:4px;background:#3a3a3a;color:#fff;min-width:42px;text-align:center}
+  .k.bash{background:var(--deep)}.k.write{background:#f5f7f4;color:#0b0b0c}.k.api{background:#777}.k.working{background:var(--deep)}
+  .empty{color:var(--dim);font:12px/1.5 "DM Sans","Segoe UI",sans-serif;padding:6px}
+  #feed{min-height:70px}
+  #creditQuote:empty{display:none}
+  .credit-quote{flex:none;margin:0 0 10px;padding:10px;border:1px solid rgba(236,57,39,.55);border-radius:9px;background:rgba(236,57,39,.1)}
+  .credit-quote.needs-carlos{border-color:rgba(255,178,36,.65);background:rgba(255,178,36,.09)}
+  .credit-quote.stale{border-color:rgba(255,178,36,.65);background:rgba(255,178,36,.09)}
+  .credit-quote.declined{border-color:var(--line);background:rgba(255,255,255,.04)}
+  .credit-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+  .credit-head b{font-size:12px}
+  .credit-badge{font-size:9px;font-weight:800;letter-spacing:.06em;color:#ff9a8f}
+  .needs-carlos .credit-badge{color:var(--amber)}
+  .credit-items{display:grid;gap:4px;margin:8px 0;font-size:11px}
+  .credit-item{display:flex;justify-content:space-between;gap:8px;color:var(--dim)}
+  .credit-item span:last-child{color:var(--text);font-variant-numeric:tabular-nums;text-align:right}
+  .credit-total{padding-top:7px;border-top:1px solid var(--line);font-size:11px;line-height:1.45}
+  .credit-total b{color:#fff}
+  .credit-note{margin-top:7px;color:var(--dim);font-size:10.5px;line-height:1.4}
+  .credit-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:9px}
+  .credit-actions button{white-space:normal;padding:6px;font-size:10.5px}
+  .credit-warning{margin-top:8px;padding:7px 8px;border-radius:7px;background:rgba(255,178,36,.1);color:#ffd27b;font-size:10.5px;line-height:1.4}
+  #result video{width:100%;height:min(220px,28vh);border-radius:8px;margin-top:8px;background:#000;display:block}
+  .tabs{display:flex;gap:5px;margin-top:10px;flex-wrap:wrap} .tabs .on{background:#f5f7f4;color:#0b0b0c}
+  .hook{margin-top:8px;font-size:12px;font-weight:600} .hook span{color:var(--dim);font-weight:400}
+
+  /* top strip */
+  #notch{top:14px;left:50%;transform:translateX(-50%);padding:9px 14px;display:flex;gap:14px;align-items:center;max-width:calc(100vw - 670px)}
+  #conns{display:flex;gap:6px;flex-wrap:wrap}
+  .conn{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;padding:4px 7px;border:1px solid var(--line);border-radius:8px;background:rgba(255,255,255,.06);transition:border-color .2s,box-shadow .2s}
+  .conn-logo{width:20px;height:20px;display:grid;place-items:center;flex:none;filter:grayscale(1) opacity(.48);transition:filter .2s}
+  .conn-logo svg,.conn-logo img{display:block;width:100%;height:100%;object-fit:contain}
+  .conn.connected{border-color:rgba(110,224,138,.42);box-shadow:0 0 10px rgba(110,224,138,.2)}
+  .conn.connected .conn-logo{filter:drop-shadow(0 0 4px rgba(110,224,138,.9)) drop-shadow(0 0 8px rgba(110,224,138,.55))}
+  .conn.error,.conn.not-found,.conn.not-connected{border-color:var(--line)}
+  .conn small{color:var(--dim)} .conn a{color:inherit;text-decoration:none;opacity:.7}
+  #concept{font-size:12.5px;padding:2px 2px 8px} #concept:empty{display:none} #concept span{color:var(--dim);font-size:11.5px}
+  #weekly{font-size:12px;color:var(--dim)}
+  #weekly b{color:var(--text)}
+  .spark{display:inline-flex;gap:2px;align-items:flex-end;height:18px;margin-left:4px;vertical-align:bottom}
+  .spark i{width:5px;background:var(--red);border-radius:1px}
+  #panelsBtn{position:fixed;right:14px;bottom:14px;z-index:6}
+
+  /* step 8: the Producer workflow, helper lights, status-only chat, Waiting for you */
+  #workflow{margin-bottom:12px;font-size:12px}
+  .wf-job{font-weight:700;margin-bottom:6px} .wf-job span{color:var(--dim);font-weight:400}
+  .wf-steps{display:grid;gap:2px;margin:0 0 8px;padding:0;list-style:none}
+  .wf-steps li{display:flex;gap:6px;align-items:baseline;padding:2px 6px;border-radius:6px;color:var(--dim)}
+  .wf-steps li b{flex:none;width:14px;color:var(--text);font-variant-numeric:tabular-nums}
+  .wf-steps li.done{color:#7d7d7d} .wf-steps li.now{background:rgba(236,57,39,.16);color:var(--text);box-shadow:inset 2px 0 0 var(--red)}
+  .wf-gate{margin-left:auto;flex:none;font-size:9.5px;font-weight:800;letter-spacing:.05em;color:var(--amber)}
+  .wf-card{padding:8px 10px;border-radius:9px;background:rgba(255,255,255,.06);font:11.5px/1.45 Consolas,"Cascadia Code",monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+  .wf-card span{color:var(--dim)}
+  .wf-gatenow{margin-top:6px;color:var(--amber);font-size:11.5px}
+  .agent.dim{opacity:.5} .agent.dim:hover{opacity:.85}
+  .agent.lit{background:rgba(236,57,39,.12);box-shadow:inset 0 0 0 1px rgba(236,57,39,.45)}
+  .agent .doing.lit{color:#ffb3aa;white-space:normal}
+  .tracked{margin-top:8px;color:var(--dim);font-size:11px;line-height:1.4}
+  #statusOnly{margin-top:6px;font-size:11.5px;font-weight:600;color:var(--amber);text-align:center}
+  #waiting{display:grid;gap:6px;max-height:34vh;overflow:auto}
+  .wait-group{font-size:10.5px;font-weight:800;letter-spacing:.05em;color:var(--dim);text-transform:uppercase;margin-top:4px}
+  .wait{padding:7px 8px;border-radius:8px;background:rgba(255,255,255,.06);border-left:2px solid var(--amber);font-size:11.5px;line-height:1.35;overflow-wrap:anywhere}
+  .wait small{display:block;color:var(--dim);margin-top:3px}
+  .wait code{display:block;margin-top:4px;font:10.5px/1.35 Consolas,"Cascadia Code",monospace;color:#e6e6e6;white-space:pre-wrap}
+  .wait .kind{font-size:9.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--amber);margin-right:5px}
+
+  /* 3D labels */
+  .tag{transform:translateY(-6px);display:flex;align-items:center;gap:5px;background:rgba(11,11,12,.86);border:1px solid var(--line);color:var(--text);
+    padding:3px 8px 3px 7px;border-radius:6px;font-size:11.5px;white-space:nowrap}
+  .tag b{color:#fff} .tag .role{color:var(--dim);font-size:10.5px}
+  .tag .dot{width:7px;height:7px;background:var(--c)}
+  .tag[data-status=active] .dot{background:var(--red);animation:pulse 1s infinite}
+  .tag[data-status=error] .dot{background:var(--amber)} .tag[data-status=done] .dot{background:var(--green)}
+  body.far .tag .role{display:none} body.far .tag{font-size:11px;padding:2px 7px 2px 6px}
+  .tag.hover{border-color:#fff}
+  .bubble{background:#fff;color:#0b0b0c;padding:6px 11px;border-radius:12px;font-size:12.5px;font-weight:700;
+    opacity:0;transition:opacity .2s;white-space:nowrap;position:relative}
+  .bubble:after{content:"";position:absolute;left:50%;bottom:-6px;margin-left:-6px;border:6px solid transparent;border-bottom:0;border-top-color:#fff}
+  .bubble.show{opacity:1}
+
+  #toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);background:#f5f7f4;color:#0b0b0c;font-weight:600;padding:8px 14px;border-radius:8px;opacity:0;transition:opacity .25s;z-index:20;pointer-events:none}
+  #toast.show{opacity:1}
+  body.hide-panels #team, body.hide-panels #activity{display:none}
+  @media (max-width:1100px){
+    #bar{left:14px;right:14px;transform:none;width:auto;min-width:0;bottom:70px}
+    #chat{left:14px;right:14px;transform:none;width:auto;min-width:0;top:auto;bottom:180px;z-index:7}
+    #toast{bottom:180px}
+    #team{max-width:calc(50vw - 20px);max-height:45vh} #activity{max-width:calc(50vw - 20px);top:14px;bottom:auto;height:45vh}
+    #notch{left:14px;transform:none;max-width:calc(100vw - 140px)} #weekly{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<div id="team" class="panel">
+  <h3>Producer workflow</h3>
+  <div id="workflow"><div class="empty">Loading…</div></div>
+  <h3>The crew</h3>
+  <div id="teamSummary"></div>
+  <div id="teamList"></div>
+  <div id="tracked" class="tracked"></div>
+  <div id="agentCard"></div>
+  <div class="row"><button class="small" id="nightBtn">Shoot mode</button><button class="small" id="resetBtn">Reset view</button></div>
+  <button type="button" id="freeBtn" title="Switch between staying in their offices and free time. Whoever has work always goes to the working tables"></button>
+  <button type="button" class="primary" id="meetingBtn" aria-pressed="false">Let’s have a meeting</button>
+</div>
+
+<div id="notch" class="panel">
+  <div class="title" data-logo></div>
+  <div id="conns"></div>
+  <div id="weekly"></div>
+</div>
+
+<form id="bar" class="panel">
+  <div>
+    <span id="rec">READY</span><span class="sp"></span>
+    <select id="project" title="Which ad you are talking about" aria-label="Ad project"></select>
+    <button type="button" id="openBtn" title="Open this ad's folder">Open folder</button>
+    <button type="button" id="callBtn" title="Decisions and chat with the Manager" aria-label="Open chat with the Manager" aria-expanded="false">
+      <svg class="call-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.84.58 2.8.7a2 2 0 0 1 1.73 2.03z"/>
+      </svg>
+      <span class="call-badge" aria-hidden="true" hidden></span>
+    </button>
+    <button type="button" id="stopBtn" class="primary" style="display:none" title="Stop the team now, including the Claude call that is running">Stop</button>
+    <button type="button" id="demoBtn" title="Free: makes a demo ad without Claude, with a stand-in voice and clips">Demo</button>
+  </div>
+  <div>
+    <input id="prompt" aria-label="Ask for the status" autocomplete="off" placeholder="Type status">
+    <button class="primary" id="sendBtn">Send</button>
+  </div>
+  <div id="statusOnly" role="note">Status only. Give instructions in VS Code (Claude Code).</div>
+</form>
+
+<div id="chat" class="panel"><div id="decisions"></div><div id="talk" aria-live="polite"></div></div>
+
+<div id="activity" class="panel">
+  <details id="waitingSection" class="activity-fold" open>
+    <summary><h3><span>Waiting for you</span><span id="waitingCount" class="fold-preview"></span><span class="sp"></span><span class="fold-chevron" aria-hidden="true">⌄</span></h3></summary>
+    <div id="waiting"></div>
+  </details>
+  <details id="conceptSection" class="activity-fold" open>
+    <summary><h3><span>Concept</span><span id="conceptPreview" class="fold-preview"></span><span class="sp"></span><span class="fold-chevron" aria-hidden="true">⌄</span></h3></summary>
+    <div id="concept"></div>
+  </details>
+  <div id="creditQuote"></div>
+  <details id="usageSection" class="activity-fold" open>
+    <summary><h3><span>Usage this run</span><span class="sp"></span><span class="fold-chevron" aria-hidden="true">⌄</span></h3></summary>
+    <div id="usage"></div>
+  </details>
+  <h3>Live activity</h3>
+  <div id="feed"></div>
+  <div id="result"></div>
+</div>
+
+<button id="panelsBtn">Hide panels</button>
+<div id="toast"></div>
+
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>

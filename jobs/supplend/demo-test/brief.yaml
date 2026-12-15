@@ -1,0 +1,23 @@
+# TEST JOB for build step 3: example words from the free demo. Not a real ad.
+demo: true
+client: supplend
+concept: C012
+title: the pedicure gave up on me (tool test)
+product: Supplend Nagelverzorgingspen
+goal: test the tools
+job_type: new ad
+style: calm voice-over
+format: demo
+methods: []
+platforms: [Meta]
+length: 30
+ratios: ["9:16", "4:5"]
+audience: people over 45 with kalknagels
+mood: calm
+edit_path: B
+references: none
+footage: []
+people_available: []
+variants: 3
+deadline:
+credits_ok_up_to: 0

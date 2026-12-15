@@ -1,0 +1,8 @@
+.env
+projects/*/.work/
+projects/*/.lock
+office/live_status.json
+__pycache__/
+usage.jsonl
+results.jsonl
+_backup/

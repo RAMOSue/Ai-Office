@@ -1,0 +1,16 @@
+{
+  "note": "AI shots only. still and end_still are for Nano Banana Pro, motion is for Kling. look is added to every still.",
+  "look": "Vertical 9:16 photo that looks like a phone snapshot, natural light, real skin texture. The subject sits in the upper middle of the frame, with room above and below. No text, numbers, logos, labels or arrows added.",
+  "clips": {
+    "angle1-02-root-a": {
+      "still": "Clean 3D cross-section of a toe, nail plate and nail root clearly visible, soft neutral background",
+      "end_still": "",
+      "motion": "Slow push-in towards the nail root"
+    },
+    "angle1-03-root-a": {
+      "still": "Clean 3D cross-section of a toe, nail plate and nail root clearly visible, soft neutral background",
+      "end_still": "",
+      "motion": "Slow push-in towards the nail root"
+    }
+  }
+}

@@ -1,0 +1,28 @@
+test_banned_words (test_client.ClientTests.test_banned_words) ... ok
+test_every_prompt_is_filled_in_from_the_client (test_client.ClientTests.test_every_prompt_is_filled_in_from_the_client) ... ok
+test_no_claim_is_approved_by_the_team (test_client.ClientTests.test_no_claim_is_approved_by_the_team) ... ok
+test_rules_json_switches_the_nail_rule (test_client.ClientTests.test_rules_json_switches_the_nail_rule) ... ok
+test_banned_claim_anywhere (test_tools.CheckTests.test_banned_claim_anywhere) ... ok
+test_changed_wording (test_tools.CheckTests.test_changed_wording) ... ok
+test_client_leak (test_tools.CheckTests.test_client_leak) ... ok
+test_complete_job_passes_as_draft_and_as_final (test_tools.CheckTests.test_complete_job_passes_as_draft_and_as_final) ... ok
+test_delivery_step_counts_as_final (test_tools.CheckTests.test_delivery_step_counts_as_final) ... ok
+test_missing_required_field (test_tools.CheckTests.test_missing_required_field) ... ok
+test_needed_clip_card (test_tools.CheckTests.test_needed_clip_card) ... ok
+test_script_changed_after_approval (test_tools.CheckTests.test_script_changed_after_approval) ... ok
+test_shotlist_and_footage_fields (test_tools.CheckTests.test_shotlist_and_footage_fields) ... ok
+test_unapproved_claim_blocks_only_the_final (test_tools.CheckTests.test_unapproved_claim_blocks_only_the_final) ... ok
+test_unquoted_ratio (test_tools.CheckTests.test_unquoted_ratio) ... ok
+test_a_job_of_another_client_is_refused (test_tools.CreditGateTests.test_a_job_of_another_client_is_refused) ... ok
+test_free_tools_never_buy (test_tools.CreditGateTests.test_free_tools_never_buy) ... ok
+test_nothing_is_bought_without_the_exact_approval (test_tools.CreditGateTests.test_nothing_is_bought_without_the_exact_approval) ... ok
+test_spending_counts_across_jobs_and_projects_of_a_concept (test_tools.CreditGateTests.test_spending_counts_across_jobs_and_projects_of_a_concept) ... ok
+test_finds_known_cuts_and_keeps_descriptions (test_tools.FootageTests.test_finds_known_cuts_and_keeps_descriptions) ... ok
+test_approval_copies_the_chosen_clip_and_records_resolution (test_visual_reuse.VisualReuseTests.test_approval_copies_the_chosen_clip_and_records_resolution) ... ok
+test_manager_approval_updates_the_waiting_decision (test_visual_reuse.VisualReuseTests.test_manager_approval_updates_the_waiting_decision) ... ok
+test_suggests_matching_generated_and_supplied_clips_but_not_placeholders (test_visual_reuse.VisualReuseTests.test_suggests_matching_generated_and_supplied_clips_but_not_placeholders) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 7.044s
+
+OK

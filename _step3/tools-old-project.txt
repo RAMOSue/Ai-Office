@@ -1,0 +1,98 @@
+
+> python agent.py check projects/demo-c012-the-pedicure-gave-up-on-me-5
+Check passed (draft) for demo-c012-the-pedicure-gave-up-on-me-5
+exit code: 0
+
+> python agent.py mix projects/demo-c012-the-pedicure-gave-up-on-me-5
+Ad A: mix/A/mix.m4a, 25.6s, -14.2 LUFS (target -14), plus voice, ducked music and sfx
+Ad B: mix/B/mix.m4a, 24.0s, -14.2 LUFS (target -14), plus voice, ducked music and sfx
+Ad C: mix/C/mix.m4a, 24.2s, -14.1 LUFS (target -14), plus voice, ducked music and sfx
+exit code: 0
+
+> python agent.py captions projects/demo-c012-the-pedicure-gave-up-on-me-5
+Ad A: captions/A.srt, 21 captions, .ass for 9:16, 4:5
+Ad B: captions/B.srt, 20 captions, .ass for 9:16, 4:5
+Ad C: captions/C.srt, 20 captions, .ass for 9:16, 4:5
+exit code: 0
+
+> python agent.py frames projects/demo-c012-the-pedicure-gave-up-on-me-5 --clips --count 2
+clips/angle1-01-mistake-a.mp4: frames at 1.25, 3.75s. Sheet: frames/angle1-01-mistake-a-29d9f9/sheet-01.png
+clips/angle1-01-mistake-b.mp4: frames at 1.25, 3.75s. Sheet: frames/angle1-01-mistake-b-233ff6/sheet-01.png
+clips/angle1-02-root-a.mp4: frames at 1.25, 3.75s. Sheet: frames/angle1-02-root-a-fe5e9f/sheet-01.png
+clips/angle1-02-root-b.mp4: frames at 1.25, 3.75s. Sheet: frames/angle1-02-root-b-568878/sheet-01.png
+clips/angle1-03-root-a.mp4: frames at 1.25, 3.75s. Sheet: frames/angle1-03-root-a-832a97/sheet-01.png
+clips/angle1-03-root-b.mp4: frames at 1.25, 3.75s. Sheet: frames/angle1-03-root-b-278031/sheet-01.png
+clips/angle1-04-demo-a.mp4: frames at 1.25, 3.75s. Sheet: frames/angle1-04-demo-a-20ad03/sheet-01.png
+clips/angle1-04-demo-b.mp4: frames at 1.25, 3.75s. Sheet: frames/angle1-04-demo-b-47d16d/sheet-01.png
+clips/angle1-05-demo-a.mp4: frames at 1.25, 3.75s. Sheet: frames/angle1-05-demo-a-7dacf5/sheet-01.png
+clips/angle1-05-demo-b.mp4: frames at 1.25, 3.75s. Sheet: frames/angle1-05-demo-b-9efdc0/sheet-01.png
+clips/angle1-06-cta-a.mp4: frames at 1.25, 3.75s. Sheet: frames/angle1-06-cta-a-4aeff1/sheet-01.png
+clips/angle1-06-cta-b.mp4: frames at 1.25, 3.75s. Sheet: frames/angle1-06-cta-b-72905d/sheet-01.png
+clips/hook-a1-01-a.mp4: frames at 1.25, 3.75s. Sheet: frames/hook-a1-01-a-f80693/sheet-01.png
+clips/hook-a1-01-b.mp4: frames at 1.25, 3.75s. Sheet: frames/hook-a1-01-b-1050f6/sheet-01.png
+clips/hook-a1-02-a.mp4: frames at 1.25, 3.75s. Sheet: frames/hook-a1-02-a-0cb3dc/sheet-01.png
+clips/hook-a1-02-b.mp4: frames at 1.25, 3.75s. Sheet: frames/hook-a1-02-b-092e3a/sheet-01.png
+clips/hook-a1-03-a.mp4: frames at 1.25, 3.75s. Sheet: frames/hook-a1-03-a-563aaa/sheet-01.png
+clips/hook-a1-03-b.mp4: frames at 1.25, 3.75s. Sheet: frames/hook-a1-03-b-2f11d5/sheet-01.png
+exit code: 0
+
+> python agent.py footage projects/demo-c012-the-pedicure-gave-up-on-me-5
+clips/angle1-01-mistake-a.mp4: 5.0s, 1 shots, 3 frames. Sheet: frames/clips/angle1-01-mistake-a-29d9f9/sheet-01.png
+clips/angle1-01-mistake-b.mp4: 5.0s, 1 shots, 3 frames. Sheet: frames/clips/angle1-01-mistake-b-233ff6/sheet-01.png
+clips/angle1-02-root-a.mp4: 5.0s, 1 shots, 3 frames. Sheet: frames/clips/angle1-02-root-a-fe5e9f/sheet-01.png
+clips/angle1-02-root-b.mp4: 5.0s, 1 shots, 3 frames. Sheet: frames/clips/angle1-02-root-b-568878/sheet-01.png
+clips/angle1-03-root-a.mp4: 5.0s, 1 shots, 3 frames. Sheet: frames/clips/angle1-03-root-a-832a97/sheet-01.png
+clips/angle1-03-root-b.mp4: 5.0s, 1 shots, 3 frames. Sheet: frames/clips/angle1-03-root-b-278031/sheet-01.png
+clips/angle1-04-demo-a.mp4: 5.0s, 1 shots, 3 frames. Sheet: frames/clips/angle1-04-demo-a-20ad03/sheet-01.png
+clips/angle1-04-demo-b.mp4: 5.0s, 1 shots, 3 frames. Sheet: frames/clips/angle1-04-demo-b-47d16d/sheet-01.png
+clips/angle1-05-demo-a.mp4: 5.0s, 1 shots, 3 frames. Sheet: frames/clips/angle1-05-demo-a-7dacf5/sheet-01.png
+clips/angle1-05-demo-b.mp4: 5.0s, 1 shots, 3 frames. Sheet: frames/clips/angle1-05-demo-b-9efdc0/sheet-01.png
+clips/angle1-06-cta-a.mp4: 5.0s, 1 shots, 3 frames. Sheet: frames/clips/angle1-06-cta-a-4aeff1/sheet-01.png
+clips/angle1-06-cta-b.mp4: 5.0s, 1 shots, 3 frames. Sheet: frames/clips/angle1-06-cta-b-72905d/sheet-01.png
+clips/hook-a1-01-a.mp4: 5.0s, 1 shots, 3 frames. Sheet: frames/clips/hook-a1-01-a-f80693/sheet-01.png
+clips/hook-a1-01-b.mp4: 5.0s, 1 shots, 3 frames. Sheet: frames/clips/hook-a1-01-b-1050f6/sheet-01.png
+clips/hook-a1-02-a.mp4: 5.0s, 1 shots, 3 frames. Sheet: frames/clips/hook-a1-02-a-0cb3dc/sheet-01.png
+clips/hook-a1-02-b.mp4: 5.0s, 1 shots, 3 frames. Sheet: frames/clips/hook-a1-02-b-092e3a/sheet-01.png
+clips/hook-a1-03-a.mp4: 5.0s, 1 shots, 3 frames. Sheet: frames/clips/hook-a1-03-a-563aaa/sheet-01.png
+clips/hook-a1-03-b.mp4: 5.0s, 1 shots, 3 frames. Sheet: frames/clips/hook-a1-03-b-2f11d5/sheet-01.png
+Descriptions in clips.json are empty: the Producer looks at the sheets and fills them in.
+Transcription: NOT BUILT. Runard still has to choose ElevenLabs speech-to-text (costs credits) or a free local tool.
+exit code: 0
+
+> python agent.py refs projects/demo-c012-the-pedicure-gave-up-on-me-5 clips/hook-a1-01-a.mp4
+clips/hook-a1-01-a.mp4: 5.0s, 1 shots, 3 frames. Sheet: frames/refs/hook-a1-01-a-f80693/sheet-01.png
+exit code: 0
+
+> python agent.py quote projects/demo-c012-the-pedicure-gave-up-on-me-5
+Buy now: nothing (demo)
+Everything still planned: Higgsfield: 2 Nano Banana Pro stills × 2 = 4 + 2 Kling clips × 7.5 = 15. Total 19 credits
+Quote fingerprint: 26f4101c3c8dbbbbd38b
+exit code: 0
+
+> python agent.py kapecut projects/demo-c012-the-pedicure-gave-up-on-me-5
+Ad A: renders/A refreshed, 14 Scenes
+Ad B: renders/B refreshed, 14 Scenes
+Ad C: renders/C refreshed, 14 Scenes
+Open Notes: 0, saved in fixes.md
+exit code: 0
+
+> python agent.py pack projects/demo-c012-the-pedicure-gave-up-on-me-5
+pack/edit.md: beat sheet and cut list for 3 ads
+pack/needed-clips.md: 18 full cards
+Files: A_captions.srt, A_voice.m4a, B_captions.srt, B_voice.m4a, C_captions.srt, C_voice.m4a, click.mp3, edit.md, music.mp3, needed-clips.md
+Not cleared to publish: 1 open points
+exit code: 0
+
+> python agent.py render projects/demo-c012-the-pedicure-gave-up-on-me-5
+Ad A: renders/A, 25.63s, 9:16, 4:5 (has placeholders)
+Ad B: renders/B, 23.97s, 9:16, 4:5 (has placeholders)
+Ad C: renders/C, 24.2s, 9:16, 4:5 (has placeholders)
+exit code: 0
+
+> python agent.py buy projects/demo-c012-the-pedicure-gave-up-on-me-5
+Stopped: For an older project, approve also buys
+exit code: 1
+
+> python agent.py check projects/demo-c012-the-pedicure-gave-up-on-me-5
+Check passed (draft) for demo-c012-the-pedicure-gave-up-on-me-5
+exit code: 0

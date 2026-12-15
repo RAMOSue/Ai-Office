@@ -1,0 +1,85 @@
+{
+  "_help": "Every line shown on screen in renders/A. Nothing is approved: only Runard confirms exact wording in chat.",
+  "claims": [
+    {
+      "claim": "Kalknagels aanpakken bij de wortel.",
+      "english": "Tackle kalknagels at the root.",
+      "type": "root story, near medical",
+      "status": "needs review",
+      "approved_by": null,
+      "approved_wording_hash": null,
+      "source": "supplend.com headline; clients/supplend/claims.md (needs review)",
+      "date": "2026-12-09"
+    },
+    {
+      "claim": "De Supplend Nagelverzorgingspen",
+      "english": "The Supplend nail care pen",
+      "type": "product name",
+      "status": "needs review",
+      "approved_by": null,
+      "approved_wording_hash": null,
+      "source": "supplend.com; products/nagelverzorgingspen.md",
+      "date": "2026-12-09"
+    },
+    {
+      "claim": "Een dun laagje tot aan de nagelriem, twee keer per dag.",
+      "english": "A thin layer up to the cuticle, twice a day.",
+      "type": "use",
+      "status": "needs review",
+      "approved_by": null,
+      "approved_wording_hash": null,
+      "source": "clients/supplend/claims.md (needs review)",
+      "date": "2026-12-09"
+    },
+    {
+      "claim": "Met tea tree olie, vitamine C en aloë vera.",
+      "english": "With tea tree oil, vitamin C and aloe vera.",
+      "type": "ingredients",
+      "status": "needs review",
+      "approved_by": null,
+      "approved_wording_hash": null,
+      "source": "clients/supplend/claims.md (needs review)",
+      "date": "2026-12-09"
+    },
+    {
+      "claim": "Vegan",
+      "english": "Vegan",
+      "type": "ingredients",
+      "status": "needs review",
+      "approved_by": null,
+      "approved_wording_hash": null,
+      "source": "clients/supplend/claims.md (needs review)",
+      "date": "2026-12-09"
+    },
+    {
+      "claim": "365 dagen geld terug",
+      "english": "365 days money back",
+      "type": "guarantee",
+      "status": "needs review",
+      "approved_by": null,
+      "approved_wording_hash": null,
+      "source": "clients/supplend/claims.md (needs review)",
+      "date": "2026-12-09"
+    },
+    {
+      "claim": "Ontdek meer op supplend.com",
+      "english": "Find out more at supplend.com",
+      "type": "CTA",
+      "status": "needs review",
+      "approved_by": null,
+      "approved_wording_hash": null,
+      "source": "new line, CTA for Exploration",
+      "date": "2026-12-09"
+    },
+    {
+      "claim": "Bestrijdt de schimmel bij de wortel",
+      "english": "Fights the fungus at the root",
+      "type": "medical",
+      "status": "banned",
+      "approved_by": null,
+      "approved_wording_hash": null,
+      "source": "supplend.com; banned in clients/supplend/claims.md (killing fungus at all). NOT used",
+      "date": "2026-12-09"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+Note: Line hook-a1-03 needs 4 clips to stay under 3 seconds each, has 2
+Note: Line angle1-07-claim needs 2 clips to stay under 3 seconds each, has 1
+Note: Line angle1-08-feet needs 2 clips to stay under 3 seconds each, has 1
+FAIL: BANNED CLAIM in shotlist.json: "geneest"
+FAIL: BANNED CLAIM in scripts.md: "geneest"
+Check FAILED: 2 problems (draft) for 2026-12-09-bad-review-test

@@ -1,0 +1,110 @@
+{
+  "hook-a1-01-a": {
+    "file": "hook-a1-01-a.mp4",
+    "provider": "placeholder",
+    "sig": "5e9c153945e36d23d492",
+    "hash": "7e1c0ba1f952238cb3c9"
+  },
+  "hook-a1-01-b": {
+    "file": "hook-a1-01-b.mp4",
+    "provider": "placeholder",
+    "sig": "e74f22d32ef3207043fb",
+    "hash": "a93e1cb533f88fd871a3"
+  },
+  "angle1-01-mistake-a": {
+    "file": "angle1-01-mistake-a.mp4",
+    "provider": "placeholder",
+    "sig": "620e451db8c65fcbeb7e",
+    "hash": "96c5c37e9693657cf2f5"
+  },
+  "angle1-01-mistake-b": {
+    "file": "angle1-01-mistake-b.mp4",
+    "provider": "placeholder",
+    "sig": "922854debf051dee5782",
+    "hash": "f5740bf6a7de86eecd05"
+  },
+  "angle1-02-root-a": {
+    "file": "angle1-02-root-a.mp4",
+    "provider": "placeholder",
+    "sig": "684b238f52ef517085af",
+    "hash": "dd5a2ae121b3b64c5e5f"
+  },
+  "angle1-02-root-b": {
+    "file": "angle1-02-root-b.mp4",
+    "provider": "placeholder",
+    "sig": "680ad6632d64059683af",
+    "hash": "045efc6beb64a9439a4a"
+  },
+  "angle1-03-root-a": {
+    "file": "angle1-03-root-a.mp4",
+    "provider": "placeholder",
+    "sig": "684b238f52ef517085af",
+    "hash": "dd5a2ae121b3b64c5e5f"
+  },
+  "angle1-03-root-b": {
+    "file": "angle1-03-root-b.mp4",
+    "provider": "placeholder",
+    "sig": "680ad6632d64059683af",
+    "hash": "045efc6beb64a9439a4a"
+  },
+  "angle1-04-demo-a": {
+    "file": "angle1-04-demo-a.mp4",
+    "provider": "placeholder",
+    "sig": "8e53d3e88ac74e55375e",
+    "hash": "0f89b2622a4d1344037d"
+  },
+  "angle1-04-demo-b": {
+    "file": "angle1-04-demo-b.mp4",
+    "provider": "placeholder",
+    "sig": "ba490150bce751bbc706",
+    "hash": "b38484fc37ccb88e8a49"
+  },
+  "angle1-05-demo-a": {
+    "file": "angle1-05-demo-a.mp4",
+    "provider": "placeholder",
+    "sig": "8e53d3e88ac74e55375e",
+    "hash": "0f89b2622a4d1344037d"
+  },
+  "angle1-05-demo-b": {
+    "file": "angle1-05-demo-b.mp4",
+    "provider": "placeholder",
+    "sig": "ba490150bce751bbc706",
+    "hash": "b38484fc37ccb88e8a49"
+  },
+  "angle1-06-cta-a": {
+    "file": "angle1-06-cta-a.mp4",
+    "provider": "placeholder",
+    "sig": "56e7f42d2aea43041a35",
+    "hash": "1dc9e80029534ccaa471"
+  },
+  "angle1-06-cta-b": {
+    "file": "angle1-06-cta-b.mp4",
+    "provider": "placeholder",
+    "sig": "2f2c680dd5c1034b3791",
+    "hash": "ae4541ab39be6c25d674"
+  },
+  "hook-a1-02-a": {
+    "file": "hook-a1-02-a.mp4",
+    "provider": "placeholder",
+    "sig": "53e646af89963adc8f74",
+    "hash": "3f68d0967c66a6925f21"
+  },
+  "hook-a1-02-b": {
+    "file": "hook-a1-02-b.mp4",
+    "provider": "placeholder",
+    "sig": "e74f22d32ef3207043fb",
+    "hash": "a93e1cb533f88fd871a3"
+  },
+  "hook-a1-03-a": {
+    "file": "hook-a1-03-a.mp4",
+    "provider": "placeholder",
+    "sig": "729623f4be2e0ed141a4",
+    "hash": "ba9d58a3decd53efd315"
+  },
+  "hook-a1-03-b": {
+    "file": "hook-a1-03-b.mp4",
+    "provider": "placeholder",
+    "sig": "e74f22d32ef3207043fb",
+    "hash": "a93e1cb533f88fd871a3"
+  }
+}

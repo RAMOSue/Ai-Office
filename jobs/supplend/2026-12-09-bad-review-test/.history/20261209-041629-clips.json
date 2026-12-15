@@ -1,0 +1,26 @@
+{
+  "clips": [
+    {
+      "file": "footage/demo-cut-a.mp4",
+      "stamp": "5f9b2a450443ed4834fc",
+      "description": "",
+      "transcript": null,
+      "duration": 25.633,
+      "shots": [
+        {
+          "in": 0.0,
+          "out": 25.633,
+          "description": "",
+          "frames": [
+            "frames/clips/demo-cut-a-a28cef/0001.jpg",
+            "frames/clips/demo-cut-a-a28cef/0002.jpg",
+            "frames/clips/demo-cut-a-a28cef/0003.jpg"
+          ]
+        }
+      ],
+      "sheets": [
+        "frames/clips/demo-cut-a-a28cef/sheet-01.png"
+      ]
+    }
+  ]
+}

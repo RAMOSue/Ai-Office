@@ -1,0 +1,101 @@
+{
+  "clips": [
+    {
+      "file": "footage/clip1.mp4",
+      "stamp": "0d1bcd6672b63ea2b22d",
+      "description": "",
+      "transcript": null,
+      "scene": 0.3,
+      "duration": 2.5,
+      "shots": [
+        {
+          "in": 0.0,
+          "out": 2.5,
+          "description": "",
+          "frames": [
+            "frames/clips/clip1-0bef51/0001.jpg",
+            "frames/clips/clip1-0bef51/0002.jpg"
+          ]
+        }
+      ],
+      "sheets": [
+        "frames/clips/clip1-0bef51/sheet-01.png"
+      ]
+    },
+    {
+      "file": "footage/clip3.mp4",
+      "stamp": "0c25e31502fc85ab8a87",
+      "description": "",
+      "transcript": null,
+      "scene": 0.3,
+      "duration": 2.5,
+      "shots": [
+        {
+          "in": 0.0,
+          "out": 2.5,
+          "description": "",
+          "frames": [
+            "frames/clips/clip3-6c9746/0001.jpg",
+            "frames/clips/clip3-6c9746/0002.jpg"
+          ]
+        }
+      ],
+      "sheets": [
+        "frames/clips/clip3-6c9746/sheet-01.png"
+      ]
+    },
+    {
+      "file": "footage/clip4.mp4",
+      "stamp": "819a6d0e4960b5962ce0",
+      "description": "",
+      "transcript": null,
+      "scene": 0.3,
+      "duration": 4.2,
+      "shots": [
+        {
+          "in": 0.0,
+          "out": 2.1,
+          "description": "",
+          "frames": [
+            "frames/clips/clip4-ec8c08/0001.jpg",
+            "frames/clips/clip4-ec8c08/0002.jpg"
+          ]
+        },
+        {
+          "in": 2.1,
+          "out": 4.2,
+          "description": "",
+          "frames": [
+            "frames/clips/clip4-ec8c08/0003.jpg",
+            "frames/clips/clip4-ec8c08/0004.jpg"
+          ]
+        }
+      ],
+      "sheets": [
+        "frames/clips/clip4-ec8c08/sheet-01.png"
+      ]
+    },
+    {
+      "file": "footage/clip5.mp4",
+      "stamp": "86583a0f28cbe17ede49",
+      "description": "",
+      "transcript": null,
+      "scene": 0.3,
+      "duration": 2.5,
+      "shots": [
+        {
+          "in": 0.0,
+          "out": 2.5,
+          "description": "",
+          "frames": [
+            "frames/clips/clip5-d31cff/0001.jpg",
+            "frames/clips/clip5-d31cff/0002.jpg"
+          ]
+        }
+      ],
+      "sheets": [
+        "frames/clips/clip5-d31cff/sheet-01.png"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+== Fix round: 3 in JOB.md
+Note: Line hook-a1-03 needs 4 clips to stay under 3 seconds each, has 2
+Note: Line angle1-07-claim needs 2 clips to stay under 3 seconds each, has 1
+Note: Line angle1-08-feet needs 2 clips to stay under 3 seconds each, has 1
+FAIL: BANNED CLAIM in shotlist.json: "geneest"
+FAIL: BANNED CLAIM in scripts.md: "geneest"
+FAIL: Fix round 3 is over the limit of 2. Stop: ask Runard, with the open items in review.md
+Check FAILED: 3 problems (draft) for 2026-12-09-bad-review-test
+exit 1
+Saved review.json and review.md: Needs me, 14 to fix, 9 for Runard, fix round 3
+STOP: Fix round 3 is over the limit of 2. Stop: ask Runard, with the open items in review.md
+exit 1
+== restored to Fix round: 0
+Check FAILED: 2 problems (draft) for 2026-12-09-bad-review-test

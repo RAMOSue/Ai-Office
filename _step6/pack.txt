@@ -1,0 +1,5 @@
+pack/HOW-TO.md: step by step for CapCut desktop
+pack/edit.md: beat sheet and cut list for 1 ads
+pack/needed-clips.md: 3 full cards
+Files: A_captions.srt, A_voice.m4a, HOW-TO.md, click.mp3, edit.md, music.mp3, needed-clips.md, needed/01-l1-talk.mp4, needed/04-l2-b.mp4, needed/05-l3-a.mp4, safe-area_4x5.png, safe-area_9x16.png
+Not cleared to publish: 4 open points

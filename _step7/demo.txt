@@ -1,0 +1,166 @@
+=== 1. Hook example (TEST DATA)
+
+$ python agent.py result jobs/supplend/demo-test A spend=910 impressions=39500 views_3s=12245 thruplays=4041 roas=1.8 --note TEST DATA
+Logged for ad A: De grootste fout bij kalknagels? Te vroeg stoppen.. Not enough spend yet.
+No lesson proposed for ad A. The result is too thin or can't be compared:
+- no sibling to compare: log a result for ad B or C (differs from A in one thing only)
+Logged in JOB.md and results.jsonl only.
+(exit 0)
+
+$ python agent.py result jobs/supplend/demo-test B spend=820 impressions=41000 views_3s=5740 thruplays=1320 roas=0.9 --note TEST DATA
+Logged for ad B: Waarom komt die kalknagel steeds terug?. Loser.
+Proposed lesson L001 in learning/inbox.md (mistake hooks, weak signal (1 result; pattern = 2 to 3, rule candidate = 4+ each above €500 spend)). Nothing changes until Runard approves it:
+## L001
+- status: proposed
+- added: 2026-12-09
+- expires: 2027-12-09
+- kind: lesson
+- scope: client:supplend
+- source: results
+- key: hook_rate|hook_type|mistake>question
+- results: 1
+- lowest spend: 820
+- min spend: 500
+- strength: weak signal (1 result; pattern = 2 to 3, rule candidate = 4+ each above €500 spend)
+- evidence:
+  - 2026-12-09, jobs/supplend/demo-test, ad A vs B (differ in the hook only). TEST DATA. ad A "De grootste fout bij kalknagels? Te vroeg stoppen." (mistake): hook rate 31.0%, spend €910, 39,500 impressions, hold rate 33.0%; ad B "Waarom komt die kalknagel steeds terug?" (question): hook rate 14.0%, spend €820, 41,000 impressions, hold rate 23.0%. Sample: 1 comparison.
+- change file: clients/supplend/lessons.md
+- change text: Mistake hooks kept more viewers than question hooks (hook rate 31% vs 14%). Test mistake hooks before question hooks, and keep testing.
+- decided: 
+- reason: 
+(exit 0)
+=== 2. Too thin (TEST DATA)
+
+$ python agent.py result jobs/supplend/demo-test C spend=40 roas=0.5 --note TEST DATA
+Logged for ad C: Al van alles geprobeerd tegen je kalknagel?. Not enough spend yet.
+No lesson proposed for ad C. The result is too thin or can't be compared:
+- needs €500+ spend (ad C has €40)
+- needs 1,000+ impressions (add impressions= for ad C)
+- add 3s views and impressions for hook rate (views_3s= impressions=, or hook_rate=) for ad C
+Logged in JOB.md and results.jsonl only.
+(exit 0)
+
+$ python agent.py lessons list
+L001 [proposed] client:supplend, results, weak signal, expires 2027-12-09: Mistake hooks kept more viewers than question hooks (hook rate 31% vs 14%). Test mistake hooks before question hooks, and keep testing.
+(exit 0)
+=== 3. Refusals
+
+$ python agent.py lessons approve L001 --reason test --to .claude/skills/hooks/SKILL.md
+Stopped: Refused: L001 is for client:supplend, so it can only go into clients/supplend/lessons.md. To make it general, Runard must say so: add --general and --to .claude/skills/<skill>/SKILL.md (the text may not name a client)
+(exit 1)
+
+$ python agent.py lessons approve L001 --reason test --general --to .claude/skills/supplend/SKILL.md
+Stopped: Refused: a general lesson goes only into a general skill: --to .claude/skills/<skill>/SKILL.md
+(exit 1)
+
+$ python agent.py lessons add --scope general --source feedback --to .claude/skills/hooks/SKILL.md --evidence Runard's note --text Ask Carlos before a mistake hook
+Stopped: Refused: a general lesson may not name a client, person or claim. Found: Carlos
+(exit 1)
+
+$ python agent.py lessons approve L001
+Stopped: Give Runard's reason: --reason "..."
+(exit 1)
+=== 4. Approve (in this copy only)
+
+$ python agent.py lessons approve L001 --reason TEST: demo of the approve step, not a real decision
+Approved L001 into clients/supplend/lessons.md (backup in learning/backups/).
+| 2026-12-09 | L001 | approved | clients/supplend/lessons.md | TEST: demo of the approve step, not a real decision | Runard |
+(exit 0)
+--- clients/supplend/lessons.md now ends with:
+| L001 | 2026-12-09 | 2027-12-09 | approved | Mistake hooks kept more viewers than question hooks (hook rate 31% vs 14%). Test mistake hooks before question hooks, and keep testing. | weak signal (1 result; pattern = 2 to 3, rule candidate = 4+ each above €500 spend). 2026-12-09, jobs/supplend/demo-test, ad A vs B (differ in the hook only). TEST DATA. ad A "De grootste fout bij kalknagels? Te vroeg stoppen." (mistake): hook rate 31.0%, spend €910, 39,500 impressions, hold rate 33.0%; ad B "Waarom komt die kalknagel steeds terug?" (question): hook rate 14.0%, spend €820, 41,000 impressions, hold rate 23.0%. Sample: 1 comparison. |
+--- CHANGELOG.md now ends with:
+| 2026-12-09 | L001 | approved | clients/supplend/lessons.md | TEST: demo of the approve step, not a real decision | Runard |
+
+$ python agent.py lessons for supplend
+L001 (client, expires 2027-12-09): Mistake hooks kept more viewers than question hooks (hook rate 31% vs 14%). Test mistake hooks before question hooks, and keep testing.
+(exit 0)
+Loaded for the demo-luma fixture: nothing
+=== 5. Expiry sweep (dates moved into the past in this copy)
+
+$ python agent.py lessons add --scope client:supplend --source research --kind trend --evidence TEST: a trend note, dated source --text TEST: green-screen openers are trending
+Proposed L002 in learning/inbox.md. Nothing changes until Runard approves it:
+## L002
+- status: proposed
+- added: 2026-12-09
+- expires: 2027-01-08
+- kind: trend
+- scope: client:supplend
+- source: research
+- key: research|TEST: green-screen openers are trending
+- results: 1
+- lowest spend: 0
+- min spend: 500
+- strength: weak signal (1 result; pattern = 2 to 3, rule candidate = 4+ each above €500 spend)
+- evidence:
+  - 2026-12-09, TEST: a trend note, dated source
+- change file: clients/supplend/lessons.md
+- change text: TEST: green-screen openers are trending
+- decided: 
+- reason: 
+(exit 0)
+
+$ python agent.py lessons list
+L001 [approved] client:supplend, results, weak signal, expires 2027-12-09: Mistake hooks kept more viewers than question hooks (hook rate 31% vs 14%). Test mistake hooks before question hooks, and keep testing.
+L002 [proposed EXPIRED, run lessons sweep] client:supplend, research, weak signal, expires 2026-11-01: TEST: green-screen openers are trending
+(exit 0)
+
+$ python agent.py lessons sweep
+EXPIRED in inbox: L002 (expired 2026-11-01). Renew or reject it: lessons renew|reject L002 --reason "..."
+NEEDS RENEW OR RETIRE: L001 in clients/supplend/lessons.md expired 2026-11-08
+(exit 0)
+
+$ python agent.py lessons list
+L001 [approved] client:supplend, results, weak signal, expires 2027-12-09: Mistake hooks kept more viewers than question hooks (hook rate 31% vs 14%). Test mistake hooks before question hooks, and keep testing.
+L002 [expired] client:supplend, research, weak signal, expires 2026-11-01: TEST: green-screen openers are trending
+(exit 0)
+
+$ python agent.py lessons retire L001 --reason TEST: demo of retire
+Retired L001 in clients/supplend/lessons.md. The text stays, marked retired.
+| 2026-12-09 | L001 | retired | clients/supplend/lessons.md | TEST: demo of retire | Runard |
+(exit 0)
+| L001 | 2026-12-09 | 2026-11-08 | retired | Mistake hooks kept more viewers than question hooks (hook rate 31% vs 14%). Test mistake hooks before question hooks, and keep testing. | weak signal (1 result; pattern = 2 to 3, rule candidate = 4+ each above €500 spend). 2026-12-09, jobs/supplend/demo-test, ad A vs B (differ in the hook only). TEST DATA. ad A "De grootste fout bij kalknagels? Te vroeg stoppen." (mistake): hook rate 31.0%, spend €910, 39,500 impressions, hold rate 33.0%; ad B "Waarom komt die kalknagel steeds terug?" (question): hook rate 14.0%, spend €820, 41,000 impressions, hold rate 23.0%. Sample: 1 comparison. |
+| 2026-12-09 | L001 | retired | clients/supplend/lessons.md | TEST: demo of retire | Runard |
+=== the inbox in this copy
+# Lessons inbox
+Every proposed lesson lands here first. Nothing here is a rule yet.
+Only `python agent.py lessons approve <id> --reason "..."`, run after Runard's yes, writes one into a client's `lessons.md` or a general skill, and adds a line to `CHANGELOG.md`.
+Strength is counted by the code, never by opinion: weak signal = 1 result, pattern = 2 to 3, rule candidate = 4 or more, each above the client's minimum spend.
+Status: proposed, approved, rejected, expired, retired. Nothing is deleted.
+
+## L001
+- status: retired
+- added: 2026-12-09
+- expires: 2027-12-09
+- kind: lesson
+- scope: client:supplend
+- source: results
+- key: hook_rate|hook_type|mistake>question
+- results: 1
+- lowest spend: 820
+- min spend: 500
+- strength: weak signal (1 result; pattern = 2 to 3, rule candidate = 4+ each above €500 spend)
+- evidence:
+  - 2026-12-09, jobs/supplend/demo-test, ad A vs B (differ in the hook only). TEST DATA. ad A "De grootste fout bij kalknagels? Te vroeg stoppen." (mistake): hook rate 31.0%, spend €910, 39,500 impressions, hold rate 33.0%; ad B "Waarom komt die kalknagel steeds terug?" (question): hook rate 14.0%, spend €820, 41,000 impressions, hold rate 23.0%. Sample: 1 comparison.
+- change file: clients/supplend/lessons.md
+- change text: Mistake hooks kept more viewers than question hooks (hook rate 31% vs 14%). Test mistake hooks before question hooks, and keep testing.
+- decided: 2026-12-09
+- reason: TEST: demo of retire
+
+## L002
+- status: expired
+- added: 2026-12-09
+- expires: 2026-11-01
+- kind: trend
+- scope: client:supplend
+- source: research
+- key: research|TEST: green-screen openers are trending
+- results: 1
+- lowest spend: 0
+- min spend: 500
+- strength: weak signal (1 result; pattern = 2 to 3, rule candidate = 4+ each above €500 spend)
+- evidence:
+  - 2026-12-09, TEST: a trend note, dated source
+- change file: clients/supplend/lessons.md
+- change text: TEST: green-screen openers are trending
+- decided:
+- reason:

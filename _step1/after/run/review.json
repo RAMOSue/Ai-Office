@@ -1,0 +1,26 @@
+{
+  "ads": [
+    {
+      "id": "A",
+      "hook": 6,
+      "pacing": 8,
+      "cta": 8,
+      "fix": "Shorten the hook to 4 seconds."
+    },
+    {
+      "id": "B",
+      "hook": 8,
+      "pacing": 8,
+      "cta": 8,
+      "fix": "Timing looks good."
+    },
+    {
+      "id": "C",
+      "hook": 8,
+      "pacing": 8,
+      "cta": 8,
+      "fix": "Timing looks good."
+    }
+  ],
+  "note": "Scored by simple timing rules. Claude judges the writing once it is connected."
+}

@@ -1,0 +1,41 @@
+{
+  "name": "demo-c012-the-pedicure-gave-up-on-me C",
+  "size": {
+    "w": 1080,
+    "h": 1920
+  },
+  "fps": 30,
+  "scenes": [
+    "scene-1.html",
+    "scene-2.html",
+    "scene-3.html",
+    "scene-4.html",
+    "scene-5.html",
+    "scene-6.html",
+    "scene-7.html",
+    "scene-8.html",
+    "scene-9.html",
+    "scene-10.html",
+    "scene-11.html",
+    "scene-12.html",
+    "scene-13.html",
+    "scene-14.html"
+  ],
+  "audio": [
+    {
+      "file": "voice.m4a",
+      "start": 0,
+      "volume": 1
+    },
+    {
+      "file": "music.m4a",
+      "start": 0,
+      "volume": 1
+    },
+    {
+      "file": "sfx.m4a",
+      "start": 0,
+      "volume": 1
+    }
+  ]
+}

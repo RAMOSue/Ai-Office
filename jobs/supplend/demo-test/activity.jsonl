@@ -1,0 +1,4 @@
+{"t": 1796801325.74, "event": "start", "kind": "tool", "name": "render", "cmd": "agent.py render"}
+{"t": 1796801430.34, "event": "end", "kind": "tool", "name": "render", "cmd": "agent.py render", "ok": true}
+{"t": 1796801511.03, "event": "start", "kind": "skill", "name": "captions", "cmd": "skill captions"}
+{"t": 1796801511.39, "event": "end", "kind": "skill", "name": "captions", "cmd": "skill captions"}

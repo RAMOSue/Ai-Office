@@ -1,0 +1,122 @@
+{
+  "length": 15,
+  "variants": [
+    {
+      "id": "A",
+      "angle": 1,
+      "hook": "Een rustige ochtend, met koffie.",
+      "en": "A quiet morning, with coffee.",
+      "hook_type": "moment",
+      "shots": [
+        "l1",
+        "l2",
+        "l3",
+        "l4"
+      ]
+    }
+  ],
+  "shots": [
+    {
+      "id": "l1",
+      "beat": "HOOK",
+      "line": "Een rustige ochtend, met koffie.",
+      "en": "A quiet morning, with coffee.",
+      "clips": [
+        {
+          "id": "l1-talk",
+          "kind": "talking",
+          "source": "real",
+          "visual": "Creator talks to the camera and holds the pen up next to their face, kitchen in the background",
+          "light": "soft daylight from a window in front of the creator, no window behind them",
+          "purpose": "HOOK: a real person opens the ad and says the line to camera, with the product in hand",
+          "camera": "phone on a stand at eye height, vertical, the creator looks into the lens",
+          "distance": "about 60 cm: head and chest in frame, the pen at chest height in the middle third",
+          "movement": "camera still; the creator lifts the pen into frame on the first word and holds it still",
+          "takes": "5 takes of the whole line with 1 second of silence before and after, plus 2 silent takes holding the pen",
+          "fallback": [
+            "Runard or a colleague films it on a phone (free)",
+            "voice-over on a real close-up of the pen in a hand (free)",
+            "AI presenter (HeyGen) saying the line, only if Runard agrees (credits)"
+          ]
+        },
+        {
+          "id": "l1-b",
+          "kind": "life",
+          "source": "drive",
+          "visual": "Coffee mug with steam on a wooden kitchen table"
+        }
+      ]
+    },
+    {
+      "id": "l2",
+      "beat": "MOMENT",
+      "line": "Even zitten bij het raam.",
+      "en": "Sitting by the window for a moment.",
+      "clips": [
+        {
+          "id": "l2-a",
+          "kind": "life",
+          "source": "drive",
+          "visual": "Green plant in a pot on a windowsill"
+        },
+        {
+          "id": "l2-b",
+          "kind": "life",
+          "source": "drive",
+          "visual": "Person typing on a laptop at a desk"
+        }
+      ]
+    },
+    {
+      "id": "l3",
+      "beat": "DEMO",
+      "line": "Dan de pen: klik.",
+      "en": "Then the pen: click.",
+      "clips": [
+        {
+          "id": "l3-a",
+          "kind": "pen",
+          "source": "drive",
+          "visual": "Close-up: a hand clicks the pen twice, then brushes the tip over a toenail",
+          "light": "soft daylight from a window beside the hand, plain light background, no hard shadows",
+          "purpose": "DEMO: show the click and the brush on the nail clearly, so viewers see how it is used",
+          "camera": "phone on a small stand at the height of the foot, back camera, vertical, focus locked on the pen tip",
+          "distance": "about 20 cm: the pen and the nail fill the middle of the frame, the whole pen visible",
+          "movement": "camera still; the hand clicks twice, waits one second, then brushes slowly over the nail",
+          "takes": "4 takes of about 6 seconds, plus 1 take of only the click, close to the phone for the sound",
+          "where": [
+            "client library: {lib} (look for a pen-on-nail demo)",
+            "own footage: film it as above with the real pen",
+            "stock search: none, it must be the real product",
+            "reuse: the pen shot of an earlier job of this client, only with Runard's OK for that clip"
+          ],
+          "fallback": [
+            "the client's packshot video of the pen, held 2 seconds (free)",
+            "film only the click in a hand, without the nail (free)",
+            "AI product still of the pen on the nail, animated with Kling after Runard approves the still and the quote (credits)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "l4",
+      "beat": "CTA",
+      "line": "En daarna naar buiten.",
+      "en": "And then outside.",
+      "clips": [
+        {
+          "id": "l4-a",
+          "kind": "life",
+          "source": "drive",
+          "visual": "Beach with blue sea, sand and the sun in the sky"
+        },
+        {
+          "id": "l4-b",
+          "kind": "life",
+          "source": "drive",
+          "visual": "City street at night with lit windows and the moon"
+        }
+      ]
+    }
+  ]
+}

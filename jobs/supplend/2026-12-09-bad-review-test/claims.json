@@ -1,0 +1,94 @@
+{
+  "claims": [
+    {
+      "claim": "De grootste fout bij kalknagels? Te vroeg stoppen.",
+      "english": "The biggest mistake with kalknagels? Stopping too early.",
+      "type": "hook",
+      "status": "needs review",
+      "approved_by": null,
+      "approved_wording_hash": null,
+      "source": "demo script",
+      "date": "2026-12-09"
+    },
+    {
+      "claim": "Veel mensen smeren een paar weken en stoppen dan.",
+      "english": "Many people treat it for a few weeks and then stop.",
+      "type": "mistake",
+      "status": "needs review",
+      "approved_by": null,
+      "approved_wording_hash": null,
+      "source": "demo script",
+      "date": "2026-12-09"
+    },
+    {
+      "claim": "Maar een nagel groeit langzaam, vanuit de wortel.",
+      "english": "But a nail grows slowly, from the root.",
+      "type": "root",
+      "status": "needs review",
+      "approved_by": null,
+      "approved_wording_hash": null,
+      "source": "demo script",
+      "date": "2026-12-09"
+    },
+    {
+      "claim": "Een hele teennagel doet daar acht tot tien maanden over.",
+      "english": "A whole toenail takes eight to ten months.",
+      "type": "root",
+      "status": "needs review",
+      "approved_by": null,
+      "approved_wording_hash": null,
+      "source": "demo script",
+      "date": "2026-12-09"
+    },
+    {
+      "claim": "Klik, draai, en een dun laagje op de nagel.",
+      "english": "Click, twist, and a thin layer on the nail.",
+      "type": "demo",
+      "status": "needs review",
+      "approved_by": null,
+      "approved_wording_hash": null,
+      "source": "demo script",
+      "date": "2026-12-09"
+    },
+    {
+      "claim": "Tot aan de nagelriem. Twee keer per dag.",
+      "english": "Up to the cuticle. Twice a day.",
+      "type": "demo",
+      "status": "needs review",
+      "approved_by": null,
+      "approved_wording_hash": null,
+      "source": "demo script",
+      "date": "2026-12-09"
+    },
+    {
+      "claim": "Bekijk via de link hoeveel pennen jij nodig hebt.",
+      "english": "See through the link how many pens you need.",
+      "type": "cta",
+      "status": "needs review",
+      "approved_by": null,
+      "approved_wording_hash": null,
+      "source": "demo script",
+      "date": "2026-12-09"
+    },
+    {
+      "claim": "Waarom komt die kalknagel steeds terug?",
+      "english": "Why does that kalknagel keep coming back?",
+      "type": "hook",
+      "status": "needs review",
+      "approved_by": null,
+      "approved_wording_hash": null,
+      "source": "demo script",
+      "date": "2026-12-09"
+    },
+    {
+      "claim": "Al van alles geprobeerd tegen je kalknagel?",
+      "english": "Tried everything against your kalknagel already?",
+      "type": "hook",
+      "status": "needs review",
+      "approved_by": null,
+      "approved_wording_hash": null,
+      "source": "demo script",
+      "date": "2026-12-09"
+    }
+  ]
+}

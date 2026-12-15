@@ -1,0 +1,63 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>angle1-06-cta-a</title>
+    <style>html, body { margin: 0; background: #000; } canvas { display: block; }</style>
+  </head>
+  <body>
+    <canvas id="c" width="1080" height="1920"></canvas>
+    <script src="/kc-video.js"></script>
+    <script>
+      // KapeCut Scene written by the ad team's Editor: one shot, with its captions drawn on top.
+      const c = document.getElementById('c')
+      const W = c.width, H = c.height
+      const FPS = 30, FIRST = 616, FRAMES = 55 // where this shot starts in the video, and its length
+      const CAPTIONS = [[0.04, 1.238, "Bekijk via de link"], [1.238, 1.8333333333333333, "hoeveel pennen jij"]] // [start, end, text] in seconds of this Scene
+      const CAPTION = { size: 88, y: 1330, color: '#ffffff', outline: '#000000', font: "Arial Black" }
+      const NOTE = "" // small line under the captions
+      const query = new URLSearchParams(location.search)
+      const scale = Number(query.get('scale')) > 0 ? Number(query.get('scale')) : 1
+      c.width = 2 * Math.round((W * scale) / 2)
+      c.height = 2 * Math.round((H * scale) / 2)
+      const g = c.getContext('2d')
+      g.scale(scale, scale)
+      const edit = kcVideo("clean.mp4")
+
+      function caption(text) {
+        g.font = `900 ${CAPTION.size}px "${CAPTION.font}", Arial, sans-serif`
+        const wide = Math.max(...text.split(' ').map((w) => g.measureText(w).width))
+        const size = wide > W * 0.86 ? (CAPTION.size * W * 0.86) / wide : CAPTION.size // very long Dutch words
+        g.font = `900 ${size}px "${CAPTION.font}", Arial, sans-serif`
+        g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.lineJoin = 'round'
+        const lines = ['']
+        for (const w of text.split(' ')) {
+          const next = (lines[lines.length - 1] + ' ' + w).trim()
+          if (g.measureText(next).width > W * 0.86 + 1 && lines[lines.length - 1]) lines.push(w)
+          else lines[lines.length - 1] = next
+        }
+        lines.forEach((line, i) => {
+          const y = CAPTION.y - (lines.length - 1 - i) * size * 1.2
+          g.lineWidth = size / 6; g.strokeStyle = CAPTION.outline; g.strokeText(line, W / 2, y)
+          g.fillStyle = CAPTION.color; g.fillText(line, W / 2, y)
+        })
+      }
+
+      window.TOTAL = FRAMES / FPS
+      window.ready = Promise.all([document.fonts.ready, edit.ready])
+      window.renderAt = async (t) => {
+        const n = Math.min(FRAMES - 1, Math.max(0, Math.floor(t * FPS + 0.001)))
+        const frame = await edit.frameAt((FIRST + n + 0.5) / FPS) // the middle of the Frame, clear of rounding
+        g.drawImage(frame, 0, 0, W, H)
+        const now = CAPTIONS.find(([a, b]) => n / FPS >= a && n / FPS < b)
+        if (now) caption(now[2])
+        if (NOTE) {
+          g.font = `${CAPTION.size * 0.45}px Arial, sans-serif`; g.textAlign = 'center'; g.lineJoin = 'round'
+          g.lineWidth = 6; g.strokeStyle = CAPTION.outline; g.strokeText(NOTE, W / 2, 1404)
+          g.fillStyle = CAPTION.color; g.fillText(NOTE, W / 2, 1404)
+        }
+      }
+      if (query.has('t')) window.ready.then(() => window.renderAt(Number(query.get('t'))))
+    </script>
+  </body>
+</html>

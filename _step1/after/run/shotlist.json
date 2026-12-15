@@ -1,0 +1,238 @@
+{
+  "length": 30,
+  "variants": [
+    {
+      "id": "A",
+      "angle": 1,
+      "hook_type": "mistake",
+      "hook": "De grootste fout bij kalknagels? Te vroeg stoppen.",
+      "en": "The biggest mistake with kalknagels? Stopping too early.",
+      "given": false,
+      "shots": [
+        "hook-a1-01",
+        "angle1-01-mistake",
+        "angle1-02-root",
+        "angle1-03-root",
+        "angle1-04-demo",
+        "angle1-05-demo",
+        "angle1-06-cta"
+      ]
+    },
+    {
+      "id": "B",
+      "angle": 1,
+      "hook_type": "question",
+      "hook": "Waarom komt die kalknagel steeds terug?",
+      "en": "Why does that kalknagel keep coming back?",
+      "given": false,
+      "shots": [
+        "hook-a1-02",
+        "angle1-01-mistake",
+        "angle1-02-root",
+        "angle1-03-root",
+        "angle1-04-demo",
+        "angle1-05-demo",
+        "angle1-06-cta"
+      ]
+    },
+    {
+      "id": "C",
+      "angle": 1,
+      "hook_type": "problem",
+      "hook": "Al van alles geprobeerd tegen je kalknagel?",
+      "en": "Tried everything against your kalknagel already?",
+      "given": false,
+      "shots": [
+        "hook-a1-03",
+        "angle1-01-mistake",
+        "angle1-02-root",
+        "angle1-03-root",
+        "angle1-04-demo",
+        "angle1-05-demo",
+        "angle1-06-cta"
+      ]
+    }
+  ],
+  "shots": [
+    {
+      "id": "hook-a1-01",
+      "beat": "HOOK",
+      "line": "De grootste fout bij kalknagels? Te vroeg stoppen.",
+      "en": "The biggest mistake with kalknagels? Stopping too early.",
+      "clips": [
+        {
+          "id": "hook-a1-01-a",
+          "kind": "nail",
+          "source": "drive",
+          "visual": "Close-up of the thick yellow nail, phone POV on the sofa"
+        },
+        {
+          "id": "hook-a1-01-b",
+          "kind": "nail",
+          "source": "drive",
+          "visual": "Same nail, a little closer"
+        }
+      ]
+    },
+    {
+      "id": "angle1-01-mistake",
+      "beat": "MISTAKE",
+      "line": "Veel mensen smeren een paar weken en stoppen dan.",
+      "en": "Many people treat it for a few weeks and then stop.",
+      "clips": [
+        {
+          "id": "angle1-01-mistake-a",
+          "kind": "life",
+          "source": "drive",
+          "visual": "Half-used tubes in a bathroom drawer"
+        },
+        {
+          "id": "angle1-01-mistake-b",
+          "kind": "life",
+          "source": "drive",
+          "visual": "Hand closes the drawer"
+        }
+      ]
+    },
+    {
+      "id": "angle1-02-root",
+      "beat": "ROOT",
+      "line": "Maar een nagel groeit langzaam, vanuit de wortel.",
+      "en": "But a nail grows slowly, from the root.",
+      "clips": [
+        {
+          "id": "angle1-02-root-a",
+          "kind": "root",
+          "source": "ai",
+          "visual": "Cross-section of a nail and its root"
+        },
+        {
+          "id": "angle1-02-root-b",
+          "kind": "nail",
+          "source": "drive",
+          "visual": "The nail from the side"
+        }
+      ]
+    },
+    {
+      "id": "angle1-03-root",
+      "beat": "ROOT",
+      "line": "Een hele teennagel doet daar acht tot tien maanden over.",
+      "en": "A whole toenail takes eight to ten months.",
+      "clips": [
+        {
+          "id": "angle1-03-root-a",
+          "kind": "root",
+          "source": "ai",
+          "visual": "Cross-section of a nail and its root"
+        },
+        {
+          "id": "angle1-03-root-b",
+          "kind": "nail",
+          "source": "drive",
+          "visual": "The nail from the side"
+        }
+      ]
+    },
+    {
+      "id": "angle1-04-demo",
+      "beat": "DEMO",
+      "line": "Klik, draai, en een dun laagje op de nagel.",
+      "en": "Click, twist, and a thin layer on the nail.",
+      "clips": [
+        {
+          "id": "angle1-04-demo-a",
+          "kind": "pen",
+          "source": "real",
+          "visual": "Hand clicks and twists Pen 2.0"
+        },
+        {
+          "id": "angle1-04-demo-b",
+          "kind": "pen",
+          "source": "drive",
+          "visual": "Pen 2.0 brushes a thin layer on the nail, close-up"
+        }
+      ]
+    },
+    {
+      "id": "angle1-05-demo",
+      "beat": "DEMO",
+      "line": "Tot aan de nagelriem. Twee keer per dag.",
+      "en": "Up to the cuticle. Twice a day.",
+      "clips": [
+        {
+          "id": "angle1-05-demo-a",
+          "kind": "pen",
+          "source": "real",
+          "visual": "Hand clicks and twists Pen 2.0"
+        },
+        {
+          "id": "angle1-05-demo-b",
+          "kind": "pen",
+          "source": "drive",
+          "visual": "Pen 2.0 brushes a thin layer on the nail, close-up"
+        }
+      ]
+    },
+    {
+      "id": "angle1-06-cta",
+      "beat": "CTA",
+      "line": "Bekijk via de link hoeveel pennen jij nodig hebt.",
+      "en": "See through the link how many pens you need.",
+      "clips": [
+        {
+          "id": "angle1-06-cta-a",
+          "kind": "life",
+          "source": "drive",
+          "visual": "Feet in sandals, relaxed"
+        },
+        {
+          "id": "angle1-06-cta-b",
+          "kind": "graphic",
+          "source": "graphic",
+          "visual": "End card: pen, link and guarantee"
+        }
+      ]
+    },
+    {
+      "id": "hook-a1-02",
+      "beat": "HOOK",
+      "line": "Waarom komt die kalknagel steeds terug?",
+      "en": "Why does that kalknagel keep coming back?",
+      "clips": [
+        {
+          "id": "hook-a1-02-a",
+          "kind": "nail",
+          "source": "drive",
+          "visual": "Finger points at the nail"
+        },
+        {
+          "id": "hook-a1-02-b",
+          "kind": "nail",
+          "source": "drive",
+          "visual": "Same nail, a little closer"
+        }
+      ]
+    },
+    {
+      "id": "hook-a1-03",
+      "beat": "HOOK",
+      "line": "Al van alles geprobeerd tegen je kalknagel?",
+      "en": "Tried everything against your kalknagel already?",
+      "clips": [
+        {
+          "id": "hook-a1-03-a",
+          "kind": "nail",
+          "source": "drive",
+          "visual": "The nail, with old tubes and bottles beside the foot"
+        },
+        {
+          "id": "hook-a1-03-b",
+          "kind": "nail",
+          "source": "drive",
+          "visual": "Same nail, a little closer"
+        }
+      ]
+    }
+  ]
+}

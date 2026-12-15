@@ -1,0 +1,352 @@
+{
+  "variants": [
+    {
+      "id": "A",
+      "hook": "De grootste fout bij kalknagels? Te vroeg stoppen.",
+      "hook_type": "mistake",
+      "angle": 1,
+      "en": "The biggest mistake with kalknagels? Stopping too early.",
+      "given": false,
+      "dir": "renders/A",
+      "cuts": [
+        {
+          "id": "hook-a1-01-a",
+          "kind": "nail",
+          "again": false,
+          "at": 0.0,
+          "seconds": 2.233
+        },
+        {
+          "id": "hook-a1-01-b",
+          "kind": "nail",
+          "again": false,
+          "at": 2.233,
+          "seconds": 2.2
+        },
+        {
+          "id": "angle1-01-mistake-a",
+          "kind": "life",
+          "again": false,
+          "at": 4.433,
+          "seconds": 1.667
+        },
+        {
+          "id": "angle1-01-mistake-b",
+          "kind": "life",
+          "again": false,
+          "at": 6.1,
+          "seconds": 1.667
+        },
+        {
+          "id": "angle1-02-root-a",
+          "kind": "root",
+          "again": false,
+          "at": 7.767,
+          "seconds": 1.733
+        },
+        {
+          "id": "angle1-02-root-b",
+          "kind": "nail",
+          "again": false,
+          "at": 9.5,
+          "seconds": 1.733
+        },
+        {
+          "id": "angle1-03-root-a",
+          "kind": "root",
+          "again": false,
+          "at": 11.233,
+          "seconds": 1.833
+        },
+        {
+          "id": "angle1-03-root-b",
+          "kind": "nail",
+          "again": false,
+          "at": 13.067,
+          "seconds": 1.833
+        },
+        {
+          "id": "angle1-04-demo-a",
+          "kind": "pen",
+          "again": false,
+          "at": 14.9,
+          "seconds": 1.667
+        },
+        {
+          "id": "angle1-04-demo-b",
+          "kind": "pen",
+          "again": false,
+          "at": 16.567,
+          "seconds": 1.667
+        },
+        {
+          "id": "angle1-05-demo-a",
+          "kind": "pen",
+          "again": false,
+          "at": 18.233,
+          "seconds": 1.867
+        },
+        {
+          "id": "angle1-05-demo-b",
+          "kind": "pen",
+          "again": false,
+          "at": 20.1,
+          "seconds": 1.867
+        },
+        {
+          "id": "angle1-06-cta-a",
+          "kind": "life",
+          "again": false,
+          "at": 21.967,
+          "seconds": 1.833
+        },
+        {
+          "id": "angle1-06-cta-b",
+          "kind": "graphic",
+          "again": false,
+          "at": 23.8,
+          "seconds": 1.833
+        }
+      ],
+      "seconds": 25.63,
+      "files": {
+        "9:16": "A_9x16.mp4",
+        "4:5": "A_4x5.mp4"
+      },
+      "placeholders": true,
+      "hash": "69aef30bedbd8532f38e"
+    },
+    {
+      "id": "B",
+      "hook": "Waarom komt die kalknagel steeds terug?",
+      "hook_type": "question",
+      "angle": 1,
+      "en": "Why does that kalknagel keep coming back?",
+      "given": false,
+      "dir": "renders/B",
+      "cuts": [
+        {
+          "id": "hook-a1-02-a",
+          "kind": "nail",
+          "again": false,
+          "at": 0.0,
+          "seconds": 1.4
+        },
+        {
+          "id": "hook-a1-02-b",
+          "kind": "nail",
+          "again": false,
+          "at": 1.4,
+          "seconds": 1.367
+        },
+        {
+          "id": "angle1-01-mistake-a",
+          "kind": "life",
+          "again": false,
+          "at": 2.767,
+          "seconds": 1.667
+        },
+        {
+          "id": "angle1-01-mistake-b",
+          "kind": "life",
+          "again": false,
+          "at": 4.433,
+          "seconds": 1.667
+        },
+        {
+          "id": "angle1-02-root-a",
+          "kind": "root",
+          "again": false,
+          "at": 6.1,
+          "seconds": 1.733
+        },
+        {
+          "id": "angle1-02-root-b",
+          "kind": "nail",
+          "again": false,
+          "at": 7.833,
+          "seconds": 1.733
+        },
+        {
+          "id": "angle1-03-root-a",
+          "kind": "root",
+          "again": false,
+          "at": 9.567,
+          "seconds": 1.833
+        },
+        {
+          "id": "angle1-03-root-b",
+          "kind": "nail",
+          "again": false,
+          "at": 11.4,
+          "seconds": 1.833
+        },
+        {
+          "id": "angle1-04-demo-a",
+          "kind": "pen",
+          "again": false,
+          "at": 13.233,
+          "seconds": 1.667
+        },
+        {
+          "id": "angle1-04-demo-b",
+          "kind": "pen",
+          "again": false,
+          "at": 14.9,
+          "seconds": 1.667
+        },
+        {
+          "id": "angle1-05-demo-a",
+          "kind": "pen",
+          "again": false,
+          "at": 16.567,
+          "seconds": 1.867
+        },
+        {
+          "id": "angle1-05-demo-b",
+          "kind": "pen",
+          "again": false,
+          "at": 18.433,
+          "seconds": 1.867
+        },
+        {
+          "id": "angle1-06-cta-a",
+          "kind": "life",
+          "again": false,
+          "at": 20.3,
+          "seconds": 1.833
+        },
+        {
+          "id": "angle1-06-cta-b",
+          "kind": "graphic",
+          "again": false,
+          "at": 22.133,
+          "seconds": 1.833
+        }
+      ],
+      "seconds": 23.97,
+      "files": {
+        "9:16": "B_9x16.mp4",
+        "4:5": "B_4x5.mp4"
+      },
+      "placeholders": true,
+      "hash": "51e208cab9aac16596e7"
+    },
+    {
+      "id": "C",
+      "hook": "Al van alles geprobeerd tegen je kalknagel?",
+      "hook_type": "problem",
+      "angle": 1,
+      "en": "Tried everything against your kalknagel already?",
+      "given": false,
+      "dir": "renders/C",
+      "cuts": [
+        {
+          "id": "hook-a1-03-a",
+          "kind": "nail",
+          "again": false,
+          "at": 0.0,
+          "seconds": 1.5
+        },
+        {
+          "id": "hook-a1-03-b",
+          "kind": "nail",
+          "again": false,
+          "at": 1.5,
+          "seconds": 1.5
+        },
+        {
+          "id": "angle1-01-mistake-a",
+          "kind": "life",
+          "again": false,
+          "at": 3.0,
+          "seconds": 1.667
+        },
+        {
+          "id": "angle1-01-mistake-b",
+          "kind": "life",
+          "again": false,
+          "at": 4.667,
+          "seconds": 1.667
+        },
+        {
+          "id": "angle1-02-root-a",
+          "kind": "root",
+          "again": false,
+          "at": 6.333,
+          "seconds": 1.733
+        },
+        {
+          "id": "angle1-02-root-b",
+          "kind": "nail",
+          "again": false,
+          "at": 8.067,
+          "seconds": 1.733
+        },
+        {
+          "id": "angle1-03-root-a",
+          "kind": "root",
+          "again": false,
+          "at": 9.8,
+          "seconds": 1.833
+        },
+        {
+          "id": "angle1-03-root-b",
+          "kind": "nail",
+          "again": false,
+          "at": 11.633,
+          "seconds": 1.833
+        },
+        {
+          "id": "angle1-04-demo-a",
+          "kind": "pen",
+          "again": false,
+          "at": 13.467,
+          "seconds": 1.667
+        },
+        {
+          "id": "angle1-04-demo-b",
+          "kind": "pen",
+          "again": false,
+          "at": 15.133,
+          "seconds": 1.667
+        },
+        {
+          "id": "angle1-05-demo-a",
+          "kind": "pen",
+          "again": false,
+          "at": 16.8,
+          "seconds": 1.867
+        },
+        {
+          "id": "angle1-05-demo-b",
+          "kind": "pen",
+          "again": false,
+          "at": 18.667,
+          "seconds": 1.867
+        },
+        {
+          "id": "angle1-06-cta-a",
+          "kind": "life",
+          "again": false,
+          "at": 20.533,
+          "seconds": 1.833
+        },
+        {
+          "id": "angle1-06-cta-b",
+          "kind": "graphic",
+          "again": false,
+          "at": 22.367,
+          "seconds": 1.833
+        }
+      ],
+      "seconds": 24.2,
+      "files": {
+        "9:16": "C_9x16.mp4",
+        "4:5": "C_4x5.mp4"
+      },
+      "placeholders": true,
+      "hash": "81dedaf3dbe14c9c042e"
+    }
+  ]
+}

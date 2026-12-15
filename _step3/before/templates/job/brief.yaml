@@ -1,0 +1,20 @@
+# Empty = not known yet. Fill from the request, then the client's files. Ask only what is still missing.
+client:
+product:
+goal:
+job_type:            # new ad, re-edit, variants
+style:
+format:              # UGC, VSL, demo, b-roll
+methods: []
+platforms: []
+length:              # seconds
+ratios: []           # "9:16", "4:5"
+audience:
+mood:
+edit_path:           # A = KapeCut, B = CapCut edit pack
+references: []       # always ask. Write none when Runard says there are none
+footage: []
+people_available: []
+variants:
+deadline:
+credits_ok_up_to: 0  # a ceiling for planning, not an OK. Every quote still needs one

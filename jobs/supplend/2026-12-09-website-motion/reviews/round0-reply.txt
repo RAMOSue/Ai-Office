@@ -1,0 +1,122 @@
+{
+  "verdict": "Needs me",
+  "ads": [
+    {
+      "id": "A",
+      "scores": {"hook": 5, "pacing": 6, "cta": 6},
+      "top_fix": "Open on a concrete mistake hook in plain spoken Dutch (client rule: mistake hooks first, 12 words or fewer, 'je'). Keep the drawn nail on frame 1, but make it read clearly as a toenail. The site headline 'Kalknagels aanpakken bij de wortel.' (Tackle kalknagels at the root.) is a brand statement, not a reason for a person over 45 to stop scrolling."
+    }
+  ],
+  "fix": [
+    {
+      "type": "brand",
+      "what": "The length is 20.0 s. The client delivers only 15, 30 or 60 s (profile.md Delivery, rules.json lengths [15, 30, 60]).",
+      "where": "brief.yaml length: 20; renders/A/clean.mp4 (20.0 s, 7 scenes in renders/A/project.json)",
+      "change": "Cut to 15 s (hook, demo and CTA; drop or shorten the proof scenes 5 and 6), or build a 30 s version. Or write Runard's OK for 20 s in JOB.md Overrides."
+    },
+    {
+      "type": "brand",
+      "what": "Only 9:16 exists. The client wants 9:16 and 4:5 (rules.json settings.formats, checklist 'Both ratios exported').",
+      "where": "brief.yaml ratios: [\"9:16\"]; renders/A/ holds only clean.mp4 at 1080 x 1920",
+      "change": "Render a 4:5 version with nail, pen and text inside the 4:5 area, or record the override in JOB.md with Runard's OK."
+    },
+    {
+      "type": "brand",
+      "what": "The ad is silent. The client profile says a calm, human Dutch voice carries the ad, music is a soft bed, and the real Pen 2.0 click is clearly heard. None of these is in the ad.",
+      "where": "renders/A/project.json audio: []; scripts.md header 'silent (no voice, no music)'",
+      "change": "Add at least the pen click and a licensed soft music bed once one exists, or get Runard's written OK for a silent ANIM version. A free TTS voice (nl-NL-FennaNeural) would be an AI voice and would need an AI label decision."
+    },
+    {
+      "type": "craft",
+      "what": "The scripts.md note 'All text sits between y 300 and y 1240' is not true. 'Nagelverzorgingspen' starts at y 1180 (BIG 84), so its glyphs and descenders reach about y 1270 to 1280, below the Reels line at 1248. The hook's second line 'bij de wortel.' starts at about y 1139 and its descender 'j' ends at about y 1245 to 1250. Scene 3's 'tot aan de nagelriem,' starts at about y 1150 and ends at about y 1240.",
+      "where": "build/motion.py line 181 (y 1180), line 172 (y 1040 + 1.18 line gap), line 199 (y 1060); frames/clean-9cabbb/0004.jpg (4.5 s), 0002.jpg (1.5 s), 0005.jpg (7.5 s); scripts.md Notes line 3",
+      "change": "Move the text blocks in scenes 1, 2 and 3 up by about 60 to 80 px so that every glyph ends above y 1248, then correct the note in scripts.md."
+    },
+    {
+      "type": "craft",
+      "what": "The drawn nail reads as a fingertip, not a toenail (a long rounded finger with the nail at the tip). Kalknagels in this audience are mainly toenails, so the viewer may not recognise their problem on frame 1.",
+      "where": "ad A 0:00-0:03 and 0:05.5-0:08.5; frames/clean-9cabbb/0001.jpg, 0005.jpg; build/motion.py line 69 (meant as 'A big toe seen from above')",
+      "change": "Redraw the nail as a big toe: a wider, shorter toe shape with a broad nail, and optionally a hint of the neighbouring toes."
+    },
+    {
+      "type": "craft",
+      "what": "In the demo the pen label 'Supplend' is upside down, and the brush touches the middle of the nail, not the base. The client's demo is 'a thin layer up to the nagelriem (cuticle)', and that line is on screen at the same moment.",
+      "where": "ad A 0:05.5-0:08.5; frames/clean-9cabbb/0005.jpg",
+      "change": "Turn the pen so the label reads correctly, and animate the brush stroke so it reaches the cuticle edge of the nail."
+    },
+    {
+      "type": "leak",
+      "what": "JOB.md names third-party brands that appear in none of the client files: Grazia, ELLE, Trending.nl (press names from the website). They are not on screen.",
+      "where": "JOB.md 'Lines dropped from the website' bullet 4",
+      "change": "Remove the names from JOB.md (write 'press logos from the site, not used'), or add them to clients/supplend/ with Runard's OK."
+    }
+  ],
+  "needs_me": [
+    {
+      "type": "claim",
+      "what": "Root-story hook, near medical: 'Kalknagels aanpakken bij de wortel.' (Tackle kalknagels at the root.), together with the teal line drawn at the nail base. claims.md and claims.json have it as needs review, with no named approver.",
+      "where": "ad A 0:00-0:03; claims.json claims[0]; frames/clean-9cabbb/0002.jpg",
+      "why": "Only Runard (with Carlos) can approve a near-medical root-story line. claims.md says to ask Carlos when unsure."
+    },
+    {
+      "type": "claim",
+      "what": "Proof and guarantee lines are unapproved: 'Met tea tree olie, vitamine C en aloë vera.' (With tea tree oil, vitamin C and aloe vera.), 'Vegan' (Vegan) and '365 dagen geld terug' (365 days money back). They are needs review in claims.md, with no approver. The offer was last checked on 3 Dec 2026.",
+      "where": "ad A 0:11-0:14 and 0:14-0:17; claims.json claims[3], [4], [5]",
+      "why": "Ingredient, vegan and guarantee claims need a person to approve the exact wording, and the guarantee needs a fresh check on the site. Only Runard decides."
+    },
+    {
+      "type": "claim",
+      "what": "Use and product lines are unapproved: 'Een dun laagje tot aan de nagelriem, twee keer per dag.' (A thin layer up to the cuticle, twice a day.), shown across two scenes, and 'De Supplend Nagelverzorgingspen' (The Supplend nail care pen), which is not in claims.md.",
+      "where": "ad A 0:03-0:05.5, 0:05.5-0:08.5, 0:08.5-0:11; claims.json claims[1], [2]",
+      "why": "Nothing in this job is approved. Every line, even the ordinary ones, needs Runard's OK (they may be OK'd as one batch)."
+    },
+    {
+      "type": "claim",
+      "what": "New CTA line, not in claims.md: 'Ontdek meer op supplend.com' (Find out more at supplend.com). It fits the Exploration stage. The landing page is the homepage.",
+      "where": "ad A 0:17-0:20; claims.json claims[6]; frames/clean-9cabbb/0009.jpg",
+      "why": "A new line, and the choice of landing page, need Runard's (and Carlos's) decision."
+    },
+    {
+      "type": "native check",
+      "what": "No Dutch line has an approved wording, so every on-screen line needs a native check. The new ones are 'De Supplend Nagelverzorgingspen' (The Supplend nail care pen) and 'Ontdek meer op supplend.com' (Find out more at supplend.com). The others come from claims.md: 'Kalknagels aanpakken bij de wortel.', 'Een dun laagje tot aan de nagelriem,' / 'twee keer per dag.', 'Met tea tree olie, vitamine C en aloë vera.', 'Vegan', '365' / 'dagen geld terug'. The client's spelling rules ('tea tree olie', 'aloë vera') are followed.",
+      "where": "build/motion.py lines 172, 180-181, 199, 207, 213, 225, 252, 263-274; scripts.md table",
+      "why": "Runard doesn't read Dutch. A native speaker has to confirm the wording and the line breaks."
+    },
+    {
+      "type": "safe area",
+      "what": "Text sits inside the client zone (y 285 to 1635) but inside or at the edge of the Reels bottom UI zone (below y 1248). 'Nagelverzorgingspen' runs from about y 1180 to 1280. The descender of 'bij de wortel.' ends at about y 1245 to 1250. 'tot aan de nagelriem,' ends at about y 1240. The other y values found: 'twee keer per dag.' and 'dagen geld terug' from about y 1060 to 1160; the ingredient text from y 340 to about 500; the end card 'Supplend' from y 820, 'Ontdek meer op' from y 1000 and the 'supplend.com' pill centred on about y 1150 (ends about y 1200). rules.json has safe_area_confirmed: false.",
+      "where": "ad A 0:00-0:08.5; build/motion.py lines 172, 181, 199; frames/clean-9cabbb/0002.jpg, 0004.jpg, 0005.jpg",
+      "why": "This stays open until Runard confirms with Carlos or a real export. Only Runard changes safe_area_confirmed."
+    },
+    {
+      "type": "brand",
+      "what": "brief.yaml has no concept number ('concept:' is empty; the client pattern is C followed by 3 or 4 digits, and Carlos gives the numbers). The hook is not a mistake hook (client order: mistake first). The drawn pen can't be confirmed as Pen 2.0, because no packshot is in clients/supplend/assets.",
+      "where": "brief.yaml concept; ad A 0:00-0:03; ad A 0:03-0:11 (drawn pen)",
+      "why": "Carlos decides concepts and concept numbers. Whether a drawn pen is acceptable as Pen 2.0 is a client decision."
+    }
+  ],
+  "lines": [
+    {"text": "Kalknagels aanpakken bij de wortel.", "en": "Tackle kalknagels at the root.", "where": "ad A 0:00-0:03; build/motion.py line 172", "kind": "likely claim"},
+    {"text": "De Supplend Nagelverzorgingspen", "en": "The Supplend nail care pen", "where": "ad A 0:03-0:05.5; build/motion.py lines 180-181", "kind": "likely ordinary"},
+    {"text": "Supplend", "en": "Supplend (label on the drawn pen)", "where": "ad A 0:03-0:11 and 0:17-0:20; build/motion.py line 115", "kind": "likely ordinary"},
+    {"text": "Een dun laagje tot aan de nagelriem,", "en": "A thin layer up to the cuticle,", "where": "ad A 0:05.5-0:08.5; build/motion.py line 199", "kind": "likely ordinary"},
+    {"text": "twee keer per dag.", "en": "twice a day.", "where": "ad A 0:08.5-0:11; build/motion.py line 207", "kind": "likely ordinary"},
+    {"text": "Met tea tree olie, vitamine C en aloë vera.", "en": "With tea tree oil, vitamin C and aloe vera.", "where": "ad A 0:11-0:14; build/motion.py line 213", "kind": "likely claim"},
+    {"text": "Vegan", "en": "Vegan", "where": "ad A 0:11-0:14; build/motion.py line 225", "kind": "likely claim"},
+    {"text": "365 / dagen geld terug", "en": "365 days money back", "where": "ad A 0:14-0:17; build/motion.py lines 250-252", "kind": "likely claim"},
+    {"text": "Supplend", "en": "Supplend (end card wordmark)", "where": "ad A 0:17-0:20; build/motion.py line 263", "kind": "likely ordinary"},
+    {"text": "Ontdek meer op supplend.com", "en": "Find out more at supplend.com", "where": "ad A 0:17-0:20; build/motion.py lines 264, 273-274", "kind": "likely ordinary"}
+  ],
+  "leak_check": "Only one client folder exists (clients/supplend). I searched every .md, .json, .yaml and .py file in the job for higgsfield, elevenlabs, heygen, grazia, elle, trending.nl, trustpilot, kapecut and capcut, and listed the capitalised strings in build/motion.py. On screen there are only 'Supplend', 'Nagelverzorgingspen', 'Vegan' and supplend.com. JOB.md names the press brands Grazia, ELLE and Trending.nl, which are in no client file (listed as a leak fix). Higgsfield, ElevenLabs and KapeCut are tools, not brands in the ad. agent.py check printed no CLIENT LEAK line (result: 'Check passed (draft)').",
+  "couldnt_check": [
+    "Motion: I saw stills only (0, 1.5, 2.9, 4.5, 7.5, 10, 12.8, 15.8, 18.5 and 19.9 s). I couldn't see the pen click and twist, the easing, the fades, the 365 count-up, or whether the wordmark is visible before 3.0 s.",
+    "Sound: there is none (project.json audio: []), so I had no voice, music or click to judge.",
+    "All y values are estimates from motion.py positions and the frame pictures, not measured pixel bounds.",
+    "Missing files: shotlist.json (no variants order, so I used the scene order in renders/A/project.json), hooks.md, clips.json, prompts.json, refs.json, captions/, pack/, renders/index.json. The beat sheet is only the table in scripts.md.",
+    "There is no Pen 2.0 packshot or logo file in clients/supplend/assets, so I couldn't compare the drawn pen and the wordmark with the real ones.",
+    "I couldn't check supplend.com itself. The guarantee and the CTA landing page were not rechecked. The offer check date in the profile is 3 Dec 2026.",
+    "JOB.md contains the Producer's reasoning (Decisions, Overrides, dropped lines). I ignored it as reasoning and used only the step (6) and the fix round (0), apart from the brand names flagged under leak.",
+    "The renders (16:12) are newer than scripts.md and claims.json (16:05), so they are not stale.",
+    "No skill is past its review date. The earliest is 2027-03-08 (claims-check, supplend, format-short-vertical/platforms/meta.md)."
+  ]
+}

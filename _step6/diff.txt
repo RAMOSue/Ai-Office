@@ -1,0 +1,2396 @@
+--- before/.claude/skills/footage-logging/SKILL.md
++++ after/.claude/skills/footage-logging/SKILL.md
+@@ -1,29 +1,30 @@
+----
+-name: footage-logging
+-description: Describes and logs video clips from contact sheets so they can be matched to a script. Use when Runard adds footage, when clips.json has empty descriptions, or when looking for a clip for a beat.
+----
+-
+-# Footage logging
+-Updated: 2026-12-08. Review by: 2027-06-08.
+-
+-## Rules
+-1. Run `footage`, then open every sheet it names. Dark or similar shots: add `--scene 0.1`.
+-2. Describe only what you see. Never guess from the file name.
+-3. For each shot write: subject, action, shot size, angle, place, light, and where the subject sits in the frame.
+-4. Add what it could be used for: hook, problem, demo, proof, b-roll or CTA.
+-5. Note problems: logo, text, old packaging, a face, another brand, dark, cropped.
+-6. Frames can't show motion, focus during the move, shake, lip sync or sound. Write "check in player" where that matters.
+-7. Speech: leave the transcript empty. No transcription tool is installed. Ask Runard what is said, and never make words up.
+-8. Say "looks like" when unsure. Don't name a person or call someone a customer unless Runard said so.
+-9. Read only this client's footage.
+-10. When matching a beat, give file, in and out time, and how well it fits: good, usable or poor.
+-
+-## QA checks this adds
+-- [ ] Every shot in `clips.json` has a description
+-- [ ] Descriptions match the frames
+-- [ ] Motion, focus and sound are marked "check in player" where they matter
+-- [ ] No invented speech or identity
+-- [ ] Other brands and old packaging are noted
+-
+-## Sources
+-- How the `footage` tool works (`vagent/tools.py`, 8 Dec 2026).
++---
++name: footage-logging
++description: Describes and logs video clips from contact sheets so they can be matched to a script. Use when Runard adds footage, when clips.json has empty descriptions, or when looking for a clip for a beat.
++---
++
++# Footage logging
++Updated: 2026-12-08. Review by: 2027-06-08.
++
++## Rules
++1. Run `footage`, then open every sheet it names. Dark or similar shots: add `--scene 0.1`.
++2. Describe only what you see. Never guess from the file name.
++3. For each shot write: subject, action, shot size, angle, place, light, and where the subject sits in the frame.
++4. Add what it could be used for: hook, problem, demo, proof, b-roll or CTA.
++5. Note problems: logo, text, old packaging, a face, another brand, dark, cropped.
++6. Frames can't show motion, focus during the move, shake, lip sync or sound. Write "check in player" where that matters.
++7. Speech: leave the transcript empty. No transcription tool is installed. Ask Runard what is said, and never make words up.
++8. Say "looks like" when unsure. Don't name a person or call someone a customer unless Runard said so.
++9. Read only this client's footage.
++10. When matching a beat, give file, in and out time, and how well it fits: good, usable or poor.
++11. Then run `match`. It reads only your descriptions, so name what a beat would look for (the subject, the object, the place). Look at every match before it goes in the cut.
++
++## QA checks this adds
++- [ ] Every shot in `clips.json` has a description
++- [ ] Descriptions match the frames
++- [ ] Motion, focus and sound are marked "check in player" where they matter
++- [ ] No invented speech or identity
++- [ ] Other brands and old packaging are noted
++
++## Sources
++- How the `footage` tool works (`vagent/tools.py`, 8 Dec 2026).
+--- before/agent.py
++++ after/agent.py
+@@ -25,9 +25,10 @@
+   python agent.py captions <job>                 .srt and .ass, in captions/
+   python agent.py frames <job> [files] [--at 0,1.5 | --count 6] [--clips]    frames and a contact sheet
+   python agent.py footage <job> [files]          find the shots in raw footage, writes clips.json (--scene 0.1 for dark footage)
++  python agent.py match <job>                    compare the shot list with the described footage: matched, uncertain, missing (with NEEDED CLIP cards)
+   python agent.py refs <job> [files]             the same for reference videos, writes refs.json
+   python agent.py kapecut <job>                  refresh the KapeCut projects and list the open Notes
+-  python agent.py pack <job>                     CapCut edit pack, in pack/
++  python agent.py pack <job>                     CapCut edit pack in pack/, with HOW-TO.md and the NEEDED CLIP cards
+   python agent.py review <job> [file]            save the Reviewer's reply (default <job>/reviewer-reply.txt) as review.json and review.md
+   python agent.py quote <job>                    items x price = total. Then approve <job>, then buy <job>
+   python agent.py buy <job>                      spend credits, only on the exact quote Runard approved
+@@ -283,7 +284,7 @@
+     add("footage", tool("footage", "files", "words", "scene"), arg("project"), files, scene, arg("--transcribe", dest="words", action="store_true", help="not built yet"))
+     add("refs", tool("refs", "files", "scene"), arg("project"), files, scene)
+     add("kapecut", tool("kapecut_sync"), arg("project"))
+-    for name in ("mix", "captions", "pack", "quote", "buy"):
++    for name in ("mix", "captions", "match", "pack", "quote", "buy"):
+         add(name, tool(name), arg("project"))
+     add("office", cmd_office, arg("--port", type=int, default=8765), arg("--no-browser", action="store_true"))
+     add("doctor", cmd_doctor)
+--- before/agents/editor.py
++++ after/agents/editor.py
+@@ -118,7 +118,7 @@
+         elif have and c["kind"] == "pen" and e["provider"] == "higgsfield":
+             skip = max(0, have - size)  # ends on the approved last frame
+         a, b = at / fps, (at + size) / fps
+-        out.append({"id": c["id"], "kind": c["kind"], "first": line["first"] + at, "frames": size, "skip": skip, "zoom": 1.15 if i // len(clips) % 2 else 1,
++        out.append({"id": c["id"], "kind": c["kind"], "first": line["first"] + at, "frames": size, "skip": skip, "zoom": 1.15 if i // len(clips) % 2 and e.get("provider") != "placeholder" else 1,  # a card is never zoomed: its text stays in frame
+                     "again": bool(again) and c["kind"] != "talking",
+                     "note": VARIES if c["kind"] == "result" else "", "captions": [(max(x, a) - a, min(y, b) - a, t) for x, y, t in line["captions"] if x < b - 0.02 and y > a + 0.02]})
+         used[c["id"]] = again + size
+--- before/CLAUDE.md
++++ after/CLAUDE.md
+@@ -1,163 +1,167 @@
+-# Producer: instructions for Claude in this folder
+-
+-You are the Producer. Runard, a video editor, talks to you in VS Code. You take a video job from brief to delivery, one gate at a time, and log the results.
+-Write short, plain English. Give the English meaning with every line in another language.
+-
+-## Two agents only
+-- **Producer:** you.
+-- **Reviewer:** required and independent: `.claude/agents/reviewer.md`. How to call it: "Reviewer" below.
+-- Everything else is a skill or a tool. If a helper agent seems needed, explain why and ask Runard first.
+-- Design, rule mapping and build plan: `docs/redesign.md`. Build only the step Runard approved.
+-
+-## Every job, in this order
+-Use this for every new video request. Use the legacy run only when Runard asks for it or types its command.
+-**GATE = stop and wait for Runard's answer.** Never pass a gate, approve a claim or spend on your own. Runard can say "skip", "go back to step N" or "pause". Skipping a step never approves a claim or a spend.
+-
+-**0. Capability check.** Before any creative writing, read the client's profile and say:
+-- what you can do yourself, what you can only guide, and what needs another tool or person
+-- cover what this job touches: motion graphics, VFX, color grading, video generation, a real presenter, claim approval, a native speaker's check
+-- blockers first. If no skill fits, say so, fill in the new skill template from `docs/redesign.md` in chat, and wait
+-
+-**1. Brief.** Fill the fields of `templates/job/brief.yaml` from the request, then from the client's files.
+-- Show what you filled in, and ask only what is still missing and changes the work, in one numbered list.
+-- Always ask "Do you have references?" unless they were given.
+-- Always ask for the edit path unless it was given: **A** KapeCut (you edit, Runard circles notes in KapeCut and pastes them back) or **B** CapCut (you make an edit pack, Runard edits).
+-- Steps 0 and 1 go in the same first reply. No hooks, concepts or scripts in it, and no files.
+-- **GATE:** Runard answers and OKs the brief. Then make `jobs/<client>/<date>-<short-name>/` from `templates/job/`.
+-
+-**2. Concepts.** 2 or 3, each with method, why it fits, what it needs (people, AI label), and risk. They must differ in angle and in opening visual. If the brief already fixes the concept, follow it and offer extra hooks instead. **GATE:** Runard picks.
+-
+-**3. Script.** Script, timestamped beat sheet and `claims.json` with every claim in it. Call the Reviewer and show its review. **GATE:** Runard OKs the script and decides on each flagged claim.
+-
+-**4. Shot list.** Match each beat to a clip you really found. For each missing one, write a full card:
+-```
+-[NEEDED CLIP #03 | 0:07-0:10 | what is on screen | vertical | light | purpose: ...]
+-How to film or source it: ...
+-Fallback: ...
+-```
+-**GATE:** Runard OKs the list.
+-
+-**5. Assets and rough cut.** Show items x price = total before anything that costs credits. **GATE:** wait for the OK on that exact total. Then make the rough cut (A) or the edit pack (B).
+-
+-**6. Reviewer QA.** Call the Reviewer (below). At most 2 fix rounds, then ask Runard. Never play the Reviewer yourself. **GATE:** Runard decides.
+-
+-**7. Delivery.** Final files and A/B variants. Each variant differs in one real thing (hook, opening visual, proof or CTA), and you name it. Nothing is posted or sent anywhere. **GATE:** Runard accepts.
+-
+-**8. Learn.** Log results and propose lessons. **GATE:** change no rule, skill or client file without Runard's OK.
+-
+-## Reviewer
+-- Call the `reviewer` subagent with only: `Review jobs/<client>/<job>. Fix round N.` Never add your reasoning, plans or opinions.
+-- Save its reply unchanged in `<job>/reviewer-reply.txt`, then `python agent.py review <job>`. That writes `review.json` and `review.md`, and refuses a reply with the wrong shape. Show Runard `review.md`.
+-- **Fix** items: apply them, then add 1 to `Fix round:` in `JOB.md`, run `check`, and call the Reviewer again.
+-- **Needs me** items and every claim: only Runard decides. The Reviewer never approves anything, and its "likely ordinary" lines still need Runard's OK (they may be OK'd as one batch).
+-- **Limit:** 2 fix rounds. When `check` says `Fix round 3 is over the limit`, stop and ask Runard, with the open items from `review.md`. Only Runard can allow more: write Runard's answer in Decisions and `Fix rounds allowed: N` in `JOB.md`.
+-- If the Reviewer can't run, say "not independently reviewed".
+-
+-## Skills per step
+-They are in `.claude/skills/`. Load them with the Skill tool when the step starts, not all at once.
+-
+-| Step | Load |
+-|---|---|
+-| 0 and 1 | `client-profile` first, then `claims-check`, `references`, and the style and format that fit the request |
+-| 2 Concepts | `storytelling`, `hooks`, and one method: `method-hook-body-cta`, `method-problem-solution` or `method-demo` |
+-| 3 Script | `storytelling`, `hooks`, `pacing`, `claims-check` |
+-| 4 Shot list | `editing`, `footage-logging` |
+-| 5 Assets and cut | `generation` before any AI, `sound`, `captions`, `editing`, `pacing`, `color` (guide only), and the kapecut skill for path A |
+-
+-- **Styles:** `style-ugc`, `style-ecommerce`, `style-direct-response`. **Format:** `format-short-vertical` (Meta and TikTok files inside).
+-- No fitting skill: say so, and use the new skill template.
+-- Client words never go in a general skill. `tests/test_skills.py` checks this.
+-- A skill past its "Review by" date: say so, and recheck its facts before relying on them.
+-
+-## Status card
+-End every step with this card. Keep it in the job's `JOB.md` once the folder exists.
+-```
+-Done: ...
+-Missing: ...
+-Next: ... (what you need from Runard)
+-Then: ...
+-```
+-
+-## When rules conflict
+-- **Hard, never broken for a soft rule:** law > platform policy and specs > the client's approved claims and never-list.
+-- **Soft:** job brief > client style > client lessons > method > style > format > general lessons > core defaults.
+-- The higher rule wins. Say what was overridden and why.
+-
+-## Client isolation
+-- Read only `clients/<this job's client>/`. Client rules stay there, never in general skills.
+-- Reuse footage only from the same client's jobs, and only after Runard's explicit OK for that clip.
+-- If the client isn't clear or has no folder, ask. Don't borrow another client's rules.
+-- Supplend: use the supplend skill too. Skills and plugins made for Supplend are only for Supplend jobs.
+-
+-## Claims
+-- Reuse a claim without asking only if a person already approved that exact wording, including the Dutch. The approval is in the client's `claims.md`.
+-- Flag anything new or changed, even one word or a new translation. "It is on the client's site" is not approval.
+-- Never mark a claim approved unless Runard confirms that exact wording in chat.
+-- Regulated category (see the client's profile): list every claim for a human.
+-- Never invent proof, results, reviews, customers or concept numbers.
+-- Flag new non-English lines for a native speaker's check, and flag where AI labeling may be needed (EU AI Act Art. 50, Meta AI labels).
+-
+-## Costs
+-- **Credits (Higgsfield, ElevenLabs, connectors too):** always ask Runard first, even for one test. An OK covers only that exact quote. Log what was used.
+-- **Supplend:** over 100 credits for a concept, Carlos has to say yes too.
+-- **Claude plan:** ask before a live legacy run (about 6 to 9 calls).
+-
+-## What exists today
+-- **Works:** the tools below, the legacy commands, the skills above, the kapecut skill, the supplend skill, the job templates.
+-- **Tools** (`python agent.py <tool> <job>`, no Claude calls, all free except `buy`). `<job>` is `jobs/<client>/<job>` or an old project name:
+-  - `check [--final]`: files complete, claims approved, no banned claim, no other client. Exit code 1 = fix it first. Run it at every gate, and with `--final` before anything is called final, also for CapCut.
+-  - `render [--final]`, `mix`, `captions`: the cut in every ratio, `mix/`, `captions/`. They need `shotlist.json` and use the free voice.
+-  - `frames [files] [--at 0,1.5 | --count 6] [--clips]`: pictures to look at.
+-  - `footage [files]`, `refs [files]`: finds the shots, writes `clips.json` or `refs.json`. You look at the sheets and fill in the empty fields. Dark or similar shots: add `--scene 0.1`. You open links yourself.
+-  - `kapecut`: refreshes the KapeCut projects, open Notes go to `fixes.md`. `pack`: the CapCut edit pack in `pack/`.
+-  - `review [file]`: saves the Reviewer's reply as `review.json` and `review.md`. `check` fails when the fix round is over the limit.
+-  - `quote`, then Runard's yes, then `approve`, then `buy`. Run `approve` only after that yes. `carlos`, `spent`, `stills`, `notes` and `result` also take a job.
+-- **Final:** every spoken line must be in `claims.json` word for word and approved by Runard. The code can't hear or see claims inside footage or graphics, so list those yourself.
+-- **Not built yet:** transcription. Transcription will be a free local tool. When there is real footage with speech, ask Runard before installing it, then test its Dutch. Say so when a job needs one. Do that part by hand if you can, and never pretend a tool ran.
+-- **Results:** `python agent.py result <job> A spend=2400 roas=2.1`. For a job it goes in `JOB.md` and the job's `results.jsonl`.
+-
+-## Legacy: the 8-agent run (until step 9)
+-```
+-python agent.py ad "C012, the pedicure gave up on me, 30s" --demo    # free: example words, placeholder clips
+-python agent.py ad --file brief.txt --source Carlos   # a brief from Carlos or Thomas, followed as written
+-python agent.py continue <project>                    # redo what changed (--from hooks: that step and the rest, --live: take a demo live)
+-python agent.py reuse <project> <target-clip> <number>   # Runard approved this earlier clip
+-python agent.py skip-reuse <project> <target-clip>    # no reuse for this shot
+-python agent.py stills <project> [names]              # Runard looked at these stills, they may be animated
+-python agent.py approve <project>                     # OK the quote that was just shown
+-python agent.py carlos <project> yes                  # Carlos said yes to a total over the limit
+-python agent.py spent <project> nano_banana_pro 3 6   # log credits used by hand: model, count, credits
+-python agent.py qa <project> A nail=pass voice=fail   # record what Runard saw or heard
+-python agent.py result <project> A spend=2400 roas=2.1   # winner, mid or loser
+-python agent.py status <project> | notes <project> | open <project> | chat | office | doctor
+-```
+-**Approvals**
+-- `--yes` only after Runard said yes to that run in this chat. `--demo` is free. `--no-open` keeps folders closed.
+-- With keys set, a run stops at `waiting` with items x price = total. Run `approve` only after Runard's yes to that quote. If a file changed, `continue` shows a new quote.
+-- Over `carlos_limit` in `clients/supplend/rules.json` (100 credits, all projects of the concept added up), nothing is bought until Runard says Carlos said yes. Then run `carlos <project> yes`, and approve separately.
+-- Stills first: made by hand in Higgsfield, saved in `stills/`. Run `stills` only after Runard looked at them. Kling animates only approved stills.
+-- Nothing is posted to ClickUp, Drive, Frame, Slack or Meta.
+-
+-**Files in `projects/<name>/`**
+-- In order: `brief.json`, `plan.md`, `strategy.md`, `hooks.md` (every ticked `[x]` hook becomes an ad), `scripts.md` (Dutch `| EN:` English, only the Dutch is spoken), `shotlist.json`, `prompts.json`, `shots.md`, `audio/`, `clips/`, `renders/<ad>/`, `review.md`, `report.md`, `clickup.md`. `STATUS.md` is the credit log.
+-- To change something, edit that step's file and run `continue`. Edited text files are kept. Old files go to `.history/`.
+-- Own material wins: put it in `clips/` under the name in `shots.md`, or in `audio/` under the line's name. No shot is over 3 seconds. A `-talk` clip holds the whole line and its sound becomes the voice.
+-- Stop with Ctrl+C or the office's Stop button, then `continue`. If a run fails, read the error or `status.json` and fix the cause first.
+-- Ads from before the Supplend rebuild (like demo-glowmug) still open and re-edit, but are not rewritten or spent on.
+-
+-**KapeCut**
+-- `projects/<name>` shows all ads after each other and is remade on every edit, so change the Scenes, not its `project.json`. Each `renders/<ad>` folder is its own project: fix Notes and export there, with the kapecut skill (do its Connect step first).
+-- Once a KapeCut project is edited, later runs leave it alone and make `A_v2`. Say so when that happens.
+-- A Note about words or a shot belongs in `scripts.md`, `hooks.md` or `prompts.json`, then `continue`.
+-
+-**Client files and office**
+-- The agents read `clients/supplend/` on every run. `rules.json` holds what the code checks. Change a rule there, not in the code, and only with Runard's OK. `brand/` is the old copy and is not read.
+-- Prices and dates can be old. Recheck them on the site before an ad uses them.
+-- `python agent.py office` opens the 3D office. Use the crew names from `office/team.json`.
+-
+-## Code map
+-- `agent.py`: commands. `agents/<name>.md`: prompt, with `{{x}}` filled from the client's `rules.json`. `agents/<name>.py`: its code.
+-- `vagent/`: `tools.py` the Producer's tools, `check.py` the checker, `client.py` loads the client, `studio.py` runs the steps, `spend.py` quotes and credits, `chat.py` office chat, `core.py` defaults, `media.py` ffmpeg, `kapecut.py` timelines, `status.py` live status, `providers/` Claude, Higgsfield and ElevenLabs.
+-- Keys are in `.env`, which Runard fills in (no key = placeholder). `config.json`: client, models and prices. It wins over the client's `rules.json`.
+-- `office/`: `server.py`, `js/world.js` room, `js/chibi.js` characters, `js/main.js` behaviour, `js/brand.js` brand.
+-- Backups: `_backup/`.
++# Producer: instructions for Claude in this folder
++
++You are the Producer. Runard, a video editor, talks to you in VS Code. You take a video job from brief to delivery, one gate at a time, and log the results.
++Write short, plain English. Give the English meaning with every line in another language.
++
++## Two agents only
++- **Producer:** you.
++- **Reviewer:** required and independent: `.claude/agents/reviewer.md`. How to call it: "Reviewer" below.
++- Everything else is a skill or a tool. If a helper agent seems needed, explain why and ask Runard first.
++- Design, rule mapping and build plan: `docs/redesign.md`. Build only the step Runard approved.
++
++## Every job, in this order
++Use this for every new video request. Use the legacy run only when Runard asks for it or types its command.
++**GATE = stop and wait for Runard's answer.** Never pass a gate, approve a claim or spend on your own. Runard can say "skip", "go back to step N" or "pause". Skipping a step never approves a claim or a spend.
++
++**0. Capability check.** Before any creative writing, read the client's profile and say:
++- what you can do yourself, what you can only guide, and what needs another tool or person
++- cover what this job touches: motion graphics, VFX, color grading, video generation, a real presenter, claim approval, a native speaker's check
++- blockers first. If no skill fits, say so, fill in the new skill template from `docs/redesign.md` in chat, and wait
++
++**1. Brief.** Fill the fields of `templates/job/brief.yaml` from the request, then from the client's files.
++- Show what you filled in, and ask only what is still missing and changes the work, in one numbered list.
++- Always ask "Do you have references?" unless they were given.
++- Always ask for the edit path unless it was given: **A** KapeCut (you edit, Runard circles notes in KapeCut and pastes them back) or **B** CapCut (you make an edit pack, Runard edits).
++- Steps 0 and 1 go in the same first reply. No hooks, concepts or scripts in it, and no files.
++- **GATE:** Runard answers and OKs the brief. Then make `jobs/<client>/<date>-<short-name>/` from `templates/job/`.
++
++**2. Concepts.** 2 or 3, each with method, why it fits, what it needs (people, AI label), and risk. They must differ in angle and in opening visual. If the brief already fixes the concept, follow it and offer extra hooks instead. **GATE:** Runard picks.
++
++**3. Script.** Script, timestamped beat sheet and `claims.json` with every claim in it. Call the Reviewer and show its review. **GATE:** Runard OKs the script and decides on each flagged claim.
++
++**4. Shot list.** Describe the footage (`footage`, footage-logging skill), then `match`. Look at every match yourself; "uncertain" ones go to Runard. For each missing clip, `match` writes the full card in `needed-clips.md` from the clip's fields in `shotlist.json` (`light`, `purpose`, `camera`, `distance`, `movement`, `takes`, `where`, `stock`, `fallback`, `ai_label`; empty ones get a default). The same card shows on the placeholder in the render and in the CapCut pack:
++```
++[NEEDED CLIP #03 | 0:07.0-0:10.0 | what to film | 9:16 vertical, subject inside 4:5 | light | purpose: ...]
++How to film it: camera: ...; distance: ...; movement: ...; takes: ...
++Where to source it: 1. own footage ... 2. client library ... 3. stock search: "..." 4. reuse ...
++Fallback (free first): 1. ... (free) 2. ...
++AI label: option N ... label likely (not) needed (EU AI Act Art. 50 from 2 Aug 2026, Meta AI labels). Final call: Runard
++```
++`check` fails a card that misses any field, or whose AI option has no "likely ... Runard" label line.
++**GATE:** Runard OKs the list.
++
++**5. Assets and rough cut.** Show items x price = total before anything that costs credits. **GATE:** wait for the OK on that exact total. Then make the rough cut (A) or the edit pack (B).
++
++**6. Reviewer QA.** Call the Reviewer (below). At most 2 fix rounds, then ask Runard. Never play the Reviewer yourself. **GATE:** Runard decides.
++
++**7. Delivery.** Final files and A/B variants. Each variant differs in one real thing (hook, opening visual, proof or CTA), and you name it. Nothing is posted or sent anywhere. **GATE:** Runard accepts.
++
++**8. Learn.** Log results and propose lessons. **GATE:** change no rule, skill or client file without Runard's OK.
++
++## Reviewer
++- Call the `reviewer` subagent with only: `Review jobs/<client>/<job>. Fix round N.` Never add your reasoning, plans or opinions.
++- Save its reply unchanged in `<job>/reviewer-reply.txt`, then `python agent.py review <job>`. That writes `review.json` and `review.md`, and refuses a reply with the wrong shape. Show Runard `review.md`.
++- **Fix** items: apply them, then add 1 to `Fix round:` in `JOB.md`, run `check`, and call the Reviewer again.
++- **Needs me** items and every claim: only Runard decides. The Reviewer never approves anything, and its "likely ordinary" lines still need Runard's OK (they may be OK'd as one batch).
++- **Limit:** 2 fix rounds. When `check` says `Fix round 3 is over the limit`, stop and ask Runard, with the open items from `review.md`. Only Runard can allow more: write Runard's answer in Decisions and `Fix rounds allowed: N` in `JOB.md`.
++- If the Reviewer can't run, say "not independently reviewed".
++
++## Skills per step
++They are in `.claude/skills/`. Load them with the Skill tool when the step starts, not all at once.
++
++| Step | Load |
++|---|---|
++| 0 and 1 | `client-profile` first, then `claims-check`, `references`, and the style and format that fit the request |
++| 2 Concepts | `storytelling`, `hooks`, and one method: `method-hook-body-cta`, `method-problem-solution` or `method-demo` |
++| 3 Script | `storytelling`, `hooks`, `pacing`, `claims-check` |
++| 4 Shot list | `editing`, `footage-logging` |
++| 5 Assets and cut | `generation` before any AI, `sound`, `captions`, `editing`, `pacing`, `color` (guide only), and the kapecut skill for path A |
++
++- **Styles:** `style-ugc`, `style-ecommerce`, `style-direct-response`. **Format:** `format-short-vertical` (Meta and TikTok files inside).
++- No fitting skill: say so, and use the new skill template.
++- Client words never go in a general skill. `tests/test_skills.py` checks this.
++- A skill past its "Review by" date: say so, and recheck its facts before relying on them.
++
++## Status card
++End every step with this card. Keep it in the job's `JOB.md` once the folder exists.
++```
++Done: ...
++Missing: ...
++Next: ... (what you need from Runard)
++Then: ...
++```
++
++## When rules conflict
++- **Hard, never broken for a soft rule:** law > platform policy and specs > the client's approved claims and never-list.
++- **Soft:** job brief > client style > client lessons > method > style > format > general lessons > core defaults.
++- The higher rule wins. Say what was overridden and why.
++
++## Client isolation
++- Read only `clients/<this job's client>/`. Client rules stay there, never in general skills.
++- Reuse footage only from the same client's jobs, and only after Runard's explicit OK for that clip.
++- If the client isn't clear or has no folder, ask. Don't borrow another client's rules.
++- Supplend: use the supplend skill too. Skills and plugins made for Supplend are only for Supplend jobs.
++
++## Claims
++- Reuse a claim without asking only if a person already approved that exact wording, including the Dutch. The approval is in the client's `claims.md`.
++- Flag anything new or changed, even one word or a new translation. "It is on the client's site" is not approval.
++- Never mark a claim approved unless Runard confirms that exact wording in chat.
++- Regulated category (see the client's profile): list every claim for a human.
++- Never invent proof, results, reviews, customers or concept numbers.
++- Flag new non-English lines for a native speaker's check, and flag where AI labeling may be needed (EU AI Act Art. 50, Meta AI labels).
++
++## Costs
++- **Credits (Higgsfield, ElevenLabs, connectors too):** always ask Runard first, even for one test. An OK covers only that exact quote. Log what was used.
++- **Supplend:** over 100 credits for a concept, Carlos has to say yes too.
++- **Claude plan:** ask before a live legacy run (about 6 to 9 calls).
++
++## What exists today
++- **Works:** the tools below, the legacy commands, the skills above, the kapecut skill, the supplend skill, the job templates.
++- **Tools** (`python agent.py <tool> <job>`, no Claude calls, all free except `buy`). `<job>` is `jobs/<client>/<job>` or an old project name:
++  - `check [--final]`: files complete, claims approved, no banned claim, no other client. Exit code 1 = fix it first. Run it at every gate, and with `--final` before anything is called final, also for CapCut.
++  - `render [--final]`, `mix`, `captions`: the cut in every ratio, `mix/`, `captions/`. They need `shotlist.json` and use the free voice.
++  - `frames [files] [--at 0,1.5 | --count 6] [--clips]`: pictures to look at.
++  - `footage [files]`, `refs [files]`: finds the shots, writes `clips.json` or `refs.json`. You look at the sheets and fill in the empty fields. Dark or similar shots: add `--scene 0.1`. You open links yourself.
++  - `match`: compares the shot list with the descriptions in `clips.json` (never file names): matched, uncertain (Runard decides), missing (with cards). Writes `match.md`, `match.json`, `needed-clips.md`. It doesn't put footage in `clips/`: you trim a match into `clips/<clip id>.mp4` after looking at it.
++  - `kapecut`: refreshes the KapeCut projects, open Notes go to `fixes.md`. `pack`: the CapCut edit pack in `pack/`, with `HOW-TO.md` for Runard, the cards and a placeholder video per missing clip.
++  - `review [file]`: saves the Reviewer's reply as `review.json` and `review.md`. `check` fails when the fix round is over the limit.
++  - `quote`, then Runard's yes, then `approve`, then `buy`. Run `approve` only after that yes. `carlos`, `spent`, `stills`, `notes` and `result` also take a job.
++- **Final:** every spoken line must be in `claims.json` word for word and approved by Runard. The code can't hear or see claims inside footage or graphics, so list those yourself.
++- **Not built yet:** transcription. Transcription will be a free local tool. When there is real footage with speech, ask Runard before installing it, then test its Dutch. Say so when a job needs one. Do that part by hand if you can, and never pretend a tool ran.
++- **Results:** `python agent.py result <job> A spend=2400 roas=2.1`. For a job it goes in `JOB.md` and the job's `results.jsonl`.
++
++## Legacy: the 8-agent run (until step 9)
++```
++python agent.py ad "C012, the pedicure gave up on me, 30s" --demo    # free: example words, placeholder clips
++python agent.py ad --file brief.txt --source Carlos   # a brief from Carlos or Thomas, followed as written
++python agent.py continue <project>                    # redo what changed (--from hooks: that step and the rest, --live: take a demo live)
++python agent.py reuse <project> <target-clip> <number>   # Runard approved this earlier clip
++python agent.py skip-reuse <project> <target-clip>    # no reuse for this shot
++python agent.py stills <project> [names]              # Runard looked at these stills, they may be animated
++python agent.py approve <project>                     # OK the quote that was just shown
++python agent.py carlos <project> yes                  # Carlos said yes to a total over the limit
++python agent.py spent <project> nano_banana_pro 3 6   # log credits used by hand: model, count, credits
++python agent.py qa <project> A nail=pass voice=fail   # record what Runard saw or heard
++python agent.py result <project> A spend=2400 roas=2.1   # winner, mid or loser
++python agent.py status <project> | notes <project> | open <project> | chat | office | doctor
++```
++**Approvals**
++- `--yes` only after Runard said yes to that run in this chat. `--demo` is free. `--no-open` keeps folders closed.
++- With keys set, a run stops at `waiting` with items x price = total. Run `approve` only after Runard's yes to that quote. If a file changed, `continue` shows a new quote.
++- Over `carlos_limit` in `clients/supplend/rules.json` (100 credits, all projects of the concept added up), nothing is bought until Runard says Carlos said yes. Then run `carlos <project> yes`, and approve separately.
++- Stills first: made by hand in Higgsfield, saved in `stills/`. Run `stills` only after Runard looked at them. Kling animates only approved stills.
++- Nothing is posted to ClickUp, Drive, Frame, Slack or Meta.
++
++**Files in `projects/<name>/`**
++- In order: `brief.json`, `plan.md`, `strategy.md`, `hooks.md` (every ticked `[x]` hook becomes an ad), `scripts.md` (Dutch `| EN:` English, only the Dutch is spoken), `shotlist.json`, `prompts.json`, `shots.md`, `audio/`, `clips/`, `renders/<ad>/`, `review.md`, `report.md`, `clickup.md`. `STATUS.md` is the credit log.
++- To change something, edit that step's file and run `continue`. Edited text files are kept. Old files go to `.history/`.
++- Own material wins: put it in `clips/` under the name in `shots.md`, or in `audio/` under the line's name. No shot is over 3 seconds. A `-talk` clip holds the whole line and its sound becomes the voice.
++- Stop with Ctrl+C or the office's Stop button, then `continue`. If a run fails, read the error or `status.json` and fix the cause first.
++- Ads from before the Supplend rebuild (like demo-glowmug) still open and re-edit, but are not rewritten or spent on.
++
++**KapeCut**
++- `projects/<name>` shows all ads after each other and is remade on every edit, so change the Scenes, not its `project.json`. Each `renders/<ad>` folder is its own project: fix Notes and export there, with the kapecut skill (do its Connect step first).
++- Once a KapeCut project is edited, later runs leave it alone and make `A_v2`. Say so when that happens.
++- A Note about words or a shot belongs in `scripts.md`, `hooks.md` or `prompts.json`, then `continue`.
++
++**Client files and office**
++- The agents read `clients/supplend/` on every run. `rules.json` holds what the code checks. Change a rule there, not in the code, and only with Runard's OK. `brand/` is the old copy and is not read.
++- Prices and dates can be old. Recheck them on the site before an ad uses them.
++- `python agent.py office` opens the 3D office. Use the crew names from `office/team.json`.
++
++## Code map
++- `agent.py`: commands. `agents/<name>.md`: prompt, with `{{x}}` filled from the client's `rules.json`. `agents/<name>.py`: its code.
++- `vagent/`: `tools.py` the Producer's tools, `check.py` the checker, `client.py` loads the client, `studio.py` runs the steps, `spend.py` quotes and credits, `chat.py` office chat, `core.py` defaults, `media.py` ffmpeg, `kapecut.py` timelines, `status.py` live status, `providers/` Claude, Higgsfield and ElevenLabs.
++- Keys are in `.env`, which Runard fills in (no key = placeholder). `config.json`: client, models and prices. It wins over the client's `rules.json`.
++- `office/`: `server.py`, `js/world.js` room, `js/chibi.js` characters, `js/main.js` behaviour, `js/brand.js` brand.
++- Backups: `_backup/`.
+--- before/docs/redesign.md
++++ after/docs/redesign.md
+@@ -1,190 +1,199 @@
+-# Redesign: 2 agents
+-Mapping approved by Runard on 8 Dec 2026 with 6 changes, all included here. Steps 0 to 4 were approved to build.
+-
+-## Design
+-- **Producer:** Claude Code in VS Code. Runard talks to it. It runs the job and logs client results.
+-- **Reviewer:** required and independent. Built in step 5: `.claude/agents/reviewer.md`.
+-- The other roles (manager, strategist, hook writer, scriptwriter, visual, audio, editor) become skills and tools. So do the Footage Logger and Reference Scout.
+-- If testing later shows a helper agent is needed, explain why and ask Runard first.
+-- Supplend rules live only in `clients/supplend/`, never in general skills.
+-- The office chat box becomes status-only (step 8).
+-
+-## Claims
+-- Reuse a claim without asking only if a person already approved that exact wording, including the Dutch.
+-- Flag anything new or changed, even one word or a new translation.
+-- Nothing is marked approved without Runard's confirmation.
+-- Regulated categories: every claim is listed for a human. Wording on the client's site is not approval.
+-
+-## Reviewer contract (built in step 5)
+-- **Gets:** the brief, the files and the output. Not the Producer's reasoning.
+-- **Returns:** `Pass`, `Fix` (what, where, suggested change) or `Needs me` (a decision only Runard can make).
+-- **Scores:** hook, pacing and CTA, 1 to 10. 7 is ready to test with money, 9 is rare.
+-- **Fixes:** highlights the top fix, and still lists every claim, brand or compliance problem.
+-- **Rounds:** at most 2 fix rounds, then ask Runard.
+-- **Also checks:** details from other clients.
+-- **Flags:** new Dutch (or other non-English) lines for a native speaker's check, and places where AI labeling may be needed (EU AI Act Art. 50, Meta AI labels).
+-- **Says** what it couldn't check. Never promises sales.
+-
+-### Sorting lines for the final check (built in step 5)
+-The final check stays strict: every spoken line needs a person's approval. Later the Reviewer may sort lines into "likely claim" and "likely ordinary". A person still approves them. Ordinary lines may be approved as one batch.
+-
+-## Where each rule goes
+-**G** = general skill or tool (names are working names, built in steps 3 to 6). **S** = `clients/supplend/`. **P** = Producer, `CLAUDE.md`. **R** = Reviewer.
+-In `rules.json`, the Supplend text of each old role is under `agent_rules`.
+-
+-| From | Rule | New home |
+-|---|---|---|
+-| Manager | Short, plain, friendly English | P |
+-| Manager | Say what is done and what is needed | P: status card |
+-| Manager | Say which teammate owns it | Dropped: no teammates |
+-| Manager | Carlos decides concepts and approves ads; suggest extra hooks, never replace his strategy | S: rules.json, team.md |
+-| Manager | Give the English meaning with any Dutch | S: rules.json; P for every client |
+-| Manager | Hold work against the brief and the brand files | P first, then R |
+-| Manager | Would a Dutch person over 45 believe it and feel respected? | S: rules.json, used by R |
+-| Manager | Does it follow claims.md? | P and R, with the claims rules above |
+-| Manager | Pass work that is good enough to make | R: `Pass` |
+-| Manager | Send back only for a problem you can name, and say what to change | R: `Fix` |
+-| Manager | A brief from Carlos or Thomas is followed as written; point out conflicts, don't rewrite | S: rules.json |
+-| Strategist | Fill gaps with suggestions, never change what a brief says | S: rules.json |
+-| Strategist | Work from moment to own words, TEEP stage, ad, page | S: rules.json |
+-| Strategist | Start from something real customers feel or say | G: strategy skill |
+-| Strategist | Call it an assumption when nothing real supports it | G: strategy skill, checked by R |
+-| Strategist | One TEEP stage and a landing page with the same story | S: rules.json |
+-| Strategist | Watch the 70/30 split and 2/3/3/2 mix | S: rules.json |
+-| Strategist | Plain English for the team | P |
+-| Strategist | Customer quotes in Dutch with English after | S: rules.json |
+-| Strategist | Lean toward the audit and past results, and say so | G: strategy skill; the audit is S |
+-| Hook Writer | First seconds in Dutch, calm, "je", words a person over 45 uses | S: rules.json |
+-| Hook Writer | One spoken line of 12 words or fewer | G: hooks skill; limit in S: rules.json |
+-| Hook Writer | Mistake hooks first; the other hook types | S: rules.json |
+-| Hook Writer | Open a question that the body answers | G: hooks skill |
+-| Hook Writer | Testimonial hook only with a real customer in the brief | G: hooks skill, checked by R |
+-| Hook Writer | Nail visible in the first second | S: rules.json |
+-| Hook Writer | Say what shows each hook, filmable with a phone | G: hooks skill |
+-| Hook Writer | Hooks differ in idea, not just wording | G: hooks skill; P: variants |
+-| Hook Writer | Same body after every hook, so each must lead into it | G: hooks skill |
+-| Hook Writer | Serious and warm; no jokes, shaming, price or deal | S: rules.json |
+-| Scriptwriter | Natural spoken Dutch with English beside it, "je", short sentences | S: rules.json |
+-| Scriptwriter | Everyday words, one idea per line, 4 to 14 words a line | G: script skill |
+-| Scriptwriter | Read it aloud; rewrite brochure talk or translated English | G: script skill |
+-| Scriptwriter | "tea tree olie", check every spelling | S: rules.json; R flags new Dutch for a native speaker |
+-| Scriptwriter | Beats, demo wording, proof is a true fact, CTA per TEEP stage, Trigger exception, price only in Purchase ads | S: rules.json |
+-| Scriptwriter | Neutral narrator, never a pretend customer or pedicurist | S: rules.json, claims.md |
+-| Scriptwriter | First line follows any of the angle's hooks | G: script skill |
+-| Scriptwriter | Cut the 15s to its core, don't squeeze the long one | G: script skill |
+-| Visual Director | Decide what is on screen for every spoken line | G: shots skill; P: step 4 |
+-| Visual Director | Nail in the first clip; Pen 2.0 clicked, twisted and brushed | S: rules.json |
+-| Visual Director | Something changes every 2 to 3 seconds | S: rules.json |
+-| Visual Director | Subject inside the 4:5 cut and above the captions | G: shots skill; numbers in S: rules.json |
+-| Visual Director | Shot kinds | S: rules.json |
+-| Visual Director | Source order: real, library, approved reuse, AI, graphic | G: shots skill |
+-| Visual Director | Suggest clips from earlier projects, reuse only after Runard's explicit OK | P: and only from the same client |
+-| Visual Director | Library first, AI for what nobody can film, results always real, few AI shots | S: rules.json |
+-| Visual Director | AI still: one clear picture with subject, place, light, camera distance | G: shots skill |
+-| Visual Director | Problem shots look like phone POV on a bed or sofa | S: rules.json |
+-| Visual Director | Never ask AI for text, labels, logos, numbers or arrows | G: shots skill |
+-| Visual Director | Packshot as reference for the pen | S: rules.json |
+-| Visual Director | Motion prompt: one action, one calm camera move | G: shots skill |
+-| Audio Producer | Dutch, calm, human voice that carries the ad | S: rules.json |
+-| Audio Producer | Soft music bed; the real pen click is the only effect | S: rules.json |
+-| Audio Producer | Music prompt: mood, tempo, instruments; never an artist or song | G: audio skill |
+-| Editor | Cut to the voice, captions, music mix, both formats, done by ffmpeg | G: edit tool (today's code) |
+-| Editor | Nail on frame one, 3s shots, calm pace, caption style, "Resultaat verschilt per persoon" | S: rules.json |
+-| Editor | KapeCut timeline with separate voice, music and click tracks | G: edit tool; track list in S: rules.json |
+-| Reviewer | Check each ad before Runard sees it | R |
+-| Reviewer | Explain in English and quote the Dutch | S: rules.json; R |
+-| Reviewer | Scores for hook, pacing and CTA; 7 is ready, 9 is rare | R |
+-| Reviewer | Hook: would a Dutch person over 45 stop? CTA: fits the TEEP stage? | S: rules.json, used by R |
+-| Reviewer | Pacing: does every line earn its time? | R |
+-| Reviewer | One fix per ad | R, changed: top fix first, plus every claim, brand or compliance problem |
+-| Reviewer | Judge only words and numbers | R, changed: check what it can open, say what it couldn't check |
+-| Reviewer | Never promise sales | R |
+-| Reviewer | Proofread the Dutch | R, and flag new Dutch for a native speaker |
+-| Reviewer | A root-story line no stronger than the site is fine | Replaced: flagged unless that exact wording was approved. The old pipeline keeps the old rule until step 9 |
+-| Reviewer | Name a claim as unsure only when a careful person would ask Carlos | Replaced: flag every new or changed claim |
+-| All | Inputs, outputs and handoff at the top of each file | P: steps; each skill's inputs and outputs |
+-
+-### Rules that are only in the Python code
+-Not a full list. Do a full sweep before step 9.
+-
+-| From | Rule | New home |
+-|---|---|---|
+-| hookwriter.py | Hooks written out in the brief are copied word for word and go first | G: hooks skill |
+-| hookwriter.py | 6 hooks per angle, strongest first, 2 of the best type first | G: hooks skill; best type in S: rules.json |
+-| strategist.py | Research: at most 8 findings with a source link, quote only what was really found | G: strategy skill |
+-| strategist.py | A second angle only if it is clearly different | G: strategy skill |
+-| visual.py | Lines that didn't change keep their clips, so nothing is bought twice | G: shots tool |
+-| visual.py | An edited or replaced still needs a new OK | P and G: shots tool |
+-| reviewer.py | Never pass what only eyes or ears can judge; a check counts for that version only | R |
+-| reviewer.py | Winner, mid or loser limits | S: rules.json |
+-
+-## What changes or is lost
+-- **One-command run:** kept as legacy until step 9. After that, work goes step by step with the Producer.
+-- **Manager's automatic second try:** replaced by the Producer revising its own work, then the Reviewer.
+-- **Strict JSON between agents:** replaced by `agent.py check`.
+-- **Office chat:** status-only from step 8.
+-- **Context:** one Producer holds more than 8 small agents did. Tools will write short summaries, and `JOB.md` keeps the state.
+-- **Credits:** always ask Runard first. This is stricter than "single tests under 100 credits may run without asking" in `production.md`. Carlos's 100-credit limit stays on top.
+-
+-## Tools (step 3)
+-Code in `vagent/tools.py` and `vagent/check.py`, tests in `tests/test_tools.py`, evidence in `_step3/`.
+-- **Jobs** live in `jobs/<client>/<job>/`. The edit plan is `variants` in `shotlist.json`: the order of the lines in each ad.
+-- **Final** means `--final`, Step 7 or 8 in `JOB.md`, or a last render that was final. Every spoken line must then be in `claims.json` word for word and approved, because code can't tell a claim from a normal sentence.
+-- **Banned** = `banned_patterns` in the client's `rules.json`, the banned rows in its `claims.md`, and those in the job's `claims.json`.
+-- **Credits:** `quote` stores a fingerprint of the files, items and prices. `approve` and `buy` refuse when anything changed, and one approval works once. Jobs and old projects of the same concept count together for Carlos's limit.
+-- **Can't check:** claims inside footage, graphics or a CapCut export. The Reviewer (step 5) has to look.
+-
+-## Skills (step 4)
+-In `.claude/skills/<name>/SKILL.md`, tests in `tests/test_skills.py`, evidence in `_step4/`.
+-- **Core:** hooks, pacing, editing, captions, sound, storytelling, claims-check, color, generation, footage-logging, references
+-- **Style:** style-ugc, style-ecommerce, style-direct-response
+-- **Format:** format-short-vertical, with `platforms/meta.md` and `platforms/tiktok.md`
+-- **Method:** method-hook-body-cta, method-problem-solution, method-demo
+-- **Client:** client-profile loads one client. supplend points to `clients/supplend/`
+-- **Working names in the tables above:** strategy and script skill = storytelling, shots skill = editing and generation, audio skill = sound.
+-- **Supplend rules** that were only in `agent_rules` now also have a readable version in `clients/supplend/profile.md`.
+-- **Each skill** has numbered rules, a "QA checks this adds" list for the Reviewer, and a review date.
+-- **Transcription (decided):** a free local tool, installed only when Runard has real footage with speech. Ask him before installing, then test its Dutch accuracy.
+-
+-## Reviewer (step 5)
+-Agent in `.claude/agents/reviewer.md`, code in `vagent/review.py`, tests in `tests/test_review.py`, evidence in `_step5/`.
+-- **Called** by the Producer at the script and claims gate (step 3) and at QA (step 6), with only the job path and the fix round.
+-- **Reads** the brief, this client's folder, the job's files and frames, and the skills the brief names. Never another client's folder: it finds leaks by flagging any name that isn't in this client's files.
+-- **Runs** only `agent.py check` and `agent.py frames`. In a headless run that is enforced with `--allowedTools`. Inside VS Code the frontmatter can't limit Bash to two commands, so there it is an instruction.
+-- **Answers** with one JSON object. `python agent.py review <job> [file]` checks its shape (verdict matches the lists, scores 1 to 10, every item has type, what, where and a change or a why, lines sorted, couldn't-check not empty, nothing approved, no sales promise) and writes `review.json` and `review.md`.
+-- **Lines sorted:** every line is `likely claim` or `likely ordinary`. Both still need Runard's approval; ordinary lines may be approved as one batch.
+-- **Safe area:** captions or subject in the Reels bottom 35% (below y 1248 in 9:16) are `Needs me` while the client's `rules.json` has `safe_area_confirmed: false`, even inside the client's own zone. Only Runard changes that setting.
+-- **Rounds:** `Fix round: N` in `JOB.md`. The Producer adds 1 after applying Fix items. Over 2, `check` fails and `review` says STOP (exit code 1): ask Runard. Runard can allow more with `Fix rounds allowed: N`.
+-- **Legacy:** the `ad` pipeline keeps its own `agents/reviewer.py`. Nothing in it changed.
+-
+-## Build plan
+-| Step | What | Status |
+-|---|---|---|
+-| 0 | Backup in `_backup/before-redesign.zip` | done |
+-| 1 | Supplend rules in `clients/supplend/` | done |
+-| 2 | Producer: `CLAUDE.md`, this file, job templates | done |
+-| 3 | Tools, including `agent.py check` and the footage log | done. Transcription waits for real footage with speech |
+-| 4 | Skills, including reference scouting | built, waiting for Runard's OK |
+-| 5 | Reviewer | built, waiting for Runard's OK |
+-| 6 | NEEDED CLIP cards and the CapCut edit pack | the tool (`pack`) came with step 3, the rest not started |
+-| 7 | Learning loop: inbox, approval list, CHANGELOG, expiry dates | not started |
+-| 8 | Office chat status-only | not started |
+-| 9 | Test 3 real jobs, then ask Runard before retiring the old pipeline | not started |
+-
+-Each step needs Runard's OK before it starts.
+-
+-## New skill proposal
+-When no skill fits, the Producer fills this in, shows it in chat and waits.
+-
+-```
+-Skill name:
+-What it does, in one line:
+-Why this job needs it:
+-Use it when / not when:
+-Inputs:
+-Outputs:
+-Rules (general only, client rules stay in clients/<id>/):
+-Tools, costs and permissions:
+-How we test it:
+-What we do if Runard says no:
+-```
++# Redesign: 2 agents
++Mapping approved by Runard on 8 Dec 2026 with 6 changes, all included here. Steps 0 to 4 were approved to build.
++
++## Design
++- **Producer:** Claude Code in VS Code. Runard talks to it. It runs the job and logs client results.
++- **Reviewer:** required and independent. Built in step 5: `.claude/agents/reviewer.md`.
++- The other roles (manager, strategist, hook writer, scriptwriter, visual, audio, editor) become skills and tools. So do the Footage Logger and Reference Scout.
++- If testing later shows a helper agent is needed, explain why and ask Runard first.
++- Supplend rules live only in `clients/supplend/`, never in general skills.
++- The office chat box becomes status-only (step 8).
++
++## Claims
++- Reuse a claim without asking only if a person already approved that exact wording, including the Dutch.
++- Flag anything new or changed, even one word or a new translation.
++- Nothing is marked approved without Runard's confirmation.
++- Regulated categories: every claim is listed for a human. Wording on the client's site is not approval.
++
++## Reviewer contract (built in step 5)
++- **Gets:** the brief, the files and the output. Not the Producer's reasoning.
++- **Returns:** `Pass`, `Fix` (what, where, suggested change) or `Needs me` (a decision only Runard can make).
++- **Scores:** hook, pacing and CTA, 1 to 10. 7 is ready to test with money, 9 is rare.
++- **Fixes:** highlights the top fix, and still lists every claim, brand or compliance problem.
++- **Rounds:** at most 2 fix rounds, then ask Runard.
++- **Also checks:** details from other clients.
++- **Flags:** new Dutch (or other non-English) lines for a native speaker's check, and places where AI labeling may be needed (EU AI Act Art. 50, Meta AI labels).
++- **Says** what it couldn't check. Never promises sales.
++
++### Sorting lines for the final check (built in step 5)
++The final check stays strict: every spoken line needs a person's approval. Later the Reviewer may sort lines into "likely claim" and "likely ordinary". A person still approves them. Ordinary lines may be approved as one batch.
++
++## Where each rule goes
++**G** = general skill or tool (names are working names, built in steps 3 to 6). **S** = `clients/supplend/`. **P** = Producer, `CLAUDE.md`. **R** = Reviewer.
++In `rules.json`, the Supplend text of each old role is under `agent_rules`.
++
++| From | Rule | New home |
++|---|---|---|
++| Manager | Short, plain, friendly English | P |
++| Manager | Say what is done and what is needed | P: status card |
++| Manager | Say which teammate owns it | Dropped: no teammates |
++| Manager | Carlos decides concepts and approves ads; suggest extra hooks, never replace his strategy | S: rules.json, team.md |
++| Manager | Give the English meaning with any Dutch | S: rules.json; P for every client |
++| Manager | Hold work against the brief and the brand files | P first, then R |
++| Manager | Would a Dutch person over 45 believe it and feel respected? | S: rules.json, used by R |
++| Manager | Does it follow claims.md? | P and R, with the claims rules above |
++| Manager | Pass work that is good enough to make | R: `Pass` |
++| Manager | Send back only for a problem you can name, and say what to change | R: `Fix` |
++| Manager | A brief from Carlos or Thomas is followed as written; point out conflicts, don't rewrite | S: rules.json |
++| Strategist | Fill gaps with suggestions, never change what a brief says | S: rules.json |
++| Strategist | Work from moment to own words, TEEP stage, ad, page | S: rules.json |
++| Strategist | Start from something real customers feel or say | G: strategy skill |
++| Strategist | Call it an assumption when nothing real supports it | G: strategy skill, checked by R |
++| Strategist | One TEEP stage and a landing page with the same story | S: rules.json |
++| Strategist | Watch the 70/30 split and 2/3/3/2 mix | S: rules.json |
++| Strategist | Plain English for the team | P |
++| Strategist | Customer quotes in Dutch with English after | S: rules.json |
++| Strategist | Lean toward the audit and past results, and say so | G: strategy skill; the audit is S |
++| Hook Writer | First seconds in Dutch, calm, "je", words a person over 45 uses | S: rules.json |
++| Hook Writer | One spoken line of 12 words or fewer | G: hooks skill; limit in S: rules.json |
++| Hook Writer | Mistake hooks first; the other hook types | S: rules.json |
++| Hook Writer | Open a question that the body answers | G: hooks skill |
++| Hook Writer | Testimonial hook only with a real customer in the brief | G: hooks skill, checked by R |
++| Hook Writer | Nail visible in the first second | S: rules.json |
++| Hook Writer | Say what shows each hook, filmable with a phone | G: hooks skill |
++| Hook Writer | Hooks differ in idea, not just wording | G: hooks skill; P: variants |
++| Hook Writer | Same body after every hook, so each must lead into it | G: hooks skill |
++| Hook Writer | Serious and warm; no jokes, shaming, price or deal | S: rules.json |
++| Scriptwriter | Natural spoken Dutch with English beside it, "je", short sentences | S: rules.json |
++| Scriptwriter | Everyday words, one idea per line, 4 to 14 words a line | G: script skill |
++| Scriptwriter | Read it aloud; rewrite brochure talk or translated English | G: script skill |
++| Scriptwriter | "tea tree olie", check every spelling | S: rules.json; R flags new Dutch for a native speaker |
++| Scriptwriter | Beats, demo wording, proof is a true fact, CTA per TEEP stage, Trigger exception, price only in Purchase ads | S: rules.json |
++| Scriptwriter | Neutral narrator, never a pretend customer or pedicurist | S: rules.json, claims.md |
++| Scriptwriter | First line follows any of the angle's hooks | G: script skill |
++| Scriptwriter | Cut the 15s to its core, don't squeeze the long one | G: script skill |
++| Visual Director | Decide what is on screen for every spoken line | G: shots skill; P: step 4 |
++| Visual Director | Nail in the first clip; Pen 2.0 clicked, twisted and brushed | S: rules.json |
++| Visual Director | Something changes every 2 to 3 seconds | S: rules.json |
++| Visual Director | Subject inside the 4:5 cut and above the captions | G: shots skill; numbers in S: rules.json |
++| Visual Director | Shot kinds | S: rules.json |
++| Visual Director | Source order: real, library, approved reuse, AI, graphic | G: shots skill |
++| Visual Director | Suggest clips from earlier projects, reuse only after Runard's explicit OK | P: and only from the same client |
++| Visual Director | Library first, AI for what nobody can film, results always real, few AI shots | S: rules.json |
++| Visual Director | AI still: one clear picture with subject, place, light, camera distance | G: shots skill |
++| Visual Director | Problem shots look like phone POV on a bed or sofa | S: rules.json |
++| Visual Director | Never ask AI for text, labels, logos, numbers or arrows | G: shots skill |
++| Visual Director | Packshot as reference for the pen | S: rules.json |
++| Visual Director | Motion prompt: one action, one calm camera move | G: shots skill |
++| Audio Producer | Dutch, calm, human voice that carries the ad | S: rules.json |
++| Audio Producer | Soft music bed; the real pen click is the only effect | S: rules.json |
++| Audio Producer | Music prompt: mood, tempo, instruments; never an artist or song | G: audio skill |
++| Editor | Cut to the voice, captions, music mix, both formats, done by ffmpeg | G: edit tool (today's code) |
++| Editor | Nail on frame one, 3s shots, calm pace, caption style, "Resultaat verschilt per persoon" | S: rules.json |
++| Editor | KapeCut timeline with separate voice, music and click tracks | G: edit tool; track list in S: rules.json |
++| Reviewer | Check each ad before Runard sees it | R |
++| Reviewer | Explain in English and quote the Dutch | S: rules.json; R |
++| Reviewer | Scores for hook, pacing and CTA; 7 is ready, 9 is rare | R |
++| Reviewer | Hook: would a Dutch person over 45 stop? CTA: fits the TEEP stage? | S: rules.json, used by R |
++| Reviewer | Pacing: does every line earn its time? | R |
++| Reviewer | One fix per ad | R, changed: top fix first, plus every claim, brand or compliance problem |
++| Reviewer | Judge only words and numbers | R, changed: check what it can open, say what it couldn't check |
++| Reviewer | Never promise sales | R |
++| Reviewer | Proofread the Dutch | R, and flag new Dutch for a native speaker |
++| Reviewer | A root-story line no stronger than the site is fine | Replaced: flagged unless that exact wording was approved. The old pipeline keeps the old rule until step 9 |
++| Reviewer | Name a claim as unsure only when a careful person would ask Carlos | Replaced: flag every new or changed claim |
++| All | Inputs, outputs and handoff at the top of each file | P: steps; each skill's inputs and outputs |
++
++### Rules that are only in the Python code
++Not a full list. Do a full sweep before step 9.
++
++| From | Rule | New home |
++|---|---|---|
++| hookwriter.py | Hooks written out in the brief are copied word for word and go first | G: hooks skill |
++| hookwriter.py | 6 hooks per angle, strongest first, 2 of the best type first | G: hooks skill; best type in S: rules.json |
++| strategist.py | Research: at most 8 findings with a source link, quote only what was really found | G: strategy skill |
++| strategist.py | A second angle only if it is clearly different | G: strategy skill |
++| visual.py | Lines that didn't change keep their clips, so nothing is bought twice | G: shots tool |
++| visual.py | An edited or replaced still needs a new OK | P and G: shots tool |
++| reviewer.py | Never pass what only eyes or ears can judge; a check counts for that version only | R |
++| reviewer.py | Winner, mid or loser limits | S: rules.json |
++
++## What changes or is lost
++- **One-command run:** kept as legacy until step 9. After that, work goes step by step with the Producer.
++- **Manager's automatic second try:** replaced by the Producer revising its own work, then the Reviewer.
++- **Strict JSON between agents:** replaced by `agent.py check`.
++- **Office chat:** status-only from step 8.
++- **Context:** one Producer holds more than 8 small agents did. Tools will write short summaries, and `JOB.md` keeps the state.
++- **Credits:** always ask Runard first. This is stricter than "single tests under 100 credits may run without asking" in `production.md`. Carlos's 100-credit limit stays on top.
++
++## Tools (step 3)
++Code in `vagent/tools.py` and `vagent/check.py`, tests in `tests/test_tools.py`, evidence in `_step3/`.
++- **Jobs** live in `jobs/<client>/<job>/`. The edit plan is `variants` in `shotlist.json`: the order of the lines in each ad.
++- **Final** means `--final`, Step 7 or 8 in `JOB.md`, or a last render that was final. Every spoken line must then be in `claims.json` word for word and approved, because code can't tell a claim from a normal sentence.
++- **Banned** = `banned_patterns` in the client's `rules.json`, the banned rows in its `claims.md`, and those in the job's `claims.json`.
++- **Credits:** `quote` stores a fingerprint of the files, items and prices. `approve` and `buy` refuse when anything changed, and one approval works once. Jobs and old projects of the same concept count together for Carlos's limit.
++- **Can't check:** claims inside footage, graphics or a CapCut export. The Reviewer (step 5) has to look.
++
++## Skills (step 4)
++In `.claude/skills/<name>/SKILL.md`, tests in `tests/test_skills.py`, evidence in `_step4/`.
++- **Core:** hooks, pacing, editing, captions, sound, storytelling, claims-check, color, generation, footage-logging, references
++- **Style:** style-ugc, style-ecommerce, style-direct-response
++- **Format:** format-short-vertical, with `platforms/meta.md` and `platforms/tiktok.md`
++- **Method:** method-hook-body-cta, method-problem-solution, method-demo
++- **Client:** client-profile loads one client. supplend points to `clients/supplend/`
++- **Working names in the tables above:** strategy and script skill = storytelling, shots skill = editing and generation, audio skill = sound.
++- **Supplend rules** that were only in `agent_rules` now also have a readable version in `clients/supplend/profile.md`.
++- **Each skill** has numbered rules, a "QA checks this adds" list for the Reviewer, and a review date.
++- **Transcription (decided):** a free local tool, installed only when Runard has real footage with speech. Ask him before installing, then test its Dutch accuracy.
++
++## Reviewer (step 5)
++Agent in `.claude/agents/reviewer.md`, code in `vagent/review.py`, tests in `tests/test_review.py`, evidence in `_step5/`.
++- **Called** by the Producer at the script and claims gate (step 3) and at QA (step 6), with only the job path and the fix round.
++- **Reads** the brief, this client's folder, the job's files and frames, and the skills the brief names. Never another client's folder: it finds leaks by flagging any name that isn't in this client's files.
++- **Runs** only `agent.py check` and `agent.py frames`. In a headless run that is enforced with `--allowedTools`. Inside VS Code the frontmatter can't limit Bash to two commands, so there it is an instruction.
++- **Answers** with one JSON object. `python agent.py review <job> [file]` checks its shape (verdict matches the lists, scores 1 to 10, every item has type, what, where and a change or a why, lines sorted, couldn't-check not empty, nothing approved, no sales promise) and writes `review.json` and `review.md`.
++- **Lines sorted:** every line is `likely claim` or `likely ordinary`. Both still need Runard's approval; ordinary lines may be approved as one batch.
++- **Safe area:** captions or subject in the Reels bottom 35% (below y 1248 in 9:16) are `Needs me` while the client's `rules.json` has `safe_area_confirmed: false`, even inside the client's own zone. Only Runard changes that setting.
++- **Rounds:** `Fix round: N` in `JOB.md`. The Producer adds 1 after applying Fix items. Over 2, `check` fails and `review` says STOP (exit code 1): ask Runard. Runard can allow more with `Fix rounds allowed: N`.
++- **Legacy:** the `ad` pipeline keeps its own `agents/reviewer.py`. Nothing in it changed.
++
++## NEEDED CLIP cards, matching and the CapCut pack (step 6)
++Code in `vagent/tools.py` (`card`, `match`, `pack`), `vagent/check.py` (`card_problems`), `vagent/media.py` (`card_clip`). Tests in `tests/test_tools.py`, evidence in `_step6/`.
++- **Card:** number, in-out time, what to film, format (ratio), light, purpose, how to film it (camera, distance, movement, takes), where to source it, numbered fallbacks (free first), AI label line, save-as. Built from the clip's fields in `shotlist.json`; empty fields get a default from the clip's source. Numbers follow the order of first use, so a clip has the same number everywhere.
++- **Same text** in `needed-clips.md` (from `match`), on the placeholder in the render (whole text, wrapped, inside the 4:5 area and above the Reels bottom 35%; a card too long to show is refused, never cut; placeholders are never zoomed), and in `pack/`.
++- **AI label line:** from the fallbacks. Realistic AI person or voice, or the product made or changed by AI: label likely needed (and a claims risk if the product looks better than it is). AI background or abstract graphic behind the real product: likely not. Always "Final call: Runard". `check` fails an AI option without that.
++- **match:** plain word matching on the Producer's descriptions in `clips.json`, never on file names. 60% of the wanted words or more: matched. 34% or more, a talking shot (no transcription) or a shot that is too short: uncertain, Runard decides. Less: missing, with a card. Undescribed shots are never matched. It writes the list only; the Producer trims a match into `clips/`.
++- **Pack:** `HOW-TO.md` (files, steps for CapCut desktop, export per ratio, the cards), `edit.md`, `needed-clips.md`, `needed/NN-<clip>.mp4` placeholders, voice, captions, music, effects, `safe-area_<ratio>.png` guides.
++- **Tested** on synthetic drawn footage only (7 of 7 sorted right). Accuracy on real phone footage is not tested yet.
++
++## Build plan
++| Step | What | Status |
++|---|---|---|
++| 0 | Backup in `_backup/before-redesign.zip` | done |
++| 1 | Supplend rules in `clients/supplend/` | done |
++| 2 | Producer: `CLAUDE.md`, this file, job templates | done |
++| 3 | Tools, including `agent.py check` and the footage log | done. Transcription waits for real footage with speech |
++| 4 | Skills, including reference scouting | built, waiting for Runard's OK |
++| 5 | Reviewer | built, waiting for Runard's OK |
++| 6 | NEEDED CLIP cards, footage matching and the CapCut edit pack | built, waiting for Runard's OK |
++| 7 | Learning loop: inbox, approval list, CHANGELOG, expiry dates | not started |
++| 8 | Office chat status-only | not started |
++| 9 | Test 3 real jobs, then ask Runard before retiring the old pipeline | not started |
++
++Each step needs Runard's OK before it starts.
++
++## New skill proposal
++When no skill fits, the Producer fills this in, shows it in chat and waits.
++
++```
++Skill name:
++What it does, in one line:
++Why this job needs it:
++Use it when / not when:
++Inputs:
++Outputs:
++Rules (general only, client rules stay in clients/<id>/):
++Tools, costs and permissions:
++How we test it:
++What we do if Runard says no:
++```
+--- before/tests/test_tools.py
++++ after/tests/test_tools.py
+@@ -1,255 +1,320 @@
+-"""agent.py check and the credit gate. Everything happens in a temp folder, and the network is blocked."""
+-import contextlib
+-import io
+-import json
+-import shutil
+-import sys
+-import tempfile
+-import unittest
+-from pathlib import Path
+-from unittest.mock import patch
+-
+-import agent
+-from vagent import client, core, media, spend, studio, tools
+-from vagent.check import wording_hash
+-from vagent.core import AgentError, file_digest, write_json
+-from vagent.providers import elevenlabs, higgsfield
+-
+-LINE = "Een dun laagje, twee keer per dag."
+-BRIEF = """client: supplend
+-concept: C999
+-product: Nagelverzorgingspen
+-goal: test
+-job_type: new ad
+-style: calm
+-format: UGC
+-platforms: [Meta]
+-length: 15
+-ratios: ["9:16"]
+-audience: people over 45
+-edit_path: A
+-references: none
+-variants: 1
+-credits_ok_up_to: 0
+-"""
+-CARD = "[NEEDED CLIP #01 | 0:00-0:03 | pen on the nail | vertical | window light | purpose: show the use]\nHow to film or source it: phone, close\nFallback: packshot\n"
+-
+-
+-class JobCase(unittest.TestCase):
+-    def setUp(self):
+-        temp = tempfile.TemporaryDirectory()
+-        self.addCleanup(temp.cleanup)
+-        self.root = Path(temp.name).resolve()
+-        self.dir = self.root / "jobs" / "supplend" / "test-job"
+-        for d in (self.dir, self.root / "projects"):
+-            d.mkdir(parents=True)
+-        shutil.copytree(client.CLIENTS / "supplend", self.root / "clients" / "supplend")
+-        for where, name, value in ((core, "JOBS", self.root / "jobs"), (tools, "JOBS", self.root / "jobs"), (core, "PROJECTS", self.root / "projects"), (spend, "PROJECTS", self.root / "projects"),
+-                                   (client, "CLIENTS", self.root / "clients"), (studio, "LIVE_FILE", self.root / "live.json")):
+-            patcher = patch.object(where, name, value)
+-            patcher.start()
+-            self.addCleanup(patcher.stop)
+-        net = patch("urllib.request.urlopen", side_effect=AssertionError("a test tried to use the network"))
+-        net.start()
+-        self.addCleanup(net.stop)
+-        self.write("brief.yaml", BRIEF)
+-        self.shots(LINE)
+-        self.claims()
+-
+-    def write(self, name, text):
+-        f = self.dir / name
+-        f.parent.mkdir(exist_ok=True)
+-        f.write_text(text, encoding="utf-8")
+-
+-    def shots(self, line):
+-        write_json(self.dir / "shotlist.json", {"length": 15, "variants": [{"id": "A", "angle": 1, "hook": line, "hook_type": "mistake", "shots": ["l1"]}], "shots": [
+-            {"id": "l1", "beat": "HOOK", "line": line, "en": "A thin layer, twice a day.", "clips": [{"id": "l1-a", "kind": "pen", "source": "ai", "visual": "Brush on the nail"}]}]})
+-
+-    def claims(self, text=LINE, status="approved", approved=LINE):
+-        write_json(self.dir / "claims.json", {"claims": [{"claim": text, "english": "A thin layer, twice a day.", "type": "use", "status": status,
+-                                                          "approved_by": "Test Person" if status == "approved" else None, "approved_wording_hash": wording_hash(approved) if status == "approved" else None, "source": "test"}]})
+-
+-    def run_agent(self, *args):
+-        """(exit code, output) of python agent.py ..."""
+-        out = io.StringIO()
+-        with patch.object(sys, "argv", ["agent.py", *args]), patch.object(agent, "load_env"), contextlib.redirect_stdout(out), self.assertRaises(SystemExit) as e:
+-            agent.main()
+-        code = e.exception.code
+-        return (code, out.getvalue()) if isinstance(code, int) else (1, out.getvalue() + code)
+-
+-    def fails(self, text, *args):
+-        code, out = self.run_agent("check", str(self.dir), *args)
+-        self.assertEqual(code, 1, out)
+-        self.assertIn(text, out)
+-
+-
+-class CheckTests(JobCase):
+-    def test_complete_job_passes_as_draft_and_as_final(self):
+-        self.write("shots.md", CARD)
+-        for args in ((), ("--final",)):
+-            code, out = self.run_agent("check", str(self.dir), *args)
+-            self.assertEqual(code, 0, out)
+-
+-    def test_missing_required_field(self):
+-        self.write("brief.yaml", BRIEF.replace("audience: people over 45\n", ""))
+-        self.fails("required field 'audience' is missing")
+-
+-    def test_unquoted_ratio(self):  # YAML reads 9:16 as the number 556
+-        self.write("brief.yaml", BRIEF.replace('"9:16"', "9:16"))
+-        self.fails("Put quotes around it")
+-
+-    def test_shotlist_and_footage_fields(self):
+-        d = json.loads((self.dir / "shotlist.json").read_text(encoding="utf-8"))
+-        del d["shots"][0]["line"]
+-        write_json(self.dir / "shotlist.json", d)
+-        self.fails("shots #1: required field 'line'")
+-        self.shots(LINE)
+-        write_json(self.dir / "clips.json", {"clips": [{"file": "a.mp4", "shots": []}]})
+-        self.fails("clip #1: required field 'duration'")
+-
+-    def test_unapproved_claim_blocks_only_the_final(self):
+-        self.claims(status="needs review")
+-        self.assertEqual(self.run_agent("check", str(self.dir))[0], 0)
+-        self.fails("has status 'needs review', not 'approved'", "--final")
+-        code, out = self.run_agent("render", str(self.dir), "--final")
+-        self.assertEqual(code, 1)
+-        self.assertIn("nothing was rendered", out)
+-        self.assertFalse((self.dir / "renders").exists())
+-
+-    def test_delivery_step_counts_as_final(self):
+-        self.claims(status="needs review")
+-        self.write("JOB.md", "# Job\nStep: 7 of 8\n")
+-        self.fails("FINAL BLOCKED")
+-
+-    def test_changed_wording(self):
+-        self.claims(text=LINE.replace("twee", "drie"), approved=LINE)
+-        self.fails("WORDING CHANGED", "--final")
+-
+-    def test_script_changed_after_approval(self):
+-        self.shots(LINE.replace("dun", "heel dun"))
+-        self.fails("is not word for word in claims.json", "--final")
+-
+-    def test_banned_claim_anywhere(self):
+-        for name, text in (("hooks.md", "- Dit geneest je nagel"), ("brief.txt", "eerste veranderingen in 2 tot 4 weken"),
+-                           ("captions/A.srt", "1\n00:00:00,000 --> 00:00:01,000\nhet doodt\n\n2\n00:00:01,000 --> 00:00:02,000\nde schimmel\n")):
+-            self.write(name, text)
+-            self.fails(f"BANNED CLAIM in {name}")
+-            (self.dir / name).unlink()
+-
+-    def test_client_leak(self):
+-        other = self.root / "clients" / "glowco"
+-        (other / "products").mkdir(parents=True)
+-        (other / "products" / "shine-mug.md").touch()
+-        write_json(other / "rules.json", {"name": "GlowCo", "brief": {"product": "GlowCo Lamp"}})
+-        self.assertEqual(self.run_agent("check", str(self.dir))[0], 0)
+-        self.write("script.md", "Just like the Shine Mug ad")
+-        self.fails('CLIENT LEAK in script.md: "Shine Mug" belongs to client glowco')
+-
+-    def test_needed_clip_card(self):
+-        self.write("shots.md", CARD.replace("Fallback: packshot", "Fallback:").replace("window light", ""))
+-        self.fails("NEEDED CLIP #01: missing light, Fallback")
+-        self.write("shots.md", CARD[:60])
+-        self.fails("the card is cut off")
+-
+-
+-class FootageTests(JobCase):
+-    def test_finds_known_cuts_and_keeps_descriptions(self):
+-        (self.dir / "footage").mkdir()
+-        src = sum((["-f", "lavfi", "-i", f"color={c}:s=90x160:r=25:d={d}"] for c, d in (("white", 1), ("black", 2.4), ("white", 1))), [])
+-        media.ffmpeg(None, *src, "-filter_complex", "concat=n=3", self.dir / "footage" / "a.mp4")
+-        p = core.open_work(self.dir)
+-        tools.footage(p)
+-        data = json.loads((self.dir / "clips.json").read_text(encoding="utf-8"))
+-        shots = data["clips"][0]["shots"]
+-        self.assertEqual([(s["in"], s["out"], len(s["frames"])) for s in shots], [(0, 1, 1), (1, 3.4, 2), (3.4, 4.4, 1)])
+-        shots[0]["description"] = "white wall"
+-        write_json(self.dir / "clips.json", data)
+-        tools.footage(p)
+-        self.assertEqual(json.loads((self.dir / "clips.json").read_text(encoding="utf-8")), data)
+-        self.assertEqual(self.run_agent("check", str(self.dir))[0], 0)
+-
+-
+-class CreditGateTests(JobCase):
+-    """Keys are faked and both providers are mocked, so nothing can be sent or spent."""
+-
+-    def setUp(self):
+-        super().setUp()
+-        (self.dir / "stills").mkdir()
+-        write_json(self.dir / "prompts.json", {"clips": {"l1-a": {"still": "a nail", "end_still": "", "motion": "slow push-in"}}})
+-        (self.dir / "stills" / "l1-a.png").write_bytes(b"still")
+-        write_json(self.dir / "stills" / "approved.json", {"l1-a.png": file_digest(self.dir / "stills" / "l1-a.png")})
+-        write_json(self.dir / "audio" / "direction.json", {"music": "soft piano"})
+-
+-        def voice(text, voice_id, model, out):
+-            media.ffmpeg(None, "-f", "lavfi", "-i", "sine=d=2", out)
+-            return [["x", 0.1, 1.9]]
+-        fakes = {"voice": (elevenlabs, voice), "music": (elevenlabs, lambda prompt, secs, model, out: out.write_bytes(b"music")), "generate": (higgsfield, lambda model, body, out, sig, pending: out.write_bytes(b"clip"))}
+-        self.calls = {}
+-        for name, (where, fake) in fakes.items():
+-            patcher = patch.object(where, name, side_effect=fake)
+-            self.calls[name] = patcher.start()
+-            self.addCleanup(patcher.stop)
+-        for where in (elevenlabs, higgsfield):
+-            patcher = patch.object(where, "ready", return_value=True)
+-            patcher.start()
+-            self.addCleanup(patcher.stop)
+-        cfg = core.config()
+-        patcher = patch.object(core, "config", lambda: {**cfg, "elevenlabs_voice_id": "test"})
+-        patcher.start()
+-        self.addCleanup(patcher.stop)
+-
+-    def count(self):
+-        return [m.call_count for m in self.calls.values()]
+-
+-    def refused(self, text, *args):
+-        code, out = self.run_agent(*args)
+-        self.assertEqual(code, 1, out)
+-        self.assertIn(text, out)
+-        self.assertEqual(self.count(), [0, 0, 0])
+-
+-    def test_nothing_is_bought_without_the_exact_approval(self):
+-        job = str(self.dir)
+-        self.refused("REFUSED, no credits used", "buy", job)
+-        self.refused("there is none yet", "approve", job)
+-        code, out = self.run_agent("quote", job)
+-        self.assertEqual(code, 0, out)
+-        self.assertIn("1 Kling clips × 7.5 = 7.5", out)
+-        self.refused("REFUSED, no credits used", "buy", job)  # a quote is not an OK
+-        self.refused("Carlos has to say yes first", "approve", job)  # voice and music are over 100 credits
+-        self.assertEqual(self.run_agent("carlos", job, "yes")[0], 0)
+-        self.refused("REFUSED, no credits used", "buy", job)  # Carlos's yes is not Runard's
+-        self.assertEqual(self.run_agent("approve", job)[0], 0)
+-        self.shots("Een andere zin.")
+-        self.refused("REFUSED, no credits used", "buy", job)  # the approved quote was for other words
+-        self.shots(LINE)
+-        code, out = self.run_agent("buy", job)
+-        self.assertEqual(code, 0, out)
+-        self.assertEqual(self.count(), [1, 1, 1])
+-        self.assertEqual(self.run_agent("buy", job)[0], 1)  # the approval is used up
+-        self.assertEqual(self.count(), [1, 1, 1])
+-
+-    def test_free_tools_never_buy(self):
+-        media.ffmpeg(None, "-f", "lavfi", "-i", "color=s=90x160", "-frames:v", "1", self.dir / "stills" / "l1-a.png")  # a real picture, for the stand-in card
+-        tools.visual.approve_stills(core.open_work(self.dir))
+-        with patch.object(media, "free_voice", side_effect=lambda p, text, voice, out, rate: (media.ffmpeg(p, "-f", "lavfi", "-i", "sine=d=2", out), ("free voice", media.spread_words(text, 2)))[1]):
+-            tools.captions(core.open_work(self.dir))
+-        self.assertEqual(self.count(), [0, 0, 0])
+-
+-    def test_spending_counts_across_jobs_and_projects_of_a_concept(self):
+-        other = self.root / "jobs" / "supplend" / "other-job"
+-        other.mkdir()
+-        (other / "brief.yaml").write_text(BRIEF, encoding="utf-8")
+-        write_json(self.root / "projects" / "older" / "brief.json", {"brand": "supplend", "concept": "C999"})
+-        for d in (other, self.root / "projects" / "older"):
+-            write_json(d / "spend.json", {"rows": [{"service": "higgsfield", "credits": 48}], "carlos_ok": {}})
+-        p = core.open_work(self.dir)
+-        self.assertEqual(studio.quote(p).over()["higgsfield"], 103.5)
+-
+-    def test_a_job_of_another_client_is_refused(self):
+-        self.write("brief.yaml", BRIEF.replace("client: supplend", "client: glowco"))
+-        with self.assertRaises(AgentError):
+-            core.open_work(self.dir)
+-
+-
+-if __name__ == "__main__":
+-    unittest.main()
++"""agent.py check and the credit gate. Everything happens in a temp folder, and the network is blocked."""
++import contextlib
++import io
++import json
++import shutil
++import sys
++import tempfile
++import unittest
++from pathlib import Path
++from unittest.mock import patch
++
++import agent
++from vagent import check, client, core, media, spend, studio, tools
++from vagent.check import wording_hash
++from vagent.core import AgentError, file_digest, write_json
++from vagent.providers import elevenlabs, higgsfield
++
++LINE = "Een dun laagje, twee keer per dag."
++BRIEF = """client: supplend
++concept: C999
++product: Nagelverzorgingspen
++goal: test
++job_type: new ad
++style: calm
++format: UGC
++platforms: [Meta]
++length: 15
++ratios: ["9:16"]
++audience: people over 45
++edit_path: A
++references: none
++variants: 1
++credits_ok_up_to: 0
++"""
++CARD = ("[NEEDED CLIP #01 | 0:00.0-0:03.0 | pen on the nail | 9:16 vertical | window light | purpose: show the use]\n"
++        "How to film it: camera: phone on a stand; distance: 20 cm; movement: none; takes: 3\n"
++        "Where to source it: 1. client library: assets/ 2. own footage\n"
++        "Fallback (free first): 1. packshot (free) 2. AI product still, animated (credits)\n"
++        "AI label: option 2 shows the product made by AI: label likely needed. Final call: Runard\n")
++
++
++class JobCase(unittest.TestCase):
++    def setUp(self):
++        temp = tempfile.TemporaryDirectory()
++        self.addCleanup(temp.cleanup)
++        self.root = Path(temp.name).resolve()
++        self.dir = self.root / "jobs" / "supplend" / "test-job"
++        for d in (self.dir, self.root / "projects"):
++            d.mkdir(parents=True)
++        shutil.copytree(client.CLIENTS / "supplend", self.root / "clients" / "supplend")
++        for where, name, value in ((core, "JOBS", self.root / "jobs"), (tools, "JOBS", self.root / "jobs"), (core, "PROJECTS", self.root / "projects"), (spend, "PROJECTS", self.root / "projects"),
++                                   (client, "CLIENTS", self.root / "clients"), (studio, "LIVE_FILE", self.root / "live.json")):
++            patcher = patch.object(where, name, value)
++            patcher.start()
++            self.addCleanup(patcher.stop)
++        net = patch("urllib.request.urlopen", side_effect=AssertionError("a test tried to use the network"))
++        net.start()
++        self.addCleanup(net.stop)
++        self.write("brief.yaml", BRIEF)
++        self.shots(LINE)
++        self.claims()
++
++    def write(self, name, text):
++        f = self.dir / name
++        f.parent.mkdir(exist_ok=True)
++        f.write_text(text, encoding="utf-8")
++
++    def shots(self, line):
++        write_json(self.dir / "shotlist.json", {"length": 15, "variants": [{"id": "A", "angle": 1, "hook": line, "hook_type": "mistake", "shots": ["l1"]}], "shots": [
++            {"id": "l1", "beat": "HOOK", "line": line, "en": "A thin layer, twice a day.", "clips": [{"id": "l1-a", "kind": "pen", "source": "ai", "visual": "Brush on the nail"}]}]})
++
++    def claims(self, text=LINE, status="approved", approved=LINE):
++        write_json(self.dir / "claims.json", {"claims": [{"claim": text, "english": "A thin layer, twice a day.", "type": "use", "status": status,
++                                                          "approved_by": "Test Person" if status == "approved" else None, "approved_wording_hash": wording_hash(approved) if status == "approved" else None, "source": "test"}]})
++
++    def run_agent(self, *args):
++        """(exit code, output) of python agent.py ..."""
++        out = io.StringIO()
++        with patch.object(sys, "argv", ["agent.py", *args]), patch.object(agent, "load_env"), contextlib.redirect_stdout(out), self.assertRaises(SystemExit) as e:
++            agent.main()
++        code = e.exception.code
++        return (code, out.getvalue()) if isinstance(code, int) else (1, out.getvalue() + code)
++
++    def fails(self, text, *args):
++        code, out = self.run_agent("check", str(self.dir), *args)
++        self.assertEqual(code, 1, out)
++        self.assertIn(text, out)
++
++
++class CheckTests(JobCase):
++    def test_complete_job_passes_as_draft_and_as_final(self):
++        self.write("shots.md", CARD)
++        for args in ((), ("--final",)):
++            code, out = self.run_agent("check", str(self.dir), *args)
++            self.assertEqual(code, 0, out)
++
++    def test_missing_required_field(self):
++        self.write("brief.yaml", BRIEF.replace("audience: people over 45\n", ""))
++        self.fails("required field 'audience' is missing")
++
++    def test_unquoted_ratio(self):  # YAML reads 9:16 as the number 556
++        self.write("brief.yaml", BRIEF.replace('"9:16"', "9:16"))
++        self.fails("Put quotes around it")
++
++    def test_shotlist_and_footage_fields(self):
++        d = json.loads((self.dir / "shotlist.json").read_text(encoding="utf-8"))
++        del d["shots"][0]["line"]
++        write_json(self.dir / "shotlist.json", d)
++        self.fails("shots #1: required field 'line'")
++        self.shots(LINE)
++        write_json(self.dir / "clips.json", {"clips": [{"file": "a.mp4", "shots": []}]})
++        self.fails("clip #1: required field 'duration'")
++
++    def test_unapproved_claim_blocks_only_the_final(self):
++        self.claims(status="needs review")
++        self.assertEqual(self.run_agent("check", str(self.dir))[0], 0)
++        self.fails("has status 'needs review', not 'approved'", "--final")
++        code, out = self.run_agent("render", str(self.dir), "--final")
++        self.assertEqual(code, 1)
++        self.assertIn("nothing was rendered", out)
++        self.assertFalse((self.dir / "renders").exists())
++
++    def test_delivery_step_counts_as_final(self):
++        self.claims(status="needs review")
++        self.write("JOB.md", "# Job\nStep: 7 of 8\n")
++        self.fails("FINAL BLOCKED")
++
++    def test_changed_wording(self):
++        self.claims(text=LINE.replace("twee", "drie"), approved=LINE)
++        self.fails("WORDING CHANGED", "--final")
++
++    def test_script_changed_after_approval(self):
++        self.shots(LINE.replace("dun", "heel dun"))
++        self.fails("is not word for word in claims.json", "--final")
++
++    def test_banned_claim_anywhere(self):
++        for name, text in (("hooks.md", "- Dit geneest je nagel"), ("brief.txt", "eerste veranderingen in 2 tot 4 weken"),
++                           ("captions/A.srt", "1\n00:00:00,000 --> 00:00:01,000\nhet doodt\n\n2\n00:00:01,000 --> 00:00:02,000\nde schimmel\n")):
++            self.write(name, text)
++            self.fails(f"BANNED CLAIM in {name}")
++            (self.dir / name).unlink()
++
++    def test_client_leak(self):
++        other = self.root / "clients" / "glowco"
++        (other / "products").mkdir(parents=True)
++        (other / "products" / "shine-mug.md").touch()
++        write_json(other / "rules.json", {"name": "GlowCo", "brief": {"product": "GlowCo Lamp"}})
++        self.assertEqual(self.run_agent("check", str(self.dir))[0], 0)
++        self.write("script.md", "Just like the Shine Mug ad")
++        self.fails('CLIENT LEAK in script.md: "Shine Mug" belongs to client glowco')
++
++    def test_needed_clip_card(self):
++        self.write("shots.md", CARD)
++        self.assertEqual(self.run_agent("check", str(self.dir))[0], 0)
++        self.write("shots.md", CARD.replace("Fallback (free first): 1. packshot (free) 2. AI product still, animated (credits)", "Fallback:").replace("window light", "").replace("distance: 20 cm; ", ""))
++        self.fails("NEEDED CLIP #01: missing light, distance, Fallback (numbered, 1. first)")
++        self.write("shots.md", CARD.replace("9:16 vertical", "vertical").replace("\nWhere to source it: 1. client library: assets/ 2. own footage", "").replace("AI label: option 2 shows the product made by AI: label likely needed. Final call: Runard", "AI label:"))
++        self.fails("NEEDED CLIP #01: missing format (ratio), Where to source it, AI label")
++        self.write("shots.md", CARD[:60])
++        self.fails("the card is cut off")
++
++    def test_ai_fallback_needs_a_label_line(self):
++        self.write("shots.md", CARD.replace("label likely needed. Final call: Runard", "maybe"))
++        self.fails("an option uses AI, so the AI label line must say whether a label is likely needed")
++        self.write("shots.md", CARD.replace("2. AI product still, animated (credits)", "2. film it again").replace("option 2 shows the product made by AI: label likely needed. Final call: Runard", "none"))
++        self.assertEqual(self.run_agent("check", str(self.dir))[0], 0)  # no AI, so any label line will do
++
++    def test_ai_label_says_which_case(self):
++        label = tools.ai_label(["film it (free)", "AI presenter (HeyGen) says the line", "AI background behind the real product", "AI product still, animated"])
++        self.assertIn("option 2 uses a realistic AI person or voice: label likely needed", label)
++        self.assertIn("option 3 is an AI background or abstract graphic behind the real product: label likely not needed", label)
++        self.assertIn("option 4 shows the product made or changed by AI: label likely needed, and a claims risk", label)
++        self.assertIn("Final call: Runard", label)
++        self.assertEqual(tools.ai_label(["film it (free)"]), "none from this card, no option uses AI. Final call: Runard")
++
++    def test_full_card_from_the_shot_list(self):
++        p = core.open_work(self.dir)
++        need = {"n": 3, "clip": {"id": "l1-a", "kind": "pen", "source": "ai", "visual": "Brush on the nail"}, "line": {"beat": "DEMO", "line": LINE, "en": "x"},
++                "uses": [("A", "0:01.0-0:02.5"), ("B", "0:03.0-0:04.5")], "seconds": 1.5}
++        text = tools.card(p, need)
++        self.assertEqual(check.card_problems(text.split("[NEEDED CLIP", 1)[1]), [])
++        for part in ("[NEEDED CLIP #03 | 0:01.0-0:02.5 | Brush on the nail | 9:16 vertical |", "How to film it: camera: ", "; distance: ", "; movement: ", "; takes: ",
++                     "Where to source it: 1. own footage", "Fallback (free first): 1. a real close-up", "AI label: option 3 uses AI", "Final call: Runard", "Save as: clips/l1-a.mp4 (ad A, at least 1.5s)", "Also in: ad B, 0:03.0-0:04.5"):
++            self.assertIn(part, text)
++
++
++class MatchTests(JobCase):
++    def test_matches_on_descriptions_not_file_names(self):
++        write_json(self.dir / "shotlist.json", {"length": 15, "variants": [{"id": "A", "angle": 1, "hook": LINE, "hook_type": "mistake", "shots": ["l1"]}], "shots": [
++            {"id": "l1", "beat": "HOOK", "line": LINE, "en": "A thin layer, twice a day.", "clips": [
++                {"id": "l1-a", "kind": "life", "source": "drive", "visual": "Coffee mug with steam on a wooden table"},
++                {"id": "l1-b", "kind": "life", "source": "drive", "visual": "Person typing on a laptop at a desk"},
++                {"id": "l1-c", "kind": "pen", "source": "drive", "visual": "Hand clicks the pen, close-up"}]}]})
++        shot = lambda text: {"in": 0, "out": 3, "frames": [], "description": text}
++        write_json(self.dir / "clips.json", {"clips": [{"file": "footage/pen-closeup.mp4", "duration": 3, "shots": [shot("A white mug of coffee with steam lines on a brown wooden table")]},
++                                                       {"file": "footage/b.mp4", "duration": 3, "shots": [shot("An open laptop on a grey desk, nobody in frame")]},
++                                                       {"file": "footage/c.mp4", "duration": 3, "shots": [shot("")]}]})
++        with patch.object(media, "free_voice", side_effect=lambda p, text, voice, out, rate: (media.ffmpeg(p, "-f", "lavfi", "-i", "sine=d=4", out), ("free voice", media.spread_words(text, 4)))[1]):
++            out = tools.match(core.open_work(self.dir))
++        result = json.loads((self.dir / "match.json").read_text(encoding="utf-8"))
++        self.assertEqual([(r["clip"], r["file"]) for r in result["matched"]], [("l1-a", "footage/pen-closeup.mp4")])
++        self.assertEqual([r["clip"] for r in result["uncertain"]], ["l1-b"])
++        self.assertEqual([r["clip"] for r in result["missing"]], ["l1-c"])  # the file is called pen-closeup, but shows a mug
++        self.assertEqual(result["not_described"], ["footage/c.mp4 0.0-3.0s"])
++        cards = (self.dir / "needed-clips.md").read_text(encoding="utf-8")
++        self.assertEqual(cards.count("[NEEDED CLIP"), 1)
++        self.assertIn("[NEEDED CLIP #03 |", cards)
++        self.assertIn("1 matched, 1 uncertain (Runard decides), 1 missing", out[0])
++        self.assertEqual(check.check_cards(core.open_work(self.dir)), [])  # the cards match writes are complete
++
++    def test_a_card_too_long_for_the_screen_is_refused_not_cut(self):
++        with self.assertRaises(AgentError):
++            media.card_clip(None, "word " * 3000, 1, self.dir / "x.mp4")
++
++    def test_match_needs_a_footage_log(self):
++        with self.assertRaises(AgentError):
++            tools.match(core.open_work(self.dir))
++
++
++class FootageTests(JobCase):
++    def test_finds_known_cuts_and_keeps_descriptions(self):
++        (self.dir / "footage").mkdir()
++        src = sum((["-f", "lavfi", "-i", f"color={c}:s=90x160:r=25:d={d}"] for c, d in (("white", 1), ("black", 2.4), ("white", 1))), [])
++        media.ffmpeg(None, *src, "-filter_complex", "concat=n=3", self.dir / "footage" / "a.mp4")
++        p = core.open_work(self.dir)
++        tools.footage(p)
++        data = json.loads((self.dir / "clips.json").read_text(encoding="utf-8"))
++        shots = data["clips"][0]["shots"]
++        self.assertEqual([(s["in"], s["out"], len(s["frames"])) for s in shots], [(0, 1, 1), (1, 3.4, 2), (3.4, 4.4, 1)])
++        shots[0]["description"] = "white wall"
++        write_json(self.dir / "clips.json", data)
++        tools.footage(p)
++        self.assertEqual(json.loads((self.dir / "clips.json").read_text(encoding="utf-8")), data)
++        self.assertEqual(self.run_agent("check", str(self.dir))[0], 0)
++
++
++class CreditGateTests(JobCase):
++    """Keys are faked and both providers are mocked, so nothing can be sent or spent."""
++
++    def setUp(self):
++        super().setUp()
++        (self.dir / "stills").mkdir()
++        write_json(self.dir / "prompts.json", {"clips": {"l1-a": {"still": "a nail", "end_still": "", "motion": "slow push-in"}}})
++        (self.dir / "stills" / "l1-a.png").write_bytes(b"still")
++        write_json(self.dir / "stills" / "approved.json", {"l1-a.png": file_digest(self.dir / "stills" / "l1-a.png")})
++        write_json(self.dir / "audio" / "direction.json", {"music": "soft piano"})
++
++        def voice(text, voice_id, model, out):
++            media.ffmpeg(None, "-f", "lavfi", "-i", "sine=d=2", out)
++            return [["x", 0.1, 1.9]]
++        fakes = {"voice": (elevenlabs, voice), "music": (elevenlabs, lambda prompt, secs, model, out: out.write_bytes(b"music")), "generate": (higgsfield, lambda model, body, out, sig, pending: out.write_bytes(b"clip"))}
++        self.calls = {}
++        for name, (where, fake) in fakes.items():
++            patcher = patch.object(where, name, side_effect=fake)
++            self.calls[name] = patcher.start()
++            self.addCleanup(patcher.stop)
++        for where in (elevenlabs, higgsfield):
++            patcher = patch.object(where, "ready", return_value=True)
++            patcher.start()
++            self.addCleanup(patcher.stop)
++        cfg = core.config()
++        patcher = patch.object(core, "config", lambda: {**cfg, "elevenlabs_voice_id": "test"})
++        patcher.start()
++        self.addCleanup(patcher.stop)
++
++    def count(self):
++        return [m.call_count for m in self.calls.values()]
++
++    def refused(self, text, *args):
++        code, out = self.run_agent(*args)
++        self.assertEqual(code, 1, out)
++        self.assertIn(text, out)
++        self.assertEqual(self.count(), [0, 0, 0])
++
++    def test_nothing_is_bought_without_the_exact_approval(self):
++        job = str(self.dir)
++        self.refused("REFUSED, no credits used", "buy", job)
++        self.refused("there is none yet", "approve", job)
++        code, out = self.run_agent("quote", job)
++        self.assertEqual(code, 0, out)
++        self.assertIn("1 Kling clips × 7.5 = 7.5", out)
++        self.refused("REFUSED, no credits used", "buy", job)  # a quote is not an OK
++        self.refused("Carlos has to say yes first", "approve", job)  # voice and music are over 100 credits
++        self.assertEqual(self.run_agent("carlos", job, "yes")[0], 0)
++        self.refused("REFUSED, no credits used", "buy", job)  # Carlos's yes is not Runard's
++        self.assertEqual(self.run_agent("approve", job)[0], 0)
++        self.shots("Een andere zin.")
++        self.refused("REFUSED, no credits used", "buy", job)  # the approved quote was for other words
++        self.shots(LINE)
++        code, out = self.run_agent("buy", job)
++        self.assertEqual(code, 0, out)
++        self.assertEqual(self.count(), [1, 1, 1])
++        self.assertEqual(self.run_agent("buy", job)[0], 1)  # the approval is used up
++        self.assertEqual(self.count(), [1, 1, 1])
++
++    def test_free_tools_never_buy(self):
++        media.ffmpeg(None, "-f", "lavfi", "-i", "color=s=90x160", "-frames:v", "1", self.dir / "stills" / "l1-a.png")  # a real picture, for the stand-in card
++        tools.visual.approve_stills(core.open_work(self.dir))
++        with patch.object(media, "free_voice", side_effect=lambda p, text, voice, out, rate: (media.ffmpeg(p, "-f", "lavfi", "-i", "sine=d=2", out), ("free voice", media.spread_words(text, 2)))[1]):
++            tools.captions(core.open_work(self.dir))
++        self.assertEqual(self.count(), [0, 0, 0])
++
++    def test_spending_counts_across_jobs_and_projects_of_a_concept(self):
++        other = self.root / "jobs" / "supplend" / "other-job"
++        other.mkdir()
++        (other / "brief.yaml").write_text(BRIEF, encoding="utf-8")
++        write_json(self.root / "projects" / "older" / "brief.json", {"brand": "supplend", "concept": "C999"})
++        for d in (other, self.root / "projects" / "older"):
++            write_json(d / "spend.json", {"rows": [{"service": "higgsfield", "credits": 48}], "carlos_ok": {}})
++        p = core.open_work(self.dir)
++        self.assertEqual(studio.quote(p).over()["higgsfield"], 103.5)
++
++    def test_a_job_of_another_client_is_refused(self):
++        self.write("brief.yaml", BRIEF.replace("client: supplend", "client: glowco"))
++        with self.assertRaises(AgentError):
++            core.open_work(self.dir)
++
++
++if __name__ == "__main__":
++    unittest.main()
+--- before/vagent/check.py
++++ after/vagent/check.py
+@@ -138,25 +138,39 @@
+     return bad
+ 
+ 
++AI = re.compile(r"\bAI\b|\b(Higgsfield|Kling|HeyGen|ElevenLabs|Nano Banana|Seedance)\b")
++HOW = ("camera", "distance", "movement", "takes")
++
++
++def card_problems(text):
++    """What a NEEDED CLIP card lacks. The card ends at the first empty line."""
++    head, closed, rest = text.partition("]")
++    rest = rest.split("\n\n")[0]
++    fields = [x.strip() for x in head.split("|")]
++    if not closed:
++        return ["the card is cut off, there is no closing ]"]
++    fields += [""] * (6 - len(fields))
++    n = fields[0].split()[0] if fields[0] else ""
++    row = lambda k: (m := re.search(rf"^{k}[^:\n]*:[ \t]*(.*)$", rest, re.M)) and m[1].strip()
++    how, where, back, label = row("How to film it") or "", row("Where to source it"), row("Fallback"), row("AI label")
++    good = {"number": re.fullmatch(r"#\d+", n), "time": TIME.fullmatch(fields[1]), "what to film": not blank(fields[2]), "format (ratio)": re.search(r"\d+:\d+", fields[3]),
++            "light": not blank(fields[4]), "purpose": fields[5].lower().startswith("purpose:") and not blank(fields[5][8:]),
++            **{k: re.search(rf"\b{k}:[ \t]*[^;\s]", how, re.I) for k in HOW},
++            "Where to source it": not blank(where), "Fallback (numbered, 1. first)": back and re.match(r"1\.\s*\S", back), "AI label": not blank(label)}
++    bad = [f"missing {', '.join(k for k, v in good.items() if not v)}"] if not all(good.values()) else []
++    if label and AI.search(f"{where} {back}") and not (re.search(r"\blikely\b", label, re.I) and "Runard" in label):
++        bad.append("an option uses AI, so the AI label line must say whether a label is likely needed, and that Runard makes the final call")
++    return bad
++
++
+ def check_cards(p):
+-    """NEEDED CLIP cards: 6 parts between the brackets, then how to get it and a fallback."""
++    """NEEDED CLIP cards: 6 parts between the brackets, then how to film it (camera, distance, movement, takes), where to source it, numbered fallbacks and an AI label line."""
+     bad = []
+     for f in [*sorted(p.dir.glob("*.md")), *sorted(p.dir.glob("pack/*.md"))]:
+         for part in f.read_text(encoding="utf-8-sig").split("[NEEDED CLIP")[1:]:
+-            head, closed, rest = part.partition("]")
+-            fields = [x.strip() for x in head.split("|")]
+-            n = fields[0].split()[0] if fields[0] else ""
+-            where = f"{f.relative_to(p.dir).as_posix()}: NEEDED CLIP {n or '(no number)'}"
+-            if not closed:
+-                bad.append(f"{where}: the card is cut off, there is no closing ]")
+-                continue
+-            fields += [""] * (6 - len(fields))
+-            how, back = (re.search(rf"^{k}:[ \t]*(.*)$", rest, re.M) for k in ("How to film or source it", "Fallback"))
+-            good = {"number": re.fullmatch(r"#\d+", n), "time": TIME.fullmatch(fields[1]), "what is on screen": not blank(fields[2]), "orientation": not blank(fields[3]), "light": not blank(fields[4]),
+-                    "purpose": fields[5].lower().startswith("purpose:") and not blank(fields[5][8:]), "How to film or source it": how and not blank(how[1]), "Fallback": back and not blank(back[1])}
+-            gone = [k for k, v in good.items() if not v]
+-            if gone:
+-                bad.append(f"{where}: missing {', '.join(gone)}")
++            n = part.split("|")[0].split()
++            where = f"{f.relative_to(p.dir).as_posix()}: NEEDED CLIP {n[0] if n else '(no number)'}"
++            bad += [f"{where}: {x}" for x in card_problems(part)]
+     return bad
+ 
+ 
+--- before/vagent/media.py
++++ after/vagent/media.py
+@@ -1,5 +1,6 @@
+ """ffmpeg helpers, captions, and the free placeholder media used until the accounts are connected."""
+ import asyncio
++import textwrap
+ import subprocess
+ from pathlib import Path
+ 
+@@ -163,6 +164,36 @@
+     note.unlink()
+ 
+ 
++def card_clip(p, text, seconds, out):
++    """A NEEDED CLIP card on screen: the whole text, wrapped, inside the 4:5 safe area and above the Reels bottom 35%.
++    The letters get smaller until it fits. It is never cut: a card too long even at the smallest size is refused."""
++    W, H, left = 1080, 1920, 110
++    top, bottom = SAFE[0] + 40, round(H * 0.65) - 30
++    for fs in range(40, 19, -1):
++        width = int((W - 2 * left) / (fs * 0.5))  # Arial is about 0.45 em a letter
++        rows = [r for line in text.splitlines() for r in (textwrap.wrap(line, width) or [""])]
++        if (len(rows) + 2) * fs * 1.25 <= bottom - top:
++            break
++    else:
++        raise AgentError("This NEEDED CLIP card is too long to show in full on screen. Make its fields shorter in shotlist.json")
++    clean = lambda s: s.replace("\\", "/").replace("{", "(").replace("}", ")")
++    note = out.with_name("_card-" + out.stem + ".ass")
++    note.write_text(
++        f"[Script Info]\nScriptType: v4.00+\nPlayResX: {W}\nPlayResY: {H}\nWrapStyle: 1\nScaledBorderAndShadow: yes\n\n[V4+ Styles]\n"  # 1: if a row is still too wide, libass wraps it instead of cutting it
++        "Format: Name, Fontname, Fontsize, PrimaryColour, OutlineColour, BackColour, Bold, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\n"
++        f"Style: K,Arial,{fs},&H00FFFFFF,&H00000000,&H00000000,0,1,2,0,7,{left},{left},0,1\n\n[Events]\nFormat: Layer, Start, End, Style, Text\n"
++        f"Dialogue: 0,{ass_time(0)},{ass_time(seconds + 1)},K,{{\\pos({left},{top})\\c&H00D7FF&\\b1}}PLACEHOLDER: NOT THE REAL SHOT{{\\r}}\\N\\N" + "\\N".join(map(clean, rows)) + "\n",
++        encoding="utf-8")
++    tmp = out.with_name("_tmp-" + out.name)
++    try:
++        ffmpeg(p, "-f", "lavfi", "-i", f"color=c=0x1d1d22:s={W}x{H}:r=30", "-t", f"{seconds:.2f}",
++               "-vf", f"drawbox=x=0:y={SAFE[0]}:w=iw:h={bottom + 30 - SAFE[0]}:color=0x2c2c34:t=fill,ass={note.name}", "-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p", tmp.name, cwd=out.parent)
++        tmp.replace(out)
++    finally:
++        note.unlink(missing_ok=True)
++        tmp.unlink(missing_ok=True)
++
++
+ def contact_sheet(p, video, times, out):
+     """One small frame per shot, with the 4:5 safe area drawn on it."""
+     n, cols = len(times), min(6, len(times))
+--- before/vagent/tools.py
++++ after/vagent/tools.py
+@@ -1,342 +1,549 @@
+-"""The Producer's tools, for a job (jobs/<client>/<job>) or an older project. No Claude calls.
+-
+-Everything here is free except buy(), which only runs on the exact quote Runard approved.
+-"""
+-import datetime
+-import re
+-import shutil
+-import tempfile
+-from pathlib import Path
+-
+-from agents import audio, editor, visual
+-from agents.reviewer import log_result  # noqa: F401  the Producer logs results
+-from . import check, kapecut, media, spend, studio
+-from .core import BOSS, CLIENT, JOBS, AgentError, digest, read_json, write_json
+-
+-NO_TRANSCRIPT = "Transcription: NOT BUILT. Runard still has to choose ElevenLabs speech-to-text (costs credits) or a free local tool."
+-
+-
+-def free(p):
+-    """Voice, music and stand-in cards without credits. Demo mode turns the paid services and Claude off, and keeps what was already bought."""
+-    check.files_ok(p)
+-    live, p.demo, p.may_spend = p.demo, True, False
+-    try:
+-        audio.audio(p)
+-        visual.clips(p)
+-    finally:
+-        p.demo = live
+-
+-
+-def timelines(p):
+-    """[(ad, spoken lines, cuts, seconds)] from what is in audio/ and clips/ now."""
+-    d, au, cl = (read_json(p.path(f)) for f in ("shotlist.json", "audio/manifest.json", "clips/manifest.json"))
+-    return [(v, *editor.timeline(p, v, {s["id"]: s for s in d["shots"]}, au, cl)) for v in d["variants"]]
+-
+-
+-def render(p, final=False):
+-    if final:
+-        bad, _ = check.problems(p, final=True)
+-        if bad:
+-            raise AgentError("final export refused, nothing was rendered:\n  " + "\n  ".join(bad))
+-    with studio.Lock(p):
+-        free(p)
+-        editor.edit(p)
+-        bad = editor.check(p)
+-        if bad:
+-            raise AgentError("; ".join(bad))
+-        idx = read_json(p.path("renders/index.json"))
+-        if final:
+-            fake = [v["id"] for v in idx["variants"] if v["placeholders"]]
+-            if fake:
+-                raise AgentError(f"Rendered as a draft, not a final: ad {', '.join(fake)} still has placeholder clips, music or a stand-in voice")
+-            write_json(p.path("renders/index.json"), {**idx, "final": True})
+-    return [f"Ad {v['id']}: {v['dir']}, {v['seconds']}s, {', '.join(v['files'])}" + (" (has placeholders)" if v["placeholders"] else "") for v in idx["variants"]]
+-
+-
+-def mix(p):
+-    with studio.Lock(p):
+-        free(p)
+-        au, out = read_json(p.path("audio/manifest.json")), []
+-        for v, lines, cuts, secs in timelines(p):
+-            d = p.path("mix", v["id"])
+-            d.mkdir(parents=True, exist_ok=True)
+-            with tempfile.TemporaryDirectory() as tmp:
+-                editor.mix(p, Path(tmp), lines, au, p.cfg["fps"], secs, editor.click_at(cuts, p.cfg["fps"]))
+-                for s in ("voice", "music", "sfx", "mix"):
+-                    shutil.copy2(Path(tmp, f"{s}.m4a"), d)
+-            out.append(f"Ad {v['id']}: mix/{v['id']}/mix.m4a, {secs:.1f}s, {media.loudness(d / 'mix.m4a'):.1f} LUFS (target {p.cfg['loudness']:g}), plus voice, ducked music and sfx")
+-    return out
+-
+-
+-def captions(p):
+-    with studio.Lock(p):
+-        free(p)
+-        out = []
+-        for v, lines, cuts, _ in timelines(p):
+-            caps, notes = editor.captions(lines, cuts, p.cfg["fps"])
+-            p.write(f"captions/{v['id']}.srt", editor.srt_text(caps))
+-            for fmt in p.brief["formats"]:
+-                p.write(f"captions/{v['id']}_{fmt.replace(':', 'x')}.ass", editor.ass_text(p, fmt, caps, notes))
+-            out.append(f"Ad {v['id']}: captions/{v['id']}.srt, {len(caps)} captions, .ass for {', '.join(p.brief['formats'])}")
+-    return out
+-
+-
+-# ---------- credits ----------
+-
+-def quote(p):
+-    """Show the price and remember exactly what was shown."""
+-    check.files_ok(p)
+-    if p.job and audio.music_to_buy(p) and read_json(p.path("audio/direction.json"), {"placeholder": True}).get("placeholder"):
+-        raise AgentError('Write the music prompt first, in audio/direction.json: {"music": "..."}. Then run quote again')
+-    with studio.Lock(p):
+-        q, mark = studio.quote(p), studio.approval(p)
+-        state = read_json(p.path("state.json"), {})
+-        write_json(p.path("state.json"), {**state, "asked": mark})
+-    over = {} if p.demo else q.over()
+-    out = [f"Buy now: {q.text(q.now) or 'nothing' + (' (demo)' if p.demo else ' (no keys, or no approved stills)')}", f"Everything still planned: {q.text(q.plan) or 'nothing'}", f"Quote fingerprint: {mark}"]
+-    return out + ([studio.carlos_text(p, over)] if over else []) + ([f"Needs Runard's OK on this exact quote. Then: approve, and {'buy' if p.job else 'it runs'}"] if q.now else [])
+-
+-
+-def no_carlos(p, q):
+-    over = q.over()
+-    if over:
+-        raise AgentError(f"{studio.carlos_text(p, over)} When {BOSS} said yes: python agent.py carlos <job> yes")
+-
+-
+-def approve(p):
+-    """Runard said yes to the quote that was just shown."""
+-    studio.check_quote(p)
+-    with studio.Lock(p):
+-        q = studio.quote(p)
+-        if p.demo or not q.now:
+-            raise AgentError("There is nothing to buy")
+-        no_carlos(p, q)
+-        write_json(p.path("state.json"), {**read_json(p.path("state.json")), "approved": studio.approval(p)})
+-    return [f"Approved: {q.text(q.now)}. Nothing is bought until you run buy"]
+-
+-
+-def buy(p):
+-    """The only tool that spends credits."""
+-    if not p.job:
+-        raise AgentError("For an older project, approve also buys")
+-    check.files_ok(p)
+-    with studio.Lock(p):
+-        state, q = read_json(p.path("state.json"), {}), studio.quote(p)
+-        if p.demo or not q.now:
+-            raise AgentError("There is nothing to buy")
+-        if state.get("approved") != studio.approval(p):
+-            raise AgentError("REFUSED, no credits used: Runard has not approved this exact quote. Run quote, ask Runard, then approve")
+-        no_carlos(p, q)
+-        write_json(p.path("state.json"), {k: v for k, v in state.items() if k not in ("approved", "asked")})  # used up, also when something fails half way
+-        p.may_spend = True
+-        try:
+-            audio.audio(p)
+-            visual.clips(p)
+-        finally:
+-            p.may_spend = False
+-    return [f"Bought: {q.text(q.now)}. See STATUS.md"]
+-
+-
+-# ---------- looking at video ----------
+-
+-def shoot(p, video, times, where):
+-    """Frames at these times, plus contact sheets of up to 48. Returns (frames, sheets) as paths in the job."""
+-    d = p.path("frames", where)
+-    shutil.rmtree(d, ignore_errors=True)
+-    d.mkdir(parents=True)
+-    for i, t in enumerate(times, 1):
+-        media.ffmpeg(p, "-ss", f"{t:.3f}", "-i", video, "-frames:v", "1", "-q:v", "3", d / f"{i:04d}.jpg")
+-        if not (d / f"{i:04d}.jpg").exists():
+-            raise AgentError(f"{Path(video).name} has no frame at {t:.2f}s")
+-    cols = min(8, len(times))
+-    media.ffmpeg(p, "-i", "%04d.jpg", "-vf", f"scale=270:480:force_original_aspect_ratio=decrease,pad=278:488:-1:-1,setsar=1,tile={cols}x{min(6, -(-len(times) // cols))}", "sheet-%02d.png", cwd=d)
+-    rel = lambda k: [f.relative_to(p.dir).as_posix() for f in sorted(d.glob(k))]
+-    return rel("*.jpg"), rel("sheet-*.png")
+-
+-
+-def folder_name(p, f):
+-    return f"{re.sub(r'[^A-Za-z0-9_-]+', '-', f.stem)[:40]}-{digest(short(p, f))[:6]}"
+-
+-
+-def short(p, f):
+-    return f.relative_to(p.dir).as_posix() if f.is_relative_to(p.dir) else str(f)
+-
+-
+-def videos(p, files, *folders):
+-    """The given files, or every video in the first of these folders that has any. Another client's files are refused."""
+-    out = []
+-    for x in files:
+-        f = next((c.resolve() for c in (p.path(x), Path(x)) if c.is_file()), None)
+-        if not f or f.suffix.lower() not in media.VIDEO_EXT:
+-            raise AgentError(f"{x} is not a video file")
+-        for root, mine in ((JOBS.resolve(), JOBS.resolve() / CLIENT.id), (CLIENT.dir.parent.resolve(), CLIENT.dir.resolve())):
+-            if f.is_relative_to(root) and not f.is_relative_to(mine):
+-                raise AgentError(f"{x} belongs to another client")
+-        out.append(f)
+-    for d in folders:
+-        out = out or sorted(f.resolve() for f in p.path(d).glob("*") if f.suffix.lower() in media.VIDEO_EXT)
+-    if not out:
+-        raise AgentError(f"No videos found. Put them in {' or '.join(f'{d}/' for d in folders)}, or name the files")
+-    return out
+-
+-
+-def frames(p, files=(), at="", count=6, clips=False):
+-    if not files and not clips:
+-        ads = read_json(p.path("renders/index.json"), {"variants": []})["variants"]
+-        files = [f"{v['dir']}/{v['files'].get('9:16') or next(iter(v['files'].values()))}" for v in ads]
+-    try:
+-        times = [float(x) for x in at.split(",") if x.strip()]
+-    except ValueError:
+-        raise AgentError("Use --at with seconds, like --at 0,1.5,3")
+-    if count < 1 or min(times, default=0) < 0:
+-        raise AgentError("Use --count 1 or more, and times from 0")
+-    out = []
+-    for f in videos(p, files, "clips"):
+-        secs = media.duration(f)
+-        when = times or [secs * (i + 0.5) / count for i in range(count)]
+-        _, sheets = shoot(p, f, when, folder_name(p, f))
+-        out.append(f"{short(p, f)}: frames at {', '.join(f'{t:.2f}' for t in when)}s. Sheet: {', '.join(sheets)}")
+-    return out
+-
+-
+-def scenes(p, f, where, level):
+-    """Where the picture changes by more than level (0 to 1), with 1 to 3 frames per shot."""
+-    secs = media.duration(f)
+-    log = media.run(p, ["ffmpeg", "-hide_banner", "-nostats", "-i", f, "-an", "-vf", f"select='gt(scene,{level})',showinfo", "-f", "null", "-"]).stderr
+-    edges = [0.0]
+-    for t in map(float, re.findall(r"pts_time:([\d.]+)", log)):
+-        if t - edges[-1] >= 0.3 and secs - t >= 0.3:  # no flashes
+-            edges.append(round(t, 3))
+-    shots = [{"in": a, "out": b, "description": ""} for a, b in zip(edges, [*edges[1:], round(secs, 3)])]
+-    per = [1 if s["out"] - s["in"] < 2 else 2 if s["out"] - s["in"] < 5 else 3 for s in shots]
+-    times = [s["in"] + (s["out"] - s["in"]) * (i + 0.5) / n for s, n in zip(shots, per) for i in range(n)]
+-    pics, sheets = shoot(p, f, times, where)
+-    for s, n in zip(shots, per):
+-        s["frames"], pics = pics[:n], pics[n:]
+-    return {"scene": level, "duration": round(secs, 3), "shots": shots, "sheets": sheets}
+-
+-
+-def catalog(p, name, key, files, scene, extra):
+-    """Add videos to clips.json or refs.json. A video that didn't change keeps its entry, with everything the Producer wrote in it.
+-    scene: how big a change counts as a cut. Asking for another value finds the shots again."""
+-    if scene is not None and not 0 < scene < 1:
+-        raise AgentError("Use --scene with a number between 0 and 1, like 0.1")
+-    data = read_json(p.path(name), {key: []})
+-    rows = {r["file"]: r for r in data[key]}
+-    out = []
+-    for f in files:
+-        file, st = short(p, f), f.stat()
+-        stamp = digest(st.st_size, st.st_mtime_ns)
+-        old = rows.get(file, {})
+-        if old.get("stamp") != stamp or scene not in (None, old.get("scene")):
+-            p.backup(name)
+-            rows[file] = {"file": file, "stamp": stamp, **extra(), **scenes(p, f, f"{key}/{folder_name(p, f)}", scene or 0.3)}
+-            write_json(p.path(name), {**data, key: list(rows.values())})  # saved as we go
+-        r = rows[file]
+-        out.append(f"{file}: {r['duration']:.1f}s, {len(r['shots'])} shots, {sum(len(s['frames']) for s in r['shots'])} frames. Sheet: {', '.join(r['sheets'])}")
+-    return out
+-
+-
+-def transcribe(p, f):
+-    """Hook for speech to text: return [[word, start, end], ...] for the transcript field in clips.json. A paid service goes through quote and approve first."""
+-    raise AgentError(NO_TRANSCRIPT)
+-
+-
+-def footage(p, files=(), words=False, scene=None):
+-    found = videos(p, files, "footage", "clips")
+-    if words:
+-        transcribe(p, found[0])
+-    return catalog(p, "clips.json", "clips", found, scene, lambda: {"description": "", "transcript": None}) + ["Descriptions in clips.json are empty: the Producer looks at the sheets and fills them in.", NO_TRANSCRIPT]
+-
+-
+-def refs(p, files=(), scene=None):
+-    if any(re.match(r"https?:|www\.", x, re.I) for x in files):
+-        raise AgentError("This tool only reads video files on this computer. The Producer opens links")
+-    today = datetime.date.today()
+-    return catalog(p, "refs.json", "refs", videos(p, files, "refs"), scene, lambda: {
+-        "added": today.isoformat(), "expires": (today + datetime.timedelta(days=30)).isoformat(), "hook": "", "structure": "", "pacing": ""})
+-
+-
+-# ---------- handing the edit over ----------
+-
+-def kapecut_sync(p):
+-    """Write the KapeCut projects again, and read the open Notes as a fix list."""
+-    check.files_ok(p)
+-    ads = {v["id"]: v for v in read_json(p.path("renders/index.json"), {"variants": []})["variants"]}
+-    if not ads:
+-        raise AgentError("There is no cut yet. Run render first")
+-    out, fps = [], p.cfg["fps"]
+-    with studio.Lock(p):
+-        for v, _, cuts, secs in timelines(p):
+-            ad = ads.get(v["id"])
+-            if not ad or [(c["id"], round(c["first"] / fps, 3)) for c in cuts] != [(c["id"], c["at"]) for c in ad.get("cuts", [])] or round(secs, 2) != ad["seconds"]:
+-                out.append(f"Ad {v['id']}: the shot list changed after the last render, so run render")
+-            elif not kapecut.untouched(p.path(ad["dir"])):
+-                out.append(f"Ad {v['id']}: {ad['dir']} was edited in KapeCut, kept as it is")
+-            else:
+-                kapecut.write_project(p.path(ad["dir"]), f"{p.name} {v['id']}", (1080, 1920), fps, "clean.mp4", cuts, ["voice.m4a", "music.m4a", "sfx.m4a"], p.cfg["caption_font"], p.cfg["caption_size"])
+-                out.append(f"Ad {v['id']}: {ad['dir']} refreshed, {len(cuts)} Scenes")
+-        kapecut.write_overview(p.dir, p.name, fps, list(ads.values()))
+-    notes = studio.notes(p.dir if p.job else p.name)
+-    todo = [f"- [ ] Ad {n['ad']}, note {n['n']}" + (f", {n['scene']}" if n["scene"] else "") + (f" at {n['time']:.1f}s" if n["time"] is not None else "") + f": {n['text']}" for n in notes]
+-    p.write("fixes.md", "# Open KapeCut Notes\n" + ("\n".join(todo) or "None."))
+-    return out + [f"Open Notes: {len(notes)}, saved in fixes.md", *todo]
+-
+-
+-clock = lambda t: f"{int(round(t, 1) // 60)}:{round(t, 1) % 60:04.1f}"
+-FILM = {"real": "Film the real person or the real result with a phone, or get it from the client. Never AI.", "drive": "Look in the client's footage library first. Not there: film it with a phone.",
+-        "ai": "Make the still first and let Runard approve it, then animate it. Costs credits: run quote first.", "graphic": "Make it as a graphic in the edit."}
+-BACKUP = {"real": "Leave this shot out and hold the shot before it. Never fake it.", "drive": "Use another clip of the same subject, closer up.",
+-          "ai": "Use a real close-up of the same subject, or a simple graphic.", "graphic": "Plain text on the shot before it, in the caption style."}
+-
+-
+-def card(n, c, line, uses):
+-    """The full NEEDED CLIP card. The Producer can set light, purpose, how and fallback on the clip in shotlist.json."""
+-    flat = lambda x: re.sub(r"\s+", " ", str(x)).replace("|", "/").replace("[", "(").replace("]", ")").strip()
+-    purpose = c.get("purpose") or f"{line['beat']}, shown while we hear \"{line['line']}\"" + (f" ({line['en']})" if line.get("en") else "")
+-    also = "".join(f"\nAlso in: ad {ad}, {t}" for ad, t in uses[1:])
+-    return (f"[NEEDED CLIP #{n:02d} | {uses[0][1]} | {flat(c['visual'])} | {flat(c.get('orientation') or 'vertical')} | {flat(c.get('light') or 'natural light')} | purpose: {flat(purpose)}]\n"
+-            f"How to film or source it: {flat(c.get('how') or FILM[c['source']])}\nFallback: {flat(c.get('fallback') or BACKUP[c['source']])}\nSave as: clips/{c['id']} (ad {uses[0][0]}){also}")
+-
+-
+-def pack(p):
+-    """CapCut edit pack in pack/: cut list, needed clips, captions, clean voice and the music on its own."""
+-    mix(p)
+-    captions(p)
+-    fps, d, cl, au = p.cfg["fps"], read_json(p.path("shotlist.json")), read_json(p.path("clips/manifest.json")), read_json(p.path("audio/manifest.json"))
+-    lines = {s["id"]: s for s in d["shots"]}
+-    clips = {c["id"]: (c, s) for s in d["shots"] for c in visual.clips_of(s)}
+-    out, uses = p.path("pack"), {}
+-    out.mkdir(exist_ok=True)
+-    music = p.path("audio", au["music"]["music"]["file"])
+-    shutil.copy2(music, out / f"music{music.suffix}")
+-    for k, e in au["sfx"].items():
+-        f = p.path("audio", e["file"])
+-        shutil.copy2(f, out / f"{k}{f.suffix}")
+-    cell = lambda x: str(x).replace("|", "/").replace("\n", " ")
+-    doc = []
+-    for v, spoken, cuts, secs in timelines(p):
+-        shutil.copy2(p.path("mix", v["id"], "voice.m4a"), out / f"{v['id']}_voice.m4a")
+-        shutil.copy2(p.path("captions", f"{v['id']}.srt"), out / f"{v['id']}_captions.srt")
+-        doc += [f"## Ad {v['id']}: {v['hook']}" + (f" ({v['en']})" if v.get("en") else ""), f"{secs:.1f}s. Voice: {v['id']}_voice.m4a. Captions: {v['id']}_captions.srt", "",
+-                "### Beat sheet", "| Time | Beat | Voice | English |", "|---|---|---|---|",
+-                *[f"| {clock(x['first'] / fps)}-{clock((x['first'] + x['frames']) / fps)} | {x['beat']} | {cell(lines[x['id']]['line'])} | {cell(lines[x['id']].get('en', ''))} |" for x in spoken], "",
+-                "### Cut list", "| # | Time | Clip | Start in clip | Zoom | On screen | Small text |", "|---|---|---|---|---|---|---|"]
+-        for i, c in enumerate(cuts, 1):
+-            t = f"{clock(c['first'] / fps)}-{clock((c['first'] + c['frames']) / fps)}"
+-            gone = cl[c["id"]]["provider"] == "placeholder"
+-            if gone:
+-                uses.setdefault(c["id"], []).append((v["id"], t))
+-            doc.append(f"| {i} | {t} | {'NEEDED: ' + c['id'] if gone else 'clips/' + cl[c['id']]['file']} | {c['skip'] / fps:.1f}s | {c['zoom']:.0%} | {cell(clips[c['id']][0]['visual'])} | {c['note']} |")
+-        doc.append("")
+-    stand_in = {e["provider"] for e in au["lines"].values()} & {"free voice", "silent"}
+-    p.backup("pack/edit.md")
+-    p.backup("pack/needed-clips.md")
+-    p.write("pack/needed-clips.md", "# Needed clips\n\n" + ("\n\n".join(card(n, *clips[k], u) for n, (k, u) in enumerate(uses.items(), 1)) or "None. Every clip is there."))
+-    open_ = len(check.problems(p, final=True)[0])
+-    p.write("pack/edit.md", "\n".join([
+-        f"# CapCut edit pack: {p.name}", f"Ratios: {', '.join(p.brief['formats'])}, {fps} fps. Keep the subject and captions between y {media.SAFE[0]} and {media.SAFE[1]} of 1920.",
+-        f"Music is the plain track, so lower it under the voice in CapCut (about {p.cfg['music_volume']:.0%}).", *(["**The voice is a free stand-in. Don't publish it.**"] if stand_in else []),
+-        *([f"**NOT CLEARED TO PUBLISH: {open_} open points. Run check with --final to see them.**"] if open_ else []), "", *doc]))
+-    return [f"pack/edit.md: beat sheet and cut list for {len(d['variants'])} ads", f"pack/needed-clips.md: {len(uses)} full cards", f"Files: {', '.join(f.name for f in sorted(out.iterdir()))}",
+-            *([f"Not cleared to publish: {open_} open points"] if open_ else [])]
++"""The Producer's tools, for a job (jobs/<client>/<job>) or an older project. No Claude calls.
++
++Everything here is free except buy(), which only runs on the exact quote Runard approved.
++"""
++import datetime
++import re
++import shutil
++import tempfile
++from pathlib import Path
++
++from agents import audio, editor, visual
++from agents.reviewer import log_result  # noqa: F401  the Producer logs results
++from . import check, kapecut, media, spend, studio
++from .check import blank
++from .core import BOSS, CLIENT, JOBS, AgentError, digest, file_digest, read_json, write_json
++
++NO_TRANSCRIPT = "Transcription: NOT BUILT. Runard still has to choose ElevenLabs speech-to-text (costs credits) or a free local tool."
++
++
++def free(p):
++    """Voice, music and stand-in cards without credits. Demo mode turns the paid services and Claude off, and keeps what was already bought."""
++    check.files_ok(p)
++    live, p.demo, p.may_spend = p.demo, True, False
++    try:
++        audio.audio(p)
++        visual.clips(p)
++    finally:
++        p.demo = live
++
++
++def timelines(p):
++    """[(ad, spoken lines, cuts, seconds)] from what is in audio/ and clips/ now."""
++    d, au, cl = (read_json(p.path(f)) for f in ("shotlist.json", "audio/manifest.json", "clips/manifest.json"))
++    return [(v, *editor.timeline(p, v, {s["id"]: s for s in d["shots"]}, au, cl)) for v in d["variants"]]
++
++
++def render(p, final=False):
++    if final:
++        bad, _ = check.problems(p, final=True)
++        if bad:
++            raise AgentError("final export refused, nothing was rendered:\n  " + "\n  ".join(bad))
++    with studio.Lock(p):
++        ready(p)
++        editor.edit(p)
++        bad = editor.check(p)
++        if bad:
++            raise AgentError("; ".join(bad))
++        idx = read_json(p.path("renders/index.json"))
++        if final:
++            fake = [v["id"] for v in idx["variants"] if v["placeholders"]]
++            if fake:
++                raise AgentError(f"Rendered as a draft, not a final: ad {', '.join(fake)} still has placeholder clips, music or a stand-in voice")
++            write_json(p.path("renders/index.json"), {**idx, "final": True})
++    return [f"Ad {v['id']}: {v['dir']}, {v['seconds']}s, {', '.join(v['files'])}" + (" (has placeholders)" if v["placeholders"] else "") for v in idx["variants"]]
++
++
++def mix(p):
++    with studio.Lock(p):
++        free(p)
++        au, out = read_json(p.path("audio/manifest.json")), []
++        for v, lines, cuts, secs in timelines(p):
++            d = p.path("mix", v["id"])
++            d.mkdir(parents=True, exist_ok=True)
++            with tempfile.TemporaryDirectory() as tmp:
++                editor.mix(p, Path(tmp), lines, au, p.cfg["fps"], secs, editor.click_at(cuts, p.cfg["fps"]))
++                for s in ("voice", "music", "sfx", "mix"):
++                    shutil.copy2(Path(tmp, f"{s}.m4a"), d)
++            out.append(f"Ad {v['id']}: mix/{v['id']}/mix.m4a, {secs:.1f}s, {media.loudness(d / 'mix.m4a'):.1f} LUFS (target {p.cfg['loudness']:g}), plus voice, ducked music and sfx")
++    return out
++
++
++def captions(p):
++    with studio.Lock(p):
++        free(p)
++        out = []
++        for v, lines, cuts, _ in timelines(p):
++            caps, notes = editor.captions(lines, cuts, p.cfg["fps"])
++            p.write(f"captions/{v['id']}.srt", editor.srt_text(caps))
++            for fmt in p.brief["formats"]:
++                p.write(f"captions/{v['id']}_{fmt.replace(':', 'x')}.ass", editor.ass_text(p, fmt, caps, notes))
++            out.append(f"Ad {v['id']}: captions/{v['id']}.srt, {len(caps)} captions, .ass for {', '.join(p.brief['formats'])}")
++    return out
++
++
++# ---------- credits ----------
++
++def quote(p):
++    """Show the price and remember exactly what was shown."""
++    check.files_ok(p)
++    if p.job and audio.music_to_buy(p) and read_json(p.path("audio/direction.json"), {"placeholder": True}).get("placeholder"):
++        raise AgentError('Write the music prompt first, in audio/direction.json: {"music": "..."}. Then run quote again')
++    with studio.Lock(p):
++        q, mark = studio.quote(p), studio.approval(p)
++        state = read_json(p.path("state.json"), {})
++        write_json(p.path("state.json"), {**state, "asked": mark})
++    over = {} if p.demo else q.over()
++    out = [f"Buy now: {q.text(q.now) or 'nothing' + (' (demo)' if p.demo else ' (no keys, or no approved stills)')}", f"Everything still planned: {q.text(q.plan) or 'nothing'}", f"Quote fingerprint: {mark}"]
++    return out + ([studio.carlos_text(p, over)] if over else []) + ([f"Needs Runard's OK on this exact quote. Then: approve, and {'buy' if p.job else 'it runs'}"] if q.now else [])
++
++
++def no_carlos(p, q):
++    over = q.over()
++    if over:
++        raise AgentError(f"{studio.carlos_text(p, over)} When {BOSS} said yes: python agent.py carlos <job> yes")
++
++
++def approve(p):
++    """Runard said yes to the quote that was just shown."""
++    studio.check_quote(p)
++    with studio.Lock(p):
++        q = studio.quote(p)
++        if p.demo or not q.now:
++            raise AgentError("There is nothing to buy")
++        no_carlos(p, q)
++        write_json(p.path("state.json"), {**read_json(p.path("state.json")), "approved": studio.approval(p)})
++    return [f"Approved: {q.text(q.now)}. Nothing is bought until you run buy"]
++
++
++def buy(p):
++    """The only tool that spends credits."""
++    if not p.job:
++        raise AgentError("For an older project, approve also buys")
++    check.files_ok(p)
++    with studio.Lock(p):
++        state, q = read_json(p.path("state.json"), {}), studio.quote(p)
++        if p.demo or not q.now:
++            raise AgentError("There is nothing to buy")
++        if state.get("approved") != studio.approval(p):
++            raise AgentError("REFUSED, no credits used: Runard has not approved this exact quote. Run quote, ask Runard, then approve")
++        no_carlos(p, q)
++        write_json(p.path("state.json"), {k: v for k, v in state.items() if k not in ("approved", "asked")})  # used up, also when something fails half way
++        p.may_spend = True
++        try:
++            audio.audio(p)
++            visual.clips(p)
++        finally:
++            p.may_spend = False
++    return [f"Bought: {q.text(q.now)}. See STATUS.md"]
++
++
++# ---------- looking at video ----------
++
++def shoot(p, video, times, where):
++    """Frames at these times, plus contact sheets of up to 48. Returns (frames, sheets) as paths in the job."""
++    d = p.path("frames", where)
++    shutil.rmtree(d, ignore_errors=True)
++    d.mkdir(parents=True)
++    for i, t in enumerate(times, 1):
++        media.ffmpeg(p, "-ss", f"{t:.3f}", "-i", video, "-frames:v", "1", "-q:v", "3", d / f"{i:04d}.jpg")
++        if not (d / f"{i:04d}.jpg").exists():
++            raise AgentError(f"{Path(video).name} has no frame at {t:.2f}s")
++    cols = min(8, len(times))
++    media.ffmpeg(p, "-i", "%04d.jpg", "-vf", f"scale=270:480:force_original_aspect_ratio=decrease,pad=278:488:-1:-1,setsar=1,tile={cols}x{min(6, -(-len(times) // cols))}", "sheet-%02d.png", cwd=d)
++    rel = lambda k: [f.relative_to(p.dir).as_posix() for f in sorted(d.glob(k))]
++    return rel("*.jpg"), rel("sheet-*.png")
++
++
++def folder_name(p, f):
++    return f"{re.sub(r'[^A-Za-z0-9_-]+', '-', f.stem)[:40]}-{digest(short(p, f))[:6]}"
++
++
++def short(p, f):
++    return f.relative_to(p.dir).as_posix() if f.is_relative_to(p.dir) else str(f)
++
++
++def videos(p, files, *folders):
++    """The given files, or every video in the first of these folders that has any. Another client's files are refused."""
++    out = []
++    for x in files:
++        f = next((c.resolve() for c in (p.path(x), Path(x)) if c.is_file()), None)
++        if not f or f.suffix.lower() not in media.VIDEO_EXT:
++            raise AgentError(f"{x} is not a video file")
++        for root, mine in ((JOBS.resolve(), JOBS.resolve() / CLIENT.id), (CLIENT.dir.parent.resolve(), CLIENT.dir.resolve())):
++            if f.is_relative_to(root) and not f.is_relative_to(mine):
++                raise AgentError(f"{x} belongs to another client")
++        out.append(f)
++    for d in folders:
++        out = out or sorted(f.resolve() for f in p.path(d).glob("*") if f.suffix.lower() in media.VIDEO_EXT)
++    if not out:
++        raise AgentError(f"No videos found. Put them in {' or '.join(f'{d}/' for d in folders)}, or name the files")
++    return out
++
++
++def frames(p, files=(), at="", count=6, clips=False):
++    if not files and not clips:
++        ads = read_json(p.path("renders/index.json"), {"variants": []})["variants"]
++        files = [f"{v['dir']}/{v['files'].get('9:16') or next(iter(v['files'].values()))}" for v in ads]
++    try:
++        times = [float(x) for x in at.split(",") if x.strip()]
++    except ValueError:
++        raise AgentError("Use --at with seconds, like --at 0,1.5,3")
++    if count < 1 or min(times, default=0) < 0:
++        raise AgentError("Use --count 1 or more, and times from 0")
++    out = []
++    for f in videos(p, files, "clips"):
++        secs = media.duration(f)
++        when = times or [secs * (i + 0.5) / count for i in range(count)]
++        _, sheets = shoot(p, f, when, folder_name(p, f))
++        out.append(f"{short(p, f)}: frames at {', '.join(f'{t:.2f}' for t in when)}s. Sheet: {', '.join(sheets)}")
++    return out
++
++
++def scenes(p, f, where, level):
++    """Where the picture changes by more than level (0 to 1), with 1 to 3 frames per shot."""
++    secs = media.duration(f)
++    log = media.run(p, ["ffmpeg", "-hide_banner", "-nostats", "-i", f, "-an", "-vf", f"select='gt(scene,{level})',showinfo", "-f", "null", "-"]).stderr
++    edges = [0.0]
++    for t in map(float, re.findall(r"pts_time:([\d.]+)", log)):
++        if t - edges[-1] >= 0.3 and secs - t >= 0.3:  # no flashes
++            edges.append(round(t, 3))
++    shots = [{"in": a, "out": b, "description": ""} for a, b in zip(edges, [*edges[1:], round(secs, 3)])]
++    per = [1 if s["out"] - s["in"] < 2 else 2 if s["out"] - s["in"] < 5 else 3 for s in shots]
++    times = [s["in"] + (s["out"] - s["in"]) * (i + 0.5) / n for s, n in zip(shots, per) for i in range(n)]
++    pics, sheets = shoot(p, f, times, where)
++    for s, n in zip(shots, per):
++        s["frames"], pics = pics[:n], pics[n:]
++    return {"scene": level, "duration": round(secs, 3), "shots": shots, "sheets": sheets}
++
++
++def catalog(p, name, key, files, scene, extra):
++    """Add videos to clips.json or refs.json. A video that didn't change keeps its entry, with everything the Producer wrote in it.
++    scene: how big a change counts as a cut. Asking for another value finds the shots again."""
++    if scene is not None and not 0 < scene < 1:
++        raise AgentError("Use --scene with a number between 0 and 1, like 0.1")
++    data = read_json(p.path(name), {key: []})
++    rows = {r["file"]: r for r in data[key]}
++    out = []
++    for f in files:
++        file, st = short(p, f), f.stat()
++        stamp = digest(st.st_size, st.st_mtime_ns)
++        old = rows.get(file, {})
++        if old.get("stamp") != stamp or scene not in (None, old.get("scene")):
++            p.backup(name)
++            rows[file] = {"file": file, "stamp": stamp, **extra(), **scenes(p, f, f"{key}/{folder_name(p, f)}", scene or 0.3)}
++            write_json(p.path(name), {**data, key: list(rows.values())})  # saved as we go
++        r = rows[file]
++        out.append(f"{file}: {r['duration']:.1f}s, {len(r['shots'])} shots, {sum(len(s['frames']) for s in r['shots'])} frames. Sheet: {', '.join(r['sheets'])}")
++    return out
++
++
++def transcribe(p, f):
++    """Hook for speech to text: return [[word, start, end], ...] for the transcript field in clips.json. A paid service goes through quote and approve first."""
++    raise AgentError(NO_TRANSCRIPT)
++
++
++def footage(p, files=(), words=False, scene=None):
++    found = videos(p, files, "footage", "clips")
++    if words:
++        transcribe(p, found[0])
++    return catalog(p, "clips.json", "clips", found, scene, lambda: {"description": "", "transcript": None}) + ["Descriptions in clips.json are empty: the Producer looks at the sheets and fills them in.", NO_TRANSCRIPT]
++
++
++def refs(p, files=(), scene=None):
++    if any(re.match(r"https?:|www\.", x, re.I) for x in files):
++        raise AgentError("This tool only reads video files on this computer. The Producer opens links")
++    today = datetime.date.today()
++    return catalog(p, "refs.json", "refs", videos(p, files, "refs"), scene, lambda: {
++        "added": today.isoformat(), "expires": (today + datetime.timedelta(days=30)).isoformat(), "hook": "", "structure": "", "pacing": ""})
++
++
++# ---------- handing the edit over ----------
++
++def kapecut_sync(p):
++    """Write the KapeCut projects again, and read the open Notes as a fix list."""
++    check.files_ok(p)
++    ads = {v["id"]: v for v in read_json(p.path("renders/index.json"), {"variants": []})["variants"]}
++    if not ads:
++        raise AgentError("There is no cut yet. Run render first")
++    out, fps = [], p.cfg["fps"]
++    with studio.Lock(p):
++        for v, _, cuts, secs in timelines(p):
++            ad = ads.get(v["id"])
++            if not ad or [(c["id"], round(c["first"] / fps, 3)) for c in cuts] != [(c["id"], c["at"]) for c in ad.get("cuts", [])] or round(secs, 2) != ad["seconds"]:
++                out.append(f"Ad {v['id']}: the shot list changed after the last render, so run render")
++            elif not kapecut.untouched(p.path(ad["dir"])):
++                out.append(f"Ad {v['id']}: {ad['dir']} was edited in KapeCut, kept as it is")
++            else:
++                kapecut.write_project(p.path(ad["dir"]), f"{p.name} {v['id']}", (1080, 1920), fps, "clean.mp4", cuts, ["voice.m4a", "music.m4a", "sfx.m4a"], p.cfg["caption_font"], p.cfg["caption_size"])
++                out.append(f"Ad {v['id']}: {ad['dir']} refreshed, {len(cuts)} Scenes")
++        kapecut.write_overview(p.dir, p.name, fps, list(ads.values()))
++    notes = studio.notes(p.dir if p.job else p.name)
++    todo = [f"- [ ] Ad {n['ad']}, note {n['n']}" + (f", {n['scene']}" if n["scene"] else "") + (f" at {n['time']:.1f}s" if n["time"] is not None else "") + f": {n['text']}" for n in notes]
++    p.write("fixes.md", "# Open KapeCut Notes\n" + ("\n".join(todo) or "None."))
++    return out + [f"Open Notes: {len(notes)}, saved in fixes.md", *todo]
++
++
++
++
++# ---------- NEEDED CLIP cards ----------
++
++clock = lambda t: f"{int(round(t, 1) // 60)}:{round(t, 1) % 60:04.1f}"
++AI = re.compile(r"\bAI\b|\b(Higgsfield|Kling|HeyGen|ElevenLabs|Nano Banana|Seedance)\b")
++HOW = {"camera": "phone at the subject's eye height, on a stand or held with both elbows in, back camera, vertical", "distance": "close enough that the subject fills the middle of the frame",
++       "movement": "none: hold still and let the action happen", "takes": "3 takes of at least 5 seconds"}
++LIGHT = "soft daylight from a window in front of the subject, no light behind it"
++WHERE = {"real": ["own footage: film it as above", "client library: {lib}", "stock: none, this must be the real thing", "reuse: an earlier job of this client, only with Runard's OK for that clip"],
++         "drive": ["client library: {lib}", "own footage: film it as above", "stock search: \"{terms}\"", "reuse: an earlier job of this client, only with Runard's OK for that clip"],
++         "ai": ["own footage: film it as above, real wins over AI", "client library: {lib}", "stock search: \"{terms}\"", "AI: still first, Runard approves the still, then it is animated. Costs credits: quote first"],
++         "graphic": ["made in the edit, no footage needed"]}
++FALLBACK = {"real": ["leave the shot out and hold the shot before it (free). Never fake a real person or result"],
++            "drive": ["another clip of the same subject from the client library, closer up (free)", "film it with any phone in daylight (free)", "a stock clip from the search terms (may cost money: ask Runard)"],
++            "ai": ["a real close-up of the same subject, filmed with a phone (free)", "a simple graphic in the edit (free)", "the AI still, animated, after Runard approves the still and the quote (credits)"],
++            "graphic": ["plain text on the shot before it, in the caption style (free)"]}
++LAW = "EU AI Act Art. 50 from 2 Aug 2026, Meta AI labels"
++
++
++def ai_label(items, where=()):
++    """Does a fallback (or a source) use AI, and would that likely need a label? Runard always decides."""
++    said = []
++    for i, x in enumerate(items, 1):
++        if not AI.search(x):
++            continue
++        low = x.lower()
++        if re.search(r"person|people|presenter|creator|face|voice|avatar|hand|talking|heygen", low):
++            said.append(f"{i} uses a realistic AI person or voice: label likely needed")
++        elif re.search(r"background|abstract|backdrop|texture", low):
++            said.append(f"{i} is an AI background or abstract graphic behind the real product: label likely not needed")
++        elif re.search(r"product|packshot", low):
++            said.append(f"{i} shows the product made or changed by AI: label likely needed, and a claims risk if it looks better than the real product")
++        else:
++            said.append(f"{i} uses AI: label likely needed if it shows a realistic person or the product, likely not for a background only")
++    if not said and any(AI.search(x) for x in where):
++        return f"the AI source under Where to source it: label likely needed if it shows a realistic person or the product, likely not for a background only ({LAW}). Final call: Runard"
++    if not said:
++        return "none from this card, no option uses AI. Final call: Runard"
++    return f"option {'; option '.join(said)} ({LAW}). Final call: Runard"
++
++
++def needs(p):
++    """{clip id: need} for every clip the ads use, numbered in order of first use, so a clip keeps its number everywhere."""
++    fps, d = p.cfg["fps"], read_json(p.path("shotlist.json"))
++    lines = {s["id"]: s for s in d["shots"]}
++    clips = {c["id"]: (c, s) for s in d["shots"] for c in visual.clips_of(s)}
++    out = {}
++    for v, _, cuts, _ in timelines(p):
++        for c in cuts:
++            n = out.setdefault(c["id"], {"n": len(out) + 1, "clip": clips[c["id"]][0], "line": lines[clips[c["id"]][1]["id"]], "uses": [], "seconds": 0})
++            n["uses"].append((v["id"], f"{clock(c['first'] / fps)}-{clock((c['first'] + c['frames']) / fps)}"))
++            n["seconds"] = max(n["seconds"], round(c["frames"] / fps, 2))
++    return out
++
++
++def card(p, need):
++    """The full NEEDED CLIP card. Every field can be set on the clip in shotlist.json, the rest comes from its source."""
++    c, line, uses = need["clip"], need["line"], need["uses"]
++    flat = lambda x: re.sub(r"\s+", " ", str(x)).replace("|", "/").replace("[", "(").replace("]", ")").strip()
++    listed = lambda xs: " ".join(f"{i}. {flat(x)}" for i, x in enumerate(xs, 1))
++    lib = f"clients/{CLIENT.id}/assets/" + (f" and the folders in clients/{CLIENT.id}/links.md" if (CLIENT.dir / "links.md").exists() else "")
++    where = [x.format(lib=lib, terms=flat(c.get("stock") or c["visual"])) for x in c.get("where") or WHERE[c["source"]]]
++    back = c.get("fallback") or FALLBACK[c["source"]]
++    ratios = p.brief["formats"] if isinstance(p.brief["formats"], list) else [p.brief["formats"]]
++    fmt = c.get("format") or f"{ratios[0]} " + ("vertical" if media.SIZES.get(ratios[0], (1, 2))[1] > media.SIZES.get(ratios[0], (1, 2))[0] else "horizontal") + "".join(f", subject inside {r}" for r in ratios[1:])
++    purpose = c.get("purpose") or f"{line['beat']}, shown while we hear \"{line['line']}\"" + (f" ({line['en']})" if line.get("en") else "")
++    also = "".join(f"\nAlso in: ad {ad}, {t}" for ad, t in uses[1:])
++    return (f"[NEEDED CLIP #{need['n']:02d} | {uses[0][1]} | {flat(c['visual'])} | {flat(fmt)} | {flat(c.get('light') or LIGHT)} | purpose: {flat(purpose)}]\n"
++            f"How to film it: {'; '.join(f'{k}: {flat(c.get(k) or HOW[k])}' for k in HOW)}\n"
++            f"Where to source it: {listed(where)}\n"
++            f"Fallback (free first): {listed(back)}\n"
++            f"AI label: {flat(c.get('ai_label') or ai_label(back, where))}\n"
++            f"Save as: clips/{c['id']}.mp4 (ad {uses[0][0]}, at least {need['seconds']:.1f}s){also}")
++
++
++def placeholders(p):
++    """{clip id: (need, card)} for the clips that are still a stand-in card."""
++    man = read_json(p.path("clips/manifest.json"), {})
++    return {k: (n, card(p, n)) for k, n in needs(p).items() if man.get(k, {}).get("provider") == "placeholder"}
++
++
++def stamp(p):
++    """Show each placeholder clip's full card on screen. Only for jobs: older projects keep their short cards."""
++    if not p.job:
++        return
++    man, todo = read_json(p.path("clips/manifest.json")), {}
++    for k, (n, text) in placeholders(p).items():
++        if man[k].get("card") != digest(text):
++            f = p.path("clips", man[k]["file"])
++            media.card_clip(p, text, 5, f)
++            todo[k] = {**man[k], "hash": file_digest(f), "card": digest(text)}  # a new hash, so it isn't taken for your own clip
++    if todo:
++        write_json(p.path("clips/manifest.json"), {**man, **todo})
++
++
++def ready(p):
++    """Free voice, music and cards, with the full NEEDED CLIP card on every placeholder."""
++    free(p)
++    stamp(p)
++
++
++# ---------- matching footage to the shot list ----------
++
++STOP_WORDS = {"the", "and", "with", "from", "that", "this", "into", "onto", "over", "under", "for", "its", "his", "her", "their", "then", "while", "shot", "clip", "footage", "video",
++              "frame", "camera", "phone", "close", "closeup", "wide", "medium", "some", "very", "looks", "like", "seen", "shown", "same", "little", "bit", "there", "are", "has", "have"}
++GOOD, MAYBE = 0.6, 0.34
++
++
++def words(text):
++    return {w[:-1] if len(w) > 3 and w.endswith("s") and not w.endswith("ss") else w for w in re.findall(r"[a-z]+", str(text).lower()) if len(w) > 2 and w not in STOP_WORDS}
++
++
++def fit(want, have):
++    """Share of the wanted words found in a description. Words of 4+ letters also count when one starts the other: window, windowsill."""
++    hit = lambda w: w in have or len(w) >= 4 and any(len(h) >= 4 and (h.startswith(w) or w.startswith(h)) for h in have)
++    return sum(map(hit, want)) / len(want) if want else 0
++
++
++def match(p):
++    """Compare what the shot list needs with the footage log. Reads only the descriptions in clips.json, never file names."""
++    check.files_ok(p)
++    log = read_json(p.path("clips.json"))
++    if not log or not log.get("clips"):
++        raise AgentError("There is no clips.json. Run footage first, then describe every shot from the sheets (footage-logging skill)")
++    pool = [(c["file"], s) for c in log["clips"] for s in c["shots"]]
++    empty = [f"{f} {s['in']:.1f}-{s['out']:.1f}s" for f, s in pool if blank(s.get("description"))]
++    pool = [(f, s, words(s["description"])) for f, s in pool if not blank(s.get("description"))]
++    with studio.Lock(p):
++        ready(p)
++    rows, cards = [], []
++    for k, n in needs(p).items():
++        c = n["clip"]
++        row = {"n": n["n"], "clip": k, "need": c["visual"], "seconds": n["seconds"]}
++        if c["source"] == "graphic":
++            rows.append({**row, "result": "edit", "reason": "a graphic, made in the edit"})
++            continue
++        want = words(" ".join([c["visual"], *c.get("look_for", [])]))
++        ranked = sorted(((fit(want, have), f, s) for f, s, have in pool), key=lambda x: -x[0])
++        score, f, s = ranked[0] if ranked else (0, None, None)
++        found = {"file": f, "in": s["in"], "out": s["out"], "description": s["description"], "fit": round(score, 2)} if s else {}
++        why = []
++        if score >= MAYBE and c["kind"] == "talking":
++            why.append("speech and lip sync not checked: there is no transcription tool")
++        if score >= MAYBE and s["out"] - s["in"] < n["seconds"] - 0.05:
++            why.append(f"the shot is {s['out'] - s['in']:.1f}s, the cut needs {n['seconds']:.1f}s")
++        also = [f"{x[1]} {x[2]['in']:.1f}-{x[2]['out']:.1f}s" for x in ranked[1:] if x[0] >= GOOD and x[0] >= score - 0.1]
++        if score >= GOOD and not why:
++            rows.append({**row, **found, "result": "matched", "reason": f"{score:.0%} of the wanted words are in the description" + (f". Also fits: {', '.join(also)}" if also else "")})
++        elif score >= MAYBE:
++            rows.append({**row, **found, "result": "uncertain", "reason": "; ".join(why or [f"only {score:.0%} of the wanted words are in the description"]) + ". Runard decides"})
++        else:
++            rows.append({**row, "result": "missing", "reason": f"no described shot fits (best {score:.0%})", **({"closest": found} if found else {})})
++            cards.append(card(p, n))
++    write_json(p.path("match.json"), {"matched": [r for r in rows if r["result"] == "matched"], "uncertain": [r for r in rows if r["result"] == "uncertain"],
++                                      "missing": [r for r in rows if r["result"] == "missing"], "edit": [r for r in rows if r["result"] == "edit"], "not_described": empty})
++    cell = lambda x: str(x).replace("|", "/").replace("\n", " ")
++    p.backup("needed-clips.md")
++    p.write("needed-clips.md", "# Needed clips\nFrom `python agent.py match`: nothing in the footage log fits these.\n\n" + ("\n\n".join(cards) or "None."))
++    p.write("match.md", "\n".join(["# Footage match", "Plain word matching on the descriptions in clips.json, not on file names. Look at every match before it goes in the cut.", "",
++                                   "| # | Clip | Needed | Result | Footage | Why |", "|---|---|---|---|---|---|",
++                                   *[f"| {r['n']:02d} | {r['clip']} | {cell(r['need'])} | {r['result']} | " + (f"{r['file']} {r['in']:.1f}-{r['out']:.1f}s" if r.get("file") else "-") + f" | {cell(r['reason'])} |" for r in rows],
++                                   *([f"\nNot described yet, so never matched: {', '.join(empty)}"] if empty else [])]))
++    count = {x: sum(r["result"] == x for r in rows) for x in ("matched", "uncertain", "missing", "edit")}
++    return [f"{count['matched']} matched, {count['uncertain']} uncertain (Runard decides), {count['missing']} missing, {count['edit']} made in the edit. See match.md",
++            *[f"{r['result'].upper()}: #{r['n']:02d} {r['clip']}: " + (f"{r['file']} {r['in']:.1f}-{r['out']:.1f}s, " if r.get("file") else "") + r["reason"] for r in rows],
++            f"needed-clips.md: {len(cards)} full cards", *([f"Not described, so not matched: {len(empty)} shots. Describe them first"] if empty else [])]
++
++
++# ---------- CapCut edit pack ----------
++
++def guide(p, fmt, out):
++    """A see-through picture to lay over the edit: yellow = what the other ratio keeps, red = top of the Reels bottom 35%."""
++    w, h = media.SIZES[fmt]
++    boxes = [f"drawbox=y={media.SAFE[0]}:h=6:w=iw:color=yellow@0.9:t=fill,drawbox=y={media.SAFE[1]}:h=6:w=iw:color=yellow@0.9:t=fill,drawbox=y={round(h * 0.65)}:h=6:w=iw:color=red@0.9:t=fill"] if h == 1920 else []
++    media.ffmpeg(p, "-f", "lavfi", "-i", f"color=c=black@0.0:s={w}x{h},format=rgba", "-vf", ",".join([*boxes, f"drawbox=x=0:y=0:w=iw:h=ih:color=white@0.6:t=4"]), "-frames:v", "1", out)
++
++
++def pack(p):
++    """CapCut edit pack in pack/: how-to, cut list, needed clips with their placeholder videos, captions, clean voice, music, effects and safe-area guides."""
++    mix(p)
++    captions(p)
++    with studio.Lock(p):
++        ready(p)
++    fps, d, cl, au = p.cfg["fps"], read_json(p.path("shotlist.json")), read_json(p.path("clips/manifest.json")), read_json(p.path("audio/manifest.json"))
++    lines, need, gone = {s["id"]: s for s in d["shots"]}, needs(p), placeholders(p)
++    out = p.path("pack")
++    out.mkdir(exist_ok=True)
++    shutil.rmtree(out / "needed", ignore_errors=True)
++    (out / "needed").mkdir()
++    files = {}
++    music = p.path("audio", au["music"]["music"]["file"])
++    shutil.copy2(music, out / f"music{music.suffix}")
++    files[f"music{music.suffix}"] = f"the music bed at full volume ({au['music']['music']['provider']}). Lower it under the voice"
++    for k, e in au["sfx"].items():
++        f = p.path("audio", e["file"])
++        shutil.copy2(f, out / f"{k}{f.suffix}")
++        files[f"{k}{f.suffix}"] = "sound effect, placed at the time in the ad table"
++    for k, (n, _) in gone.items():
++        name = f"needed/{n['n']:02d}-{k}.mp4"
++        shutil.copy2(p.path("clips", cl[k]["file"]), out / name)
++        files[name] = f"placeholder showing NEEDED CLIP #{n['n']:02d}, for the timeline until the real clip is there"
++    ratios = p.brief["formats"] if isinstance(p.brief["formats"], list) else [p.brief["formats"]]
++    for fmt in ratios:
++        guide(p, fmt, out / f"safe-area_{fmt.replace(':', 'x')}.png")
++        files[f"safe-area_{fmt.replace(':', 'x')}.png"] = f"see-through guide for {fmt}, top track only, hide it before export"
++    cell = lambda x: str(x).replace("|", "/").replace("\n", " ")
++    doc, ads = [], []
++    for v, spoken, cuts, secs in timelines(p):
++        shutil.copy2(p.path("mix", v["id"], "voice.m4a"), out / f"{v['id']}_voice.m4a")
++        shutil.copy2(p.path("captions", f"{v['id']}.srt"), out / f"{v['id']}_captions.srt")
++        files[f"{v['id']}_voice.m4a"], files[f"{v['id']}_captions.srt"] = f"clean voice of ad {v['id']}, starts at 0:00", f"captions of ad {v['id']}, timed to that voice"
++        click = editor.click_at(cuts, fps)
++        ads.append(f"| {v['id']} | {secs:.1f}s | {v['id']}_voice.m4a | {v['id']}_captions.srt | {'click at ' + clock(click) if click is not None else 'none'} |")
++        doc += [f"## Ad {v['id']}: {v['hook']}" + (f" ({v['en']})" if v.get("en") else ""), f"{secs:.1f}s. Voice: {v['id']}_voice.m4a. Captions: {v['id']}_captions.srt", "",
++                "### Beat sheet", "| Time | Beat | Voice | English |", "|---|---|---|---|",
++                *[f"| {clock(x['first'] / fps)}-{clock((x['first'] + x['frames']) / fps)} | {x['beat']} | {cell(lines[x['id']]['line'])} | {cell(lines[x['id']].get('en', ''))} |" for x in spoken], "",
++                "### Cut list", "| # | Time | Clip | Start in clip | Zoom | On screen | Small text |", "|---|---|---|---|---|---|---|"]
++        for i, c in enumerate(cuts, 1):
++            t = f"{clock(c['first'] / fps)}-{clock((c['first'] + c['frames']) / fps)}"
++            src = f"NEEDED CLIP #{need[c['id']]['n']:02d}: pack/needed/{need[c['id']]['n']:02d}-{c['id']}.mp4" if c["id"] in gone else f"clips/{cl[c['id']]['file']}"
++            doc.append(f"| {i} | {t} | {src} | {c['skip'] / fps:.1f}s | {c['zoom']:.0%} | {cell(need[c['id']]['clip']['visual'])} | {c['note']} |")
++        doc.append("")
++    cards = "\n\n".join(text for _, text in gone.values()) or "None. Every clip is there."
++    stand_in = {e["provider"] for e in au["lines"].values()} & {"free voice", "silent"}
++    open_ = len(check.problems(p, final=True)[0])
++    warn = [*(["**The voice is a free stand-in. Don't publish it.**"] if stand_in else []), *([f"**NOT CLEARED TO PUBLISH: {open_} open points. Run check with --final to see them.**"] if open_ else [])]
++    for name in ("edit.md", "needed-clips.md", "HOW-TO.md"):
++        p.backup(f"pack/{name}")
++    p.write("pack/needed-clips.md", "# Needed clips\n\n" + cards)
++    p.write("pack/edit.md", "\n".join([f"# CapCut edit pack: {p.name}", f"Ratios: {', '.join(ratios)}, {fps} fps. Keep the subject and captions between y {media.SAFE[0]} and {media.SAFE[1]} of 1920.",
++                                       f"Music is the plain track, so lower it under the voice in CapCut (about {p.cfg['music_volume']:.0%}).", *warn, "", *doc]))
++    files = {"HOW-TO.md": "these steps", "edit.md": "beat sheet and cut list of every ad: which clip, where, from which second, zoom",
++             "needed-clips.md": "the full NEEDED CLIP cards, the same as below", **files}
++    p.write("pack/HOW-TO.md", how_to(p, ratios, fps, files, ads, cards, warn))
++    return [f"pack/HOW-TO.md: step by step for CapCut desktop", f"pack/edit.md: beat sheet and cut list for {len(d['variants'])} ads", f"pack/needed-clips.md: {len(gone)} full cards",
++            f"Files: {', '.join(sorted(f.relative_to(out).as_posix() for f in out.rglob('*') if f.is_file()))}", *([f"Not cleared to publish: {open_} open points"] if open_ else [])]
++
++
++def how_to(p, ratios, fps, files, ads, cards, warn):
++    cap, low = media.CAPTION, round(1920 * 0.65)
++    size = lambda r: "x".join(map(str, media.SIZES[r]))
++    return "\n".join([
++        f"# Rebuild the edit in CapCut desktop: {p.name}", f"Made by `python agent.py pack` on {datetime.date.today().isoformat()}. Redo the pack after the shot list or the voice changes.", *warn, "",
++        "## What is in pack/", "| File | What it is for |", "|---|---|", *[f"| {k} | {v} |" for k, v in files.items()],
++        "Clips you already have are not copied: they stay in the job's clips/ folder, named in the cut list in edit.md.", "",
++        "## Each ad", "| Ad | Length | Voice | Captions | Effect |", "|---|---|---|---|---|", *ads, "",
++        "## Steps (one CapCut project per ad)",
++        f"1. New project in CapCut desktop. Set the ratio to {ratios[0]} and the frame rate to {fps} fps.",
++        "2. Import into the media panel: the voice, music, effect and captions files of this ad, everything in pack/needed/, the safe-area picture, and the clips named in the cut list (from clips/).",
++        "3. Voice: drag `<ad>_voice.m4a` onto an audio track at 0:00. Don't move it: every time in edit.md is measured from it.",
++        f"4. Music: drag `music` onto a second audio track at 0:00. Cut it where the voice ends. Volume about {p.cfg['music_volume']:.0%} (lower if you hear it over the words), fade out the last 0.5s.",
++        "5. Effects: put the effect file on a third audio track at the time in the table above.",
++        "6. Clips: follow the cut list in edit.md row by row on the main video track. For each row: drag the clip in, trim its start to 'Start in clip', and make it last exactly the row's time. Zoom 115% means scale 115%.",
++        "7. Missing clips: where the cut list says NEEDED CLIP #NN, put `needed/NN-<clip>.mp4` there with the same length. Replace it when the real clip comes in (cards below).",
++        f"8. Captions: import `<ad>_captions.srt` as captions. Style: {cap.get('font', p.cfg['caption_font'])}, white with a black outline, about {p.cfg['caption_size']}px on the 1080 wide frame, centred, bottom of the text about {cap['bottom']}px from the bottom edge.",
++        f"9. Safe area: put `safe-area_{ratios[0].replace(':', 'x')}.png` on the top video track for the whole ad. Keep faces and the product between the yellow lines (y {media.SAFE[0]} to {media.SAFE[1]}), which is what {', '.join(ratios[1:]) or 'the other ratios'} keeps"
++        + (f", and above the red line (y {low}), where Reels puts its buttons and text. The captions sit where step 8 says, " + ("which Runard confirmed" if CLIENT.rules.get("safe_area_confirmed") else f"which is {'below' if 1920 - cap['bottom'] > low else 'above'} the red line and still needs Runard's OK (safe_area_confirmed is false in clients/{CLIENT.id}/rules.json)") if media.SIZES[ratios[0]][1] == 1920 else "") + ". Hide it before you export.",
++        "10. Play it once next to the draft in renders/<ad>/ if there is one. The pack and the draft use the same cut.",
++        "11. Export, one file per ratio, H.264, AAC audio, bitrate on recommended or higher:",
++        *[f"    - {r}: {size(r)}, {fps} fps, file `{p.name}_<ad>_{r.replace(':', 'x')}.mp4`" + ("" if i == 0 else f". Switch the project ratio to {r} first, then check every shot is still framed and the captions sit inside the picture") for i, r in enumerate(ratios)],
++        "12. Hand back: save the exports in the job's renders/capcut/ folder and paste your notes (what you changed, what looks wrong) in chat or in fixes.md. Then the Producer runs `python agent.py check <job>`, and `--final` before anything is called final. Nothing is posted anywhere.",
++        "", "## Needed clips", cards, ""])

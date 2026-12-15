@@ -1,0 +1,29 @@
+{
+  "refs": [
+    {
+      "file": "refs/demo-ref-b.mp4",
+      "stamp": "35e4ebafab7650e0d465",
+      "added": "2026-12-09",
+      "expires": "2027-01-08",
+      "hook": "",
+      "structure": "",
+      "pacing": "",
+      "duration": 23.967,
+      "shots": [
+        {
+          "in": 0.0,
+          "out": 23.967,
+          "description": "",
+          "frames": [
+            "frames/refs/demo-ref-b-20fbe6/0001.jpg",
+            "frames/refs/demo-ref-b-20fbe6/0002.jpg",
+            "frames/refs/demo-ref-b-20fbe6/0003.jpg"
+          ]
+        }
+      ],
+      "sheets": [
+        "frames/refs/demo-ref-b-20fbe6/sheet-01.png"
+      ]
+    }
+  ]
+}

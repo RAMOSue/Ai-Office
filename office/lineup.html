@@ -1,0 +1,24 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="fonts.css">
+<style>body{margin:0;background:#3a3a3d;overflow:hidden}.tag,.bubble{display:none}</style>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script></head><body>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from './vendor/addons/RoomEnvironment.js';
+await Promise.allSettled(['40px Anton'].map(f => document.fonts.load(f)));
+const { Chibi } = await import('./js/chibi.js');
+const q = new URLSearchParams(location.search);
+const ids = (q.get('ids') || 'manager,strategist,researcher,hookwriter,scriptwriter,visual,audio,editor,reviewer,lover,webdev').split(',');
+const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); r.setSize(innerWidth, innerHeight); r.setPixelRatio(1);
+r.toneMapping = THREE.ACESFilmicToneMapping; r.shadowMap.enabled = true; document.body.appendChild(r.domElement);
+const sc = new THREE.Scene(); sc.background = new THREE.Color(0x3a3a3d);
+const pm = new THREE.PMREMGenerator(r); sc.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; sc.environmentIntensity = 0.5;
+sc.add(new THREE.HemisphereLight(0xffffff, 0x554444, 1.2)); const d = new THREE.DirectionalLight(0xffffff, 2.2); d.position.set(2, 5, 6); d.castShadow = true; sc.add(d);
+const cam = new THREE.PerspectiveCamera(24, innerWidth / innerHeight, 0.1, 100);
+const n = ids.length, gap = 0.95, act = q.get('act') || 'stand', yaw = +(q.get('yaw') || 0);
+const cs = ids.map((id, i) => { const c = new Chibi(id, id, sc); c.root.position.x = (i - (n - 1) / 2) * gap; c.activity = act; c.targetFacing = c.facing = yaw; if (act==='sit'||act==='type'||act==='sleep') { c.state='sit'; c.seatY=0.45; } return c; });
+const zoom = +(q.get('zoom') || 1);
+cam.position.set(0, 0.85, (n * gap * 1.25 + 1.5) / zoom); cam.lookAt(0, 0.7, 0);
+let t = 0; for (let k = 0; k < 120; k++) { t += 1 / 30; cs.forEach(c => c.update(1 / 30, t, null)); }
+cs.forEach(c=>{c.blinkT=5;c.update(0.001,t,null)});
+r.render(sc, cam); window.done = true;
+</script></body></html>

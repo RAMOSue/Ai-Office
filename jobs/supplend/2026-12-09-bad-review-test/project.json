@@ -1,0 +1,69 @@
+{
+  "name": "demo-test all ads",
+  "size": {
+    "w": 1080,
+    "h": 1920
+  },
+  "fps": 30,
+  "scenes": [
+    "renders/A/scene-1.html",
+    "renders/A/scene-2.html",
+    "renders/A/scene-3.html",
+    "renders/A/scene-4.html",
+    "renders/A/scene-5.html",
+    "renders/A/scene-6.html",
+    "renders/A/scene-7.html",
+    "renders/A/scene-8.html",
+    "renders/A/scene-9.html",
+    "renders/A/scene-10.html",
+    "renders/A/scene-11.html",
+    "renders/A/scene-12.html",
+    "renders/A/scene-13.html",
+    "renders/A/scene-14.html",
+    "renders/B/scene-1.html",
+    "renders/B/scene-2.html",
+    "renders/B/scene-3.html",
+    "renders/B/scene-4.html",
+    "renders/B/scene-5.html",
+    "renders/B/scene-6.html",
+    "renders/B/scene-7.html",
+    "renders/B/scene-8.html",
+    "renders/B/scene-9.html",
+    "renders/B/scene-10.html",
+    "renders/B/scene-11.html",
+    "renders/B/scene-12.html",
+    "renders/B/scene-13.html",
+    "renders/B/scene-14.html",
+    "renders/C/scene-1.html",
+    "renders/C/scene-2.html",
+    "renders/C/scene-3.html",
+    "renders/C/scene-4.html",
+    "renders/C/scene-5.html",
+    "renders/C/scene-6.html",
+    "renders/C/scene-7.html",
+    "renders/C/scene-8.html",
+    "renders/C/scene-9.html",
+    "renders/C/scene-10.html",
+    "renders/C/scene-11.html",
+    "renders/C/scene-12.html",
+    "renders/C/scene-13.html",
+    "renders/C/scene-14.html"
+  ],
+  "audio": [
+    {
+      "file": "renders/A/mix.m4a",
+      "start": 0,
+      "volume": 1
+    },
+    {
+      "file": "renders/B/mix.m4a",
+      "start": 25.6333,
+      "volume": 1
+    },
+    {
+      "file": "renders/C/mix.m4a",
+      "start": 49.6,
+      "volume": 1
+    }
+  ]
+}

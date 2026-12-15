@@ -1,0 +1,563 @@
+--- before/CLAUDE.md
++++ CLAUDE.md
+@@ -46,7 +46,7 @@
+ 
+ **7. Delivery.** Final files and A/B variants. Each variant differs in one real thing (hook, opening visual, proof or CTA), and you name it. Nothing is posted or sent anywhere. **GATE:** Runard accepts.
+ 
+-**8. Learn.** Log results and propose lessons. **GATE:** change no rule, skill or client file without Runard's OK.
++**8. Learn.** Log results with `result` (it proposes lessons to `learning/inbox.md`), add feedback with `lessons add`, run `lessons sweep`, and show Runard `lessons list`. **GATE:** change no rule, skill or client file without Runard's OK.
+ 
+ ## Reviewer
+ - Call the `reviewer` subagent with only: `Review jobs/<client>/<job>. Fix round N.` Never add your reasoning, plans or opinions.
+@@ -90,10 +90,10 @@
+ - Read only `clients/<this job's client>/`. Client rules stay there, never in general skills.
+ - Reuse footage only from the same client's jobs, and only after Runard's explicit OK for that clip.
+ - If the client isn't clear or has no folder, ask. Don't borrow another client's rules.
+-- Supplend: use the supplend skill too. Skills and plugins made for Supplend are only for Supplend jobs.
++- A client with its own skill (`.claude/skills/<client id>/`): load it too. Skills and plugins made for one client are only for that client's jobs.
+ 
+ ## Claims
+-- Reuse a claim without asking only if a person already approved that exact wording, including the Dutch. The approval is in the client's `claims.md`.
++- Reuse a claim without asking only if a person already approved that exact wording, including every translation. The approval is in the client's `claims.md`.
+ - Flag anything new or changed, even one word or a new translation. "It is on the client's site" is not approval.
+ - Never mark a claim approved unless Runard confirms that exact wording in chat.
+ - Regulated category (see the client's profile): list every claim for a human.
+@@ -102,11 +102,11 @@
+ 
+ ## Costs
+ - **Credits (Higgsfield, ElevenLabs, connectors too):** always ask Runard first, even for one test. An OK covers only that exact quote. Log what was used.
+-- **Supplend:** over 100 credits for a concept, Carlos has to say yes too.
++- **Client limits:** a client may need a second yes above a credit limit (its `rules.json` and profile). That comes on top of Runard's.
+ - **Claude plan:** ask before a live legacy run (about 6 to 9 calls).
+ 
+ ## What exists today
+-- **Works:** the tools below, the legacy commands, the skills above, the kapecut skill, the supplend skill, the job templates.
++- **Works:** the tools below, the legacy commands, the skills above, the kapecut skill, client skills, the job templates, the lessons inbox.
+ - **Tools** (`python agent.py <tool> <job>`, no Claude calls, all free except `buy`). `<job>` is `jobs/<client>/<job>` or an old project name:
+   - `check [--final]`: files complete, claims approved, no banned claim, no other client. Exit code 1 = fix it first. Run it at every gate, and with `--final` before anything is called final, also for CapCut.
+   - `render [--final]`, `mix`, `captions`: the cut in every ratio, `mix/`, `captions/`. They need `shotlist.json` and use the free voice.
+@@ -115,53 +115,24 @@
+   - `match`: compares the shot list with the descriptions in `clips.json` (never file names): matched, uncertain (Runard decides), missing (with cards). Writes `match.md`, `match.json`, `needed-clips.md`. It doesn't put footage in `clips/`: you trim a match into `clips/<clip id>.mp4` after looking at it.
+   - `kapecut`: refreshes the KapeCut projects, open Notes go to `fixes.md`. `pack`: the CapCut edit pack in `pack/`, with `HOW-TO.md` for Runard, the cards and a placeholder video per missing clip.
+   - `review [file]`: saves the Reviewer's reply as `review.json` and `review.md`. `check` fails when the fix round is over the limit.
+-  - `quote`, then Runard's yes, then `approve`, then `buy`. Run `approve` only after that yes. `carlos`, `spent`, `stills`, `notes` and `result` also take a job.
++  - `quote`, then Runard's yes, then `approve`, then `buy`. Run `approve` only after that yes. `spent`, `stills`, `notes` and `result` also take a job.
+ - **Final:** every spoken line must be in `claims.json` word for word and approved by Runard. The code can't hear or see claims inside footage or graphics, so list those yourself.
+-- **Not built yet:** transcription. Transcription will be a free local tool. When there is real footage with speech, ask Runard before installing it, then test its Dutch. Say so when a job needs one. Do that part by hand if you can, and never pretend a tool ran.
+-- **Results:** `python agent.py result <job> A spend=2400 roas=2.1`. For a job it goes in `JOB.md` and the job's `results.jsonl`.
++- **Not built yet:** transcription. Transcription will be a free local tool. When there is real footage with speech, ask Runard before installing it, then test it in the client's language. Say so when a job needs one. Do that part by hand if you can, and never pretend a tool ran.
++- **Results:** `python agent.py result <job> A spend=2400 impressions=40000 views_3s=12000 thruplays=4000 roas=2.1`. For a job it goes in `JOB.md` and the job's `results.jsonl`, then the code compares the ad with its sibling (same job, differs in one thing) and proposes a lesson to `learning/inbox.md`, or says exactly what is missing.
++- **Lessons:** `python agent.py lessons list | sweep | for <client> | approve|reject|retire|renew <id> --reason "..." | add ...`. Strength is counted by the code (1 result = weak signal, 2 to 3 = pattern, 4+ above the client's minimum spend = rule candidate). Run `approve` only after Runard's yes. A client's lesson goes only into `clients/<id>/lessons.md`; a general skill only with `--general --to <skill>` when Runard says it is general, and only with no client words in it. Every approve, retire and renew writes a backup and a `CHANGELOG.md` line. Run `sweep` at step 8: it marks old proposals expired and lists old lessons and skills to renew or retire. Nothing is deleted.
++- **Lessons per job:** use only `python agent.py lessons for <this job's client>` (its own approved lessons plus approved general ones), never another client's `lessons.md`.
+ 
+-## Legacy: the 8-agent run (until step 9)
+-```
+-python agent.py ad "C012, the pedicure gave up on me, 30s" --demo    # free: example words, placeholder clips
+-python agent.py ad --file brief.txt --source Carlos   # a brief from Carlos or Thomas, followed as written
+-python agent.py continue <project>                    # redo what changed (--from hooks: that step and the rest, --live: take a demo live)
+-python agent.py reuse <project> <target-clip> <number>   # Runard approved this earlier clip
+-python agent.py skip-reuse <project> <target-clip>    # no reuse for this shot
+-python agent.py stills <project> [names]              # Runard looked at these stills, they may be animated
+-python agent.py approve <project>                     # OK the quote that was just shown
+-python agent.py carlos <project> yes                  # Carlos said yes to a total over the limit
+-python agent.py spent <project> nano_banana_pro 3 6   # log credits used by hand: model, count, credits
+-python agent.py qa <project> A nail=pass voice=fail   # record what Runard saw or heard
+-python agent.py result <project> A spend=2400 roas=2.1   # winner, mid or loser
+-python agent.py status <project> | notes <project> | open <project> | chat | office | doctor
+-```
+-**Approvals**
++## Legacy: the one-command run (until step 9)
++Only when Runard asks for it or types its command, and only for the client set in `config.json`. Its commands, files and client rules are in `clients/<client>/LEGACY.md`. Read that file first.
+ - `--yes` only after Runard said yes to that run in this chat. `--demo` is free. `--no-open` keeps folders closed.
+-- With keys set, a run stops at `waiting` with items x price = total. Run `approve` only after Runard's yes to that quote. If a file changed, `continue` shows a new quote.
+-- Over `carlos_limit` in `clients/supplend/rules.json` (100 credits, all projects of the concept added up), nothing is bought until Runard says Carlos said yes. Then run `carlos <project> yes`, and approve separately.
+-- Stills first: made by hand in Higgsfield, saved in `stills/`. Run `stills` only after Runard looked at them. Kling animates only approved stills.
+-- Nothing is posted to ClickUp, Drive, Frame, Slack or Meta.
+-
+-**Files in `projects/<name>/`**
+-- In order: `brief.json`, `plan.md`, `strategy.md`, `hooks.md` (every ticked `[x]` hook becomes an ad), `scripts.md` (Dutch `| EN:` English, only the Dutch is spoken), `shotlist.json`, `prompts.json`, `shots.md`, `audio/`, `clips/`, `renders/<ad>/`, `review.md`, `report.md`, `clickup.md`. `STATUS.md` is the credit log.
+-- To change something, edit that step's file and run `continue`. Edited text files are kept. Old files go to `.history/`.
+-- Own material wins: put it in `clips/` under the name in `shots.md`, or in `audio/` under the line's name. No shot is over 3 seconds. A `-talk` clip holds the whole line and its sound becomes the voice.
+-- Stop with Ctrl+C or the office's Stop button, then `continue`. If a run fails, read the error or `status.json` and fix the cause first.
+-- Ads from before the Supplend rebuild (like demo-glowmug) still open and re-edit, but are not rewritten or spent on.
+-
+-**KapeCut**
+-- `projects/<name>` shows all ads after each other and is remade on every edit, so change the Scenes, not its `project.json`. Each `renders/<ad>` folder is its own project: fix Notes and export there, with the kapecut skill (do its Connect step first).
+-- Once a KapeCut project is edited, later runs leave it alone and make `A_v2`. Say so when that happens.
+-- A Note about words or a shot belongs in `scripts.md`, `hooks.md` or `prompts.json`, then `continue`.
+-
+-**Client files and office**
+-- The agents read `clients/supplend/` on every run. `rules.json` holds what the code checks. Change a rule there, not in the code, and only with Runard's OK. `brand/` is the old copy and is not read.
+-- Prices and dates can be old. Recheck them on the site before an ad uses them.
++- A run with keys stops at `waiting` with items x price = total. Run `approve` only after Runard's yes to that quote.
++- A client's extra spend limit in its `rules.json` applies on top: nothing is bought until its approver said yes too.
++- Nothing is posted anywhere.
+ - `python agent.py office` opens the 3D office. Use the crew names from `office/team.json`.
+ 
+ ## Code map
+ - `agent.py`: commands. `agents/<name>.md`: prompt, with `{{x}}` filled from the client's `rules.json`. `agents/<name>.py`: its code.
+-- `vagent/`: `tools.py` the Producer's tools, `check.py` the checker, `client.py` loads the client, `studio.py` runs the steps, `spend.py` quotes and credits, `chat.py` office chat, `core.py` defaults, `media.py` ffmpeg, `kapecut.py` timelines, `status.py` live status, `providers/` Claude, Higgsfield and ElevenLabs.
++- `vagent/`: `tools.py` the Producer's tools, `check.py` the checker, `client.py` loads the client and its lessons, `learning.py` the lessons inbox, `studio.py` runs the steps, `spend.py` quotes and credits, `chat.py` office chat, `core.py` defaults, `media.py` ffmpeg, `kapecut.py` timelines, `status.py` live status, `providers/` Claude, Higgsfield and ElevenLabs.
+ - Keys are in `.env`, which Runard fills in (no key = placeholder). `config.json`: client, models and prices. It wins over the client's `rules.json`.
+ - `office/`: `server.py`, `js/world.js` room, `js/chibi.js` characters, `js/main.js` behaviour, `js/brand.js` brand.
+ - Backups: `_backup/`.
+--- before/agent.py
++++ agent.py
+@@ -13,7 +13,7 @@
+   python agent.py qa <project> A nail=pass voice=fail    record what you saw or heard (no marks = show the checklist)
+   python agent.py status [project]               where things are and what needs you
+   python agent.py notes <project>                open KapeCut notes
+-  python agent.py result <project> A spend=2400 roas=2.1    log how an ad did (winner, mid or loser)
++  python agent.py result <project> A spend=2400 roas=2.1    log how an ad did (winner, mid or loser). For a job it may propose a lesson
+   python agent.py open <project>                 open the ad's folder, and KapeCut if it is closed
+   python agent.py office                         open the 3D studio
+   python agent.py doctor                         check tools and accounts
+@@ -34,6 +34,12 @@
+   python agent.py buy <job>                      spend credits, only on the exact quote Runard approved
+ 
+ carlos, spent, stills, notes and result also take a job.
++
++Lessons (proposals wait in learning/inbox.md; approve writes them, with a backup and a CHANGELOG.md line):
++  python agent.py lessons list | sweep | for <client>
++  python agent.py lessons approve L001 --reason "..." [--general --to .claude/skills/<skill>/SKILL.md]
++  python agent.py lessons reject|retire|renew L001 --reason "..."
++  python agent.py lessons add --scope client:<id>|general --source feedback|research --kind lesson|spec|trend --evidence "..." --text "..." [--to ...]
+ """
+ import argparse
+ import shutil
+@@ -205,8 +211,24 @@
+ 
+ def cmd_result(a):
+     from vagent.tools import log_result
+-    r = log_result(open_work(a.project), a.ad, dict(m.split("=", 1) for m in a.metrics if "=" in m), a.note)
++    p = open_work(a.project)
++    r = log_result(p, a.ad, dict(m.split("=", 1) for m in a.metrics if "=" in m), a.note)
+     print(f"Logged for ad {r['variant']}: {r['hook']}. {r['label'].capitalize()}.")
++    if p.job:
++        from vagent.learning import from_result
++        print("\n".join(from_result(p, r)))
++
++
++def cmd_lessons(a):
++    from vagent import learning
++    if a.action in ("approve", "reject", "retire", "renew") and not a.id:
++        raise AgentError(f"Say which lesson: lessons {a.action} L001 --reason \"...\"")
++    out = {"list": lambda: learning.listing(), "sweep": lambda: learning.sweep(),
++           "for": lambda: learning.applies(a.id) or [f"No approved lessons for {a.id} yet."],
++           "approve": lambda: learning.approve(a.id, a.reason, a.general, a.to), "reject": lambda: learning.reject(a.id, a.reason),
++           "retire": lambda: learning.retire(a.id, a.reason), "renew": lambda: learning.renew(a.id, a.reason),
++           "add": lambda: learning.add(a.scope, a.source, a.kind, a.evidence, a.text, a.to)}[a.action]()
++    print("\n".join(out))
+ 
+ 
+ def cmd_open(a):
+@@ -273,6 +295,9 @@
+     add("status", cmd_status, arg("project", nargs="?"))
+     add("notes", cmd_notes, arg("project", nargs="?"))
+     add("result", cmd_result, arg("project"), arg("ad"), arg("metrics", nargs="*"), arg("--note", default=""))
++    add("lessons", cmd_lessons, arg("action", choices=["list", "approve", "reject", "retire", "renew", "sweep", "add", "for"]), arg("id", nargs="?", help="lesson id, or the client id for 'for'"),
++        arg("--reason", default=""), arg("--general", action="store_true", help="Runard says this lesson is general (no client words allowed)"), arg("--to", help="target file, a general skill's SKILL.md"),
++        arg("--scope", default=""), arg("--source", default="feedback"), arg("--kind", default="lesson"), arg("--evidence", default=""), arg("--text", default=""))
+     add("open", cmd_open, arg("project"), arg("ad", nargs="?"))
+     final = arg("--final", action="store_true", help="the version that will be published")
+     files = arg("files", nargs="*")
+--- before/vagent/client.py
++++ vagent/client.py
+@@ -1,27 +1,46 @@
+-"""One client: clients/<id>/ holds its rules (rules.json), example words for demo runs (demo.json), knowledge (.md files) and shared assets/."""
+-import json
+-from pathlib import Path
+-
+-CLIENTS = Path(__file__).resolve().parent.parent / "clients"
+-CUT = "<!-- agents stop reading here -->"  # what comes after this line in a .md file is for people only
+-
+-
+-class Client:
+-    def __init__(self, client_id):
+-        self.id, self.dir = client_id, CLIENTS / client_id
+-        self.assets, self.rules = self.dir / "assets", self.json("rules.json")
+-
+-    def json(self, name):
+-        try:
+-            return json.loads((self.dir / name).read_text(encoding="utf-8-sig"))
+-        except ValueError as e:
+-            raise ValueError(f"clients/{self.id}/{name} is not valid JSON ({e})") from None
+-
+-    def text(self, name):
+-        """A knowledge file, read fresh so an edit counts on the next run."""
+-        f = self.dir / self.rules["files"].get(name, f"{name}.md")
+-        return f.read_text(encoding="utf-8-sig").split(CUT)[0].strip()
+-
+-
+-def load(client_id="supplend"):
+-    return Client(client_id)
++"""One client: clients/<id>/ holds its rules (rules.json), example words for demo runs (demo.json), knowledge (.md files) and shared assets/."""
++import json
++import re
++from pathlib import Path
++
++CLIENTS = Path(__file__).resolve().parent.parent / "clients"
++CUT = "<!-- agents stop reading here -->"  # what comes after this line in a .md file is for people only
++
++# client words that may never be in a general skill, CLAUDE.md or a general lesson
++LEAK = re.compile(r"supplend|kalknagel|nagel|nail fungus|pen 2\.0|carlos|thomas|teep|tea tree|gezondheidsweek|kuntazweg|resultaat verschilt", re.I)
++CODES = re.compile(r"\b(PAV|CHR|THO|CAR)\b")  # capitals only, "car" is a normal word
++
++
++def leaks(text):
++    return [m[0] for p in (LEAK, CODES) for m in p.finditer(text)]
++
++
++class Client:
++    def __init__(self, client_id):
++        self.id, self.dir = client_id, CLIENTS / client_id
++        self.assets, self.rules = self.dir / "assets", self.json("rules.json")
++
++    def json(self, name):
++        try:
++            return json.loads((self.dir / name).read_text(encoding="utf-8-sig"))
++        except ValueError as e:
++            raise ValueError(f"clients/{self.id}/{name} is not valid JSON ({e})") from None
++
++    def text(self, name):
++        """A knowledge file, read fresh so an edit counts on the next run."""
++        f = self.dir / self.rules["files"].get(name, f"{name}.md")
++        return f.read_text(encoding="utf-8-sig").split(CUT)[0].strip()
++
++
++def load(client_id="supplend"):
++    return Client(client_id)
++
++
++
++def lessons(client_id, clients=CLIENTS):
++    """The approved, not retired lessons of one client, from clients/<id>/lessons.md. Never another client's."""
++    f = Path(clients) / client_id / "lessons.md"
++    rows = [[c.strip() for c in line.strip().strip("|").split("|")] for line in f.read_text(encoding="utf-8-sig").splitlines()
++            if re.match(r"\| L\d+ \|", line)] if f.exists() else []
++    return [{"id": r[0], "added": r[1], "expires": r[2], "status": r[3], "text": r[4], "evidence": r[5]} for r in rows if len(r) >= 6 and r[3] == "approved"]
++
+--- before/tests/test_skills.py
++++ tests/test_skills.py
+@@ -1,70 +1,63 @@
+-import re
+-import unittest
+-from pathlib import Path
+-
+-ROOT = Path(__file__).resolve().parent.parent
+-SKILLS = ROOT / ".claude/skills"
+-CLIENT_SKILLS = {"supplend"}
+-GENERAL = sorted(d for d in SKILLS.iterdir() if d.is_dir() and d.name not in CLIENT_SKILLS)
+-FIRST_BATCH = set("""hooks pacing editing captions sound storytelling claims-check color generation footage-logging references
+-style-ugc style-ecommerce style-direct-response format-short-vertical
+-method-hook-body-cta method-problem-solution method-demo client-profile""".split())
+-
+-# client words that may never be in a general skill
+-LEAK = re.compile(r"supplend|kalknagel|nagel|nail fungus|pen 2\.0|carlos|thomas|teep|tea tree|gezondheidsweek|kuntazweg|resultaat verschilt", re.I)
+-CODES = re.compile(r"\b(PAV|CHR|THO|CAR)\b")  # capitals only, "car" is a normal word
+-
+-
+-def leaks(text):
+-    return [m[0] for p in (LEAK, CODES) for m in p.finditer(text)]
+-
+-
+-def split(d):
+-    m = re.match(r"---\n(.*?)\n---\n(.*)", (d / "SKILL.md").read_text(encoding="utf-8"), re.S)
+-    return (dict(line.split(": ", 1) for line in m[1].splitlines()), m[2]) if m else ({}, "")
+-
+-
+-class SkillTests(unittest.TestCase):
+-    def test_first_batch_is_there(self):
+-        self.assertEqual(FIRST_BATCH - {d.name for d in GENERAL}, set())
+-
+-    def test_no_client_words_in_general_skills(self):
+-        for f in (f for d in GENERAL for f in d.rglob("*") if f.is_file()):
+-            with self.subTest(file=f.relative_to(SKILLS).as_posix()):
+-                self.assertEqual(leaks(f.read_text(encoding="utf-8")), [])
+-
+-    def test_the_leak_check_catches_leaks(self):
+-        for bad in ("Ask CARLOS", "Kalknagels", "editor code PAV", "Resultaat verschilt per persoon"):
+-            self.assertTrue(leaks(bad), bad)
+-        self.assertEqual(leaks("a car in a snail race"), [])
+-
+-    def test_frontmatter(self):
+-        for d in [*GENERAL, *(SKILLS / c for c in CLIENT_SKILLS)]:
+-            with self.subTest(skill=d.name):
+-                head, _ = split(d)
+-                self.assertEqual(head.get("name"), d.name)
+-                self.assertIn("Use ", head.get("description", ""))  # says when
+-                self.assertLessEqual(len(head["description"]), 1024)
+-
+-    def test_body(self):
+-        for d in GENERAL:
+-            with self.subTest(skill=d.name):
+-                body = split(d)[1]
+-                self.assertLess(len(body.splitlines()), 120)
+-                rules = re.search(r"^## Rules\n(.*?)^## ", body, re.M | re.S)
+-                numbers = [int(n) for n in re.findall(r"^(\d+)\. ", rules[1], re.M)]
+-                self.assertGreaterEqual(len(numbers), 3)
+-                self.assertEqual(numbers, list(range(1, len(numbers) + 1)))
+-                self.assertRegex(body, r"(?m)^## QA checks this adds\n- \[ \] ")
+-                self.assertRegex(body, r"Updated: \d{4}-\d\d-\d\d\. Review by: \d{4}-\d\d-\d\d\.")
+-
+-    def test_links_go_one_level_deep(self):
+-        for d in GENERAL:
+-            for link in re.findall(r"\]\((?!https?:)([^)]+)\)", split(d)[1]):
+-                with self.subTest(skill=d.name, link=link):
+-                    self.assertTrue((d / link).is_file())
+-                    self.assertNotRegex((d / link).read_text(encoding="utf-8"), r"\]\((?!https?:)")
+-
+-
+-if __name__ == "__main__":
+-    unittest.main()
++import re
++import unittest
++from pathlib import Path
++
++from vagent.client import leaks
++
++ROOT = Path(__file__).resolve().parent.parent
++SKILLS = ROOT / ".claude/skills"
++CLIENT_SKILLS = {"supplend"}
++GENERAL = sorted(d for d in SKILLS.iterdir() if d.is_dir() and d.name not in CLIENT_SKILLS)
++FIRST_BATCH = set("""hooks pacing editing captions sound storytelling claims-check color generation footage-logging references
++style-ugc style-ecommerce style-direct-response format-short-vertical
++method-hook-body-cta method-problem-solution method-demo client-profile""".split())
++
++def split(d):
++    m = re.match(r"---\n(.*?)\n---\n(.*)", (d / "SKILL.md").read_text(encoding="utf-8"), re.S)
++    return (dict(line.split(": ", 1) for line in m[1].splitlines()), m[2]) if m else ({}, "")
++
++
++class SkillTests(unittest.TestCase):
++    def test_first_batch_is_there(self):
++        self.assertEqual(FIRST_BATCH - {d.name for d in GENERAL}, set())
++
++    def test_no_client_words_in_general_skills(self):
++        for f in (f for d in GENERAL for f in d.rglob("*") if f.is_file()):
++            with self.subTest(file=f.relative_to(SKILLS).as_posix()):
++                self.assertEqual(leaks(f.read_text(encoding="utf-8")), [])
++
++    def test_the_leak_check_catches_leaks(self):
++        for bad in ("Ask CARLOS", "Kalknagels", "editor code PAV", "Resultaat verschilt per persoon"):
++            self.assertTrue(leaks(bad), bad)
++        self.assertEqual(leaks("a car in a snail race"), [])
++
++    def test_frontmatter(self):
++        for d in [*GENERAL, *(SKILLS / c for c in CLIENT_SKILLS)]:
++            with self.subTest(skill=d.name):
++                head, _ = split(d)
++                self.assertEqual(head.get("name"), d.name)
++                self.assertIn("Use ", head.get("description", ""))  # says when
++                self.assertLessEqual(len(head["description"]), 1024)
++
++    def test_body(self):
++        for d in GENERAL:
++            with self.subTest(skill=d.name):
++                body = split(d)[1]
++                self.assertLess(len(body.splitlines()), 120)
++                rules = re.search(r"^## Rules\n(.*?)^## ", body, re.M | re.S)
++                numbers = [int(n) for n in re.findall(r"^(\d+)\. ", rules[1], re.M)]
++                self.assertGreaterEqual(len(numbers), 3)
++                self.assertEqual(numbers, list(range(1, len(numbers) + 1)))
++                self.assertRegex(body, r"(?m)^## QA checks this adds\n- \[ \] ")
++                self.assertRegex(body, r"Updated: \d{4}-\d\d-\d\d\. Review by: \d{4}-\d\d-\d\d\.")
++
++    def test_links_go_one_level_deep(self):
++        for d in GENERAL:
++            for link in re.findall(r"\]\((?!https?:)([^)]+)\)", split(d)[1]):
++                with self.subTest(skill=d.name, link=link):
++                    self.assertTrue((d / link).is_file())
++                    self.assertNotRegex((d / link).read_text(encoding="utf-8"), r"\]\((?!https?:)")
++
++
++if __name__ == "__main__":
++    unittest.main()
+--- before/docs/redesign.md
++++ docs/redesign.md
+@@ -166,6 +166,18 @@
+ - **Pack:** `HOW-TO.md` (files, steps for CapCut desktop, export per ratio, the cards), `edit.md`, `needed-clips.md`, `needed/NN-<clip>.mp4` placeholders, voice, captions, music, effects, `safe-area_<ratio>.png` guides.
+ - **Tested** on synthetic drawn footage only (7 of 7 sorted right). Accuracy on real phone footage is not tested yet.
+ 
++## Learning loop (step 7)
++Code in `vagent/learning.py` (and `lessons()`, `leaks()` in `vagent/client.py`), commands in `agent.py`, tests in `tests/test_learning.py`, evidence in `_step7/`.
++- **Inbox:** every proposed lesson lands in `learning/inbox.md` first: id, added, expires, kind, scope (`client:<id>` or `general`), source (feedback, results, research), key, results, lowest spend, min spend, strength, evidence, change file, change text, decided, reason. Status: proposed, approved, rejected, expired, retired. Nothing is deleted.
++- **Strength** is counted by the code: 1 result = weak signal, 2 to 3 = pattern, 4+ with every result above the client's minimum spend = rule candidate. A new result with the same key (for example `hook_rate|hook_type|mistake>question`) is added to the open proposal instead of making a new one.
++- **result feeds it:** after logging, `result` compares the ad with a sibling in the same job that differs in one thing only (hook, opening visual or body, from `shotlist.json`). Hook and opening visual compare hook rate (3s views / impressions); body compares hold rate (thruplays / 3s views). Too thin = no lesson, with the exact reason: under the client's minimum spend (`result_labels.loser_spend`, €500 for Supplend), under 1,000 impressions, no hook rate or hold rate, no sibling with a result, or less than 20% apart. Lessons come only from jobs, not legacy projects.
++- **Defaults that are guesses:** 1,000 impressions and 20% apart are code defaults (`DEFAULTS` in `learning.py`). A client's `rules.json` can override them under `learning`. Not set for Supplend yet: Runard's call.
++- **Approve** (`lessons approve <id> --reason`), only after Runard's yes: client scope goes only into `clients/<id>/lessons.md` (a row with id, added, expires, status, lesson, evidence). A general skill only with `--general --to .claude/skills/<skill>/SKILL.md`, never a client's own skill, and only when the text passes the leak check (the `tests/test_skills.py` word list plus every client's id, name and approver). Each approve, retire and renew makes a backup in `learning/backups/` and a line in `CHANGELOG.md`.
++- **Expiry:** lessons 12 months, platform specs 6 months, trends 30 days. `lessons sweep` marks old proposals `expired` and lists approved lessons in `clients/*/lessons.md` and skills, and skills past their "Review by" date, as needs renew or retire. `renew` and `retire` act on Runard's word.
++- **Isolation:** a job uses `lessons for <client>`: that client's approved lessons and approved general ones. Tested with the demo-luma fixture.
++- **CLAUDE.md** names no client now. The Supplend legacy run and Supplend-only lines moved to `clients/supplend/LEGACY.md`. A test keeps it that way.
++- **Evidence:** `clients/supplend/evidence.md` classifies 62 rules as AUDIT (15), CARLOS/CLIENT (25), RESEARCH (4) or GUESS (18). Guesses are marked "(guess, untested)" in `profile.md`; no rule was changed.
++
+ ## Build plan
+ | Step | What | Status |
+ |---|---|---|
+@@ -176,7 +188,7 @@
+ | 4 | Skills, including reference scouting | built, waiting for Runard's OK |
+ | 5 | Reviewer | built, waiting for Runard's OK |
+ | 6 | NEEDED CLIP cards, footage matching and the CapCut edit pack | built, waiting for Runard's OK |
+-| 7 | Learning loop: inbox, approval list, CHANGELOG, expiry dates | not started |
++| 7 | Learning loop: inbox, approval list, CHANGELOG, expiry dates | built, waiting for Runard's OK |
+ | 8 | Office chat status-only | not started |
+ | 9 | Test 3 real jobs, then ask Runard before retiring the old pipeline | not started |
+ 
+--- before/clients/supplend/lessons.md
++++ clients/supplend/lessons.md
+@@ -1,5 +1,6 @@
+ # Lessons: Supplend
+-What we learned from feedback and results. Empty for now. The agents don't read this file yet.
++Lessons Runard approved, from feedback and results. Only `python agent.py lessons approve` writes rows here; proposals wait in `learning/inbox.md` first.
++Rows are never deleted: `python agent.py lessons sweep` lists expired ones to renew or retire. The legacy agents don't read this file.
+ 
+-| Date | Ad | What happened | Lesson | Source |
+-|---|---|---|---|---|
++| Id | Added | Expires | Status | Lesson | Evidence |
++|---|---|---|---|---|---|
+--- before/clients/supplend/profile.md
++++ clients/supplend/profile.md
+@@ -1,5 +1,5 @@
+ # Client profile: Supplend
+-A summary for people. The code reads `rules.json`, the agents read the files listed there under `knows`.
++A summary for people. Where each rule comes from: `evidence.md`. "(guess, untested)" = no evidence in the files yet. The code reads `rules.json`, the agents read the files listed there under `knows`.
+ 
+ - **Name and id:** Supplend, `supplend`
+ - **Decides and approves:** Carlos Leeseman (concepts, concept numbers, claims, finished ads). Thomas Just also writes briefs. See `team.md`
+@@ -11,7 +11,7 @@
+ - **Visuals:** phone POV, natural light, real skin. A cut every 2 to 3 seconds. Large white captions with a dark outline. See `production.md`
+ 
+ ## Must always
+-- Nail on the first frame
++- Nail on the first frame (guess, untested): the audit backs the first 3 seconds
+ - Pen 2.0 clicked and brushed on the nail (Trigger ads are the exception)
+ - No shot over 3 seconds
+ - "Resultaat verschilt per persoon" on real results
+@@ -19,7 +19,7 @@
+ - Say which TEEP stage it is, with a landing page that tells the same story
+ 
+ ## Never
+-- Humor, shaming, or opening with the offer
++- Humor, shaming (guess, untested), or opening with the offer
+ - Banned claims (`claims.md`), invented proof or invented concept numbers
+ - AI people posing as a customer, pedicurist or doctor
+ - Old pen footage, or a logo in the first 3 seconds
+@@ -31,20 +31,20 @@
+ - Carlos decides the strategy and approves ads. Fill gaps with suggestions and extra hooks, never replace his strategy
+ - A brief from Carlos or Thomas is followed as written. Point out conflicts
+ - Runard doesn't read Dutch: give the English meaning with every Dutch line, customer quotes too
+-- Test for everything: would a Dutch person over 45 believe it and feel respected?
++- Test for everything: would a Dutch person over 45 believe it and feel respected? (guess, untested)
+ 
+ **Strategy**
+ - From insight to ad: the moment, their own words, the TEEP stage, the ad, the page
+ - One TEEP stage per ad. Plan 70% proven and 30% new. Per 10 concepts: 2 Trigger, 3 Exploration, 3 Evaluation, 2 Purchase. Say where a concept helps or hurts this
+ 
+ **Hooks**
+-- Dutch, calm, "je", words a person over 45 uses with a friend. 12 words or fewer
+-- Mistake hooks first: something they do wrong, or why it keeps coming back. Then question, bold claim, problem, POV, testimonial
+-- The nail is visible in the first second. No jokes, shaming, price or deal
++- Dutch, calm, "je", words a person over 45 uses with a friend. 12 words or fewer (guess, untested)
++- Mistake hooks first: something they do wrong, or why it keeps coming back. Then question, bold claim, problem, POV, testimonial (this order: guess, untested)
++- The nail is visible in the first second (guess, untested). No jokes, shaming, price or deal
+ 
+ **Script**
+-- Natural spoken Dutch, short sentences. Write "tea tree olie" and check every spelling
+-- Beats: mistake, root story, pen demo, proof, CTA. The 15s cut may skip root and proof, never the demo
++- Natural spoken Dutch, short sentences (guess, untested). Write "tea tree olie" and check every spelling
++- Beats: mistake, root story, pen demo, proof, CTA. The 15s cut may skip root and proof, never the demo (order and 15s rule: guess, untested)
+ - Demo: click, twist, a thin layer up to the nagelriem (cuticle), twice a day
+ - Proof is a true fact from the brand files or the brief
+ - CTA per stage: Exploration to read or find out, Evaluation to the proof or guarantee, Purchase to the deal. A price only in Purchase ads
+@@ -52,22 +52,22 @@
+ - Neutral narrator. Never "I had this too", "my customers" or "as a pedicurist" unless the brief names the real person
+ 
+ **Shots**
+-- The first clip of every hook shows the nail. The demo shows Pen 2.0 clicked, twisted and brushed
+-- Something changes every 2 to 3 seconds. Nail and pen in the upper middle of the frame
+-- Kinds: nail, pen, talking (real person or HeyGen presenter), result (a real customer's nail over time), root (inside the nail), life, graphic
++- The first clip of every hook shows the nail (guess, untested). The demo shows Pen 2.0 clicked, twisted and brushed
++- Something changes every 2 to 3 seconds. Nail and pen in the upper middle of the frame (guess, untested)
++- Kinds (guess, untested): nail, pen, talking (real person or HeyGen presenter), result (a real customer's nail over time), root (inside the nail), life, graphic
+ - Library first. AI mainly for what nobody can film, like the root, and only a few shots per ad. Results are always real
+-- Problem shots look like a phone filmed POV on a bed or sofa. For AI pen shots, send the Pen 2.0 packshot as reference
++- Problem shots look like a phone filmed POV on a bed or sofa. For AI pen shots, send the Pen 2.0 packshot as reference (guess, untested)
+ 
+ **Sound and edit**
+ - A Dutch, calm, human voice carries the ad
+-- Music is a soft bed nobody notices: warm, slow, instrumental, no lead melody, no vocals, no drop
+-- The real pen click is the only sound effect, and it is clearly heard
+-- Calm pace. Captions at most 5 words a line, inside the 4:5 area
++- Music is a soft bed nobody notices: warm, slow, instrumental, no lead melody, no vocals, no drop (guess, untested)
++- The real pen click is the only sound effect, and it is clearly heard (guess, untested)
++- Calm pace (guess, untested). Captions at most 5 words a line, inside the 4:5 area
+ - KapeCut gets separate voice, music and click tracks
+ 
+ **Review**
+ - Explain in English and quote the Dutch
+-- Hook: would a Dutch person over 45 with this problem stop? CTA: is the next step clear, and does it fit the TEEP stage?
++- Hook: would a Dutch person over 45 with this problem stop? (guess, untested) CTA: is the next step clear, and does it fit the TEEP stage?
+ - Check the Dutch like a careful native proofreader
+ 
+ ## Offers (recheck on the site before using one)
+--- before/.claude/skills/client-profile/SKILL.md
++++ .claude/skills/client-profile/SKILL.md
+@@ -1,29 +1,29 @@
+----
+-name: client-profile
+-description: Loads one client's rules, claims and files for a job, and no other client's. Use first in every job, before any brief, idea or check, and whenever the client changes or isn't clear.
+----
+-
+-# Client profile
+-Updated: 2026-12-08. Review by: 2027-06-08.
+-
+-## Rules
+-1. Get the client id from `client:` in the job's `brief.yaml`. No job yet: take it from Runard's request.
+-2. Read only `clients/<that id>/`. Never open, list or search another client's folder, jobs or projects, not even for an example.
+-3. Don't search all of `clients/`, `jobs/` or `projects/`. Search inside this client's folder.
+-4. No folder, or not sure which client? Stop and ask Runard. Never borrow another client's rules.
+-5. Start with `profile.md` and `claims.md`. Then open only what the task needs, such as product, customer, production, lessons or `rules.json`.
+-6. Use a client's own skill only when its name is this job's client. The same goes for installed plugins made for one client.
+-7. When rules conflict, follow the order in `CLAUDE.md`, and say what was overridden.
+-8. Tell Runard what is missing from the profile: regulated or not, approver, never-list, offers, safe area.
+-9. Offers and prices need a recent check date. Recheck them before use.
+-10. Client rules stay in the client's folder. Change them only with Runard's OK.
+-
+-## QA checks this adds
+-- [ ] The client id matches `brief.yaml`
+-- [ ] No file, name, product, rule or claim from another client
+-- [ ] The client's must-always and never lists are followed
+-- [ ] Offers have a recent check date
+-- [ ] Overrides are written in `JOB.md`
+-
+-## Sources
+-- House rules from the earlier agent team, general parts only (`docs/redesign.md`, 8 Dec 2026).
++---
++name: client-profile
++description: Loads one client's rules, claims and files for a job, and no other client's. Use first in every job, before any brief, idea or check, and whenever the client changes or isn't clear.
++---
++
++# Client profile
++Updated: 2026-12-08. Review by: 2027-06-08.
++
++## Rules
++1. Get the client id from `client:` in the job's `brief.yaml`. No job yet: take it from Runard's request.
++2. Read only `clients/<that id>/`. Never open, list or search another client's folder, jobs or projects, not even for an example.
++3. Don't search all of `clients/`, `jobs/` or `projects/`. Search inside this client's folder.
++4. No folder, or not sure which client? Stop and ask Runard. Never borrow another client's rules.
++5. Start with `profile.md` and `claims.md`. Then open only what the task needs, such as product, customer, production, lessons or `rules.json`. For lessons run `python agent.py lessons for <id>`: this client's approved lessons and the approved general ones, never another client's.
++6. Use a client's own skill only when its name is this job's client. The same goes for installed plugins made for one client.
++7. When rules conflict, follow the order in `CLAUDE.md`, and say what was overridden.
++8. Tell Runard what is missing from the profile: regulated or not, approver, never-list, offers, safe area.
++9. Offers and prices need a recent check date. Recheck them before use.
++10. Client rules stay in the client's folder. Change them only with Runard's OK.
++
++## QA checks this adds
++- [ ] The client id matches `brief.yaml`
++- [ ] No file, name, product, rule or claim from another client
++- [ ] The client's must-always and never lists are followed
++- [ ] Offers have a recent check date
++- [ ] Overrides are written in `JOB.md`
++
++## Sources
++- House rules from the earlier agent team, general parts only (`docs/redesign.md`, 8 Dec 2026).

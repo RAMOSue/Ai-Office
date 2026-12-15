@@ -1,0 +1,21 @@
+=== missing field (audience removed from brief.yaml)
+
+> python agent.py check jobs/supplend/demo-fail
+FAIL: brief.yaml: required field 'audience' is missing or empty
+Check FAILED: 1 problems (draft) for demo-fail
+exit code: 1
+
+=== unapproved claims, final export
+
+> python agent.py render jobs/supplend/demo-fail --final
+Stopped: final export refused, nothing was rendered:
+  FINAL BLOCKED: claim "De grootste fout bij kalknagels? Te vroeg stoppen." (The biggest mistake with kalknagels? Stopping too early.) has status 'needs review', not 'approved'
+  FINAL BLOCKED: claim "Veel mensen smeren een paar weken en stoppen dan." (Many people treat it for a few weeks and then stop.) has status 'needs review', not 'approved'
+  FINAL BLOCKED: claim "Maar een nagel groeit langzaam, vanuit de wortel." (But a nail grows slowly, from the root.) has status 'needs review', not 'approved'
+  FINAL BLOCKED: claim "Een hele teennagel doet daar acht tot tien maanden over." (A whole toenail takes eight to ten months.) has status 'needs review', not 'approved'
+  FINAL BLOCKED: claim "Klik, draai, en een dun laagje op de nagel." (Click, twist, and a thin layer on the nail.) has status 'needs review', not 'approved'
+  FINAL BLOCKED: claim "Tot aan de nagelriem. Twee keer per dag." (Up to the cuticle. Twice a day.) has status 'needs review', not 'approved'
+  FINAL BLOCKED: claim "Bekijk via de link hoeveel pennen jij nodig hebt." (See through the link how many pens you need.) has status 'needs review', not 'approved'
+  FINAL BLOCKED: claim "Waarom komt die kalknagel steeds terug?" (Why does that kalknagel keep coming back?) has status 'needs review', not 'approved'
+  FINAL BLOCKED: claim "Al van alles geprobeerd tegen je kalknagel?" (Tried everything against your kalknagel already?) has status 'needs review', not 'approved'
+exit code: 1

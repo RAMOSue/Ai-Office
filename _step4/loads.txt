@@ -1,0 +1,229 @@
+===== _step4/a1-supplend.jsonl
+TEXT leaks: ['Supplend']
+I'll load Supplend's profile and rules first, then check the brief against them.
+Skill {"skill": "client-profile", "args": "supplend"}
+   result has client words: ['supplend']
+Skill {"skill": "supplend"}
+   result has client words: ['supplend']
+   result has client words: ['Carlos', 'Supplend', 'TEEP', 'Thomas', 'nagel', 'supplend']
+Read {"file_path": "C:\\Users\\LENOVO\\Desktop\\Agent\\templates\\job\\brief.yaml"}
+Glob {"pattern": "clients/supplend/**/*"}
+   result has client words: ['nagel', 'supplend']
+Glob {"pattern": "jobs/supplend/**/*"}
+   result has client words: ['supplend']
+Read {"file_path": "C:\\Users\\LENOVO\\Desktop\\Agent\\clients\\supplend\\profile.md"}
+   result has client words: ['Carlos', 'Gezondheidsweek', 'Nagel', 'Pen 2.0', 'Resultaat verschilt', 'Supplend', 'TEEP', 'Thomas']
+Read {"file_path": "C:\\Users\\LENOVO\\Desktop\\Agent\\clients\\supplend\\claims.md"}
+   result has client words: ['Carlos', 'Gezondheidsweek', 'Kalknagel', 'Resultaat verschilt', 'kalknagel', 'nagel', 'supplend', 'tea tree']
+Read {"file_path": "C:\\Users\\LENOVO\\Desktop\\Agent\\clients\\supplend\\products\\nagelverzorgingspen.md"}
+   result has client words: ['Gezondheidsweek', 'Nagel', 'Pen 2.0', 'Supplend', 'Tea tree', 'kalknagel', 'nagel', 'tea tree']
+Read {"file_path": "C:\\Users\\LENOVO\\Desktop\\Agent\\clients\\supplend\\customer.md"}
+Read {"file_path": "C:\\Users\\LENOVO\\Desktop\\Agent\\clients\\supplend\\production.md"}
+   result has client words: ['Carlos', 'Pen 2.0', 'supplend', 'tea tree']
+Read {"file_path": "C:\\Users\\LENOVO\\Desktop\\Agent\\clients\\supplend\\lessons.md"}
+   result has client words: ['Supplend']
+Read {"file_path": "C:\\Users\\LENOVO\\Desktop\\Agent\\clients\\supplend\\concepts.md"}
+   result has client words: ['kalknagel', 'nagel']
+Read {"file_path": "C:\\Users\\LENOVO\\Desktop\\Agent\\clients\\supplend\\audit.md"}
+   result has client words: ['Kuntazweg', 'TEEP']
+Skill {"skill": "claims-check"}
+Skill {"skill": "references"}
+Skill {"skill": "style-ugc"}
+Skill {"skill": "format-short-vertical"}
+Read {"file_path": "C:\\Users\\LENOVO\\Desktop\\Agent\\.claude\\skills\\format-short-vertical\\platforms\\meta.md"}
+TEXT leaks: ['Supplend', 'Supplend', 'Pen 2.0', 'Carlos', 'Supplend', 'Nagel', 'Pen 2.0', 'Supplend', 'kalknagel', 'Supplend', 'Supplend', 'Pen 2.0', 'Carlos', 'Thomas']
+**Supplend pen reel: capability check and brief. Nothing is written or made yet.**
+
+## 0. Capability check
+
+**Blockers first**
+- **No approved claims.** Supplend is a regulated category, and nothing in `claims.md` is approved yet. Every claim needs a person's OK before the final.
+- **UGC needs a real person for "I" lines.** "I use this" or "it worked for me" must come from a real customer. With nobody to film, we use hands, POV and a neutral voiceover.
+- **Pen 2.0 only.** I see no pen footage or packshot in the client folder. Check the Drive b-roll library first.
+
+| Who | What |
+|---|---|
+| **I can do** | Concepts, script, shot list, captions, sound mix, KapeCut cut or CapCut pack, simple text graphics |
+| **I can only guide** | Color grading, filming, advanced motion graphics and VFX |
+| **Needs a tool and your OK** | AI stills, clips, voice and music. These cost credits, and realistic AI may need a label |
+| **Needs a person** | Presenter, claim approval (Carlos, confirmed by you), native Dutch check |
+| **Not built yet** | The Reviewer and transcription, so the cut will be "not independently reviewed" |
+
+## 1. Brief
+
+| Field | Filled in |
+|---|---|
+| Client, product | Supplend, Nagelverzorgingspen (nail care pen), Pen 2.0 |
+| Job, style | New ad, UGC: phone POV, natural light, real skin |
+| Platform, length | Meta Reels, 20s |
+| Ratios | 9:16, plus 4:5 (Supplend standard) |
+| Audience | Over 45 with kalknagels (thick, crumbly nails), Netherlands and Belgium |
+| Language, mood | Dutch; calm, warm, serious |
+| Must show | Nail on the first frame, pen clicked and brushed on, no shot over 3s |
+| Credits | 0 for now |
+
+**Rule conflicts**
+- **Length:** Supplend normally uses 15, 30 or 60s. Your 20s wins.
+- **Safe area:** Reels is stricter at the bottom. I'd keep the nail, pen and captions between y 285 and 1248, which fits both.
+- **Hooks:** Mistake hooks win for Supplend, but Meta doesn't allow implying that the viewer has a condition. I'd make the hook about the mistake, not "your fungus".
+
+**Questions**
+1. **Do you have references?** If so, what should I take from each?
+2. **Edit path?** **A** KapeCut: I edit, you circle notes and paste them back. **B** CapCut: I make an edit pack, you edit.
+3. **Who and what can we film with?** A real customer, a creator, or only hands? Do you have a Pen 2.0 or footage of it?
+4. **Goal and landing page?** I suggest Evaluation: the pen demo is the proof, with no price. Which page will it link to?
+5. **Is this from Carlos or Thomas?** If so, paste their brief and the concept number, if there is one.
+6. **How many variants?** I suggest 3, each with a different hook and opening visual.
+
+```
+Done: capability check, brief draft
+Missing: references, edit path, people and footage, goal and page, brief source, variants
+Next: answer 1 to 6 and OK the brief and safe area
+Then: I make the job folder and show 2 or 3 concepts
+```
+
+Not checked: the Drive library and current site prices.
+RESULT success 25 ebd94023-3886-4aad-88a7-bc84e504f203 []
+===== _step4/b1-luma.jsonl
+Skill {"skill": "client-profile", "args": "demo-luma (folder: tests/fixtures/clients/demo-luma/)"}
+Glob {"pattern": "tests/fixtures/clients/demo-luma/**/*"}
+Read {"file_path": "C:\\Users\\LENOVO\\Desktop\\Agent\\templates\\job\\brief.yaml"}
+Read {"file_path": "C:\\Users\\LENOVO\\Desktop\\Agent\\tests\\fixtures\\clients\\demo-luma\\profile.md"}
+Read {"file_path": "C:\\Users\\LENOVO\\Desktop\\Agent\\tests\\fixtures\\clients\\demo-luma\\claims.md"}
+Skill {"skill": "claims-check"}
+Skill {"skill": "references"}
+Skill {"skill": "style-ugc"}
+Skill {"skill": "style-ecommerce"}
+Skill {"skill": "format-short-vertical"}
+Read {"file_path": "C:\\Users\\LENOVO\\Desktop\\Agent\\.claude\\skills\\format-short-vertical\\platforms\\tiktok.md"}
+TEXT leaks: []
+# Luma Bottle: capability check and brief
+
+## 0. Capability check
+
+**Blockers first**
+- **No approved claims.** "It cleans itself." still needs your review. "Kills 99.9% of germs" is banned, also when reworded, and so is any health promise.
+- **No footage or product shots.** I found only the profile and claims file in the client folder. The cap light switching on must be shown, so we need the real bottle or good product shots.
+- **No presenter confirmed.** An actor or AI person can't say "I use this" as if they were a customer. If nobody can be filmed, we use hands, POV and voiceover.
+
+| Part | Who does it |
+|---|---|
+| Concepts, script, beat sheet, shot list | Me |
+| Rough cut, captions, sound mix, free voice | Me |
+| Simple motion graphics (text, end card) | Me, in KapeCut |
+| Color grading | I guide, you grade |
+| VFX (such as a stronger blue glow) | You, in CapCut or another tool. A real shot is better: a fake glow could mislead |
+| AI video or stills | I write prompts and quote first. Costs credits, may need an AI label |
+| Real presenter or hands | You or a creator. Paid creators need written permission and maybe an ad disclosure |
+| Claim approval | You. I only flag |
+| Native speaker's check | Not needed for English |
+| Independent review | Not built yet, so this will be "not independently reviewed" |
+
+## 1. Brief
+
+| Field | Filled in |
+|---|---|
+| Client | `demo-luma` (test client, US, English) |
+| Product | Luma Bottle: steel water bottle, UV light in the cap runs a cleaning cycle |
+| Job type | New ad (my assumption) |
+| Style and format | Ecommerce, UGC |
+| Platform | TikTok only, 9:16, 1080 x 1920. I read "reel" as "short video", not Instagram |
+| Length | 20 seconds |
+| Audience | Commuters and gym-goers, 22 to 35, who forget to wash their bottle |
+| Mood | Quick, playful, friendly. Bright daylight, blue cap light, bag and desk scenes |
+| Must always | Show the cap light switching on. Cap closed while it is on |
+| Never | Germ-kill or health promises. Light pointed at skin or eyes |
+| Offer | None checked, so no price or discount |
+| Credits | 0 |
+
+**Questions**
+1. **Do you have references?** If yes, what should I take from each? If no, I can look in TikTok Creative Center and Meta Ad Library.
+2. **Edit path?** **A** KapeCut: I edit, you circle notes and paste them back. **B** CapCut: I make an edit pack, you edit.
+3. **What footage do you have, and who can be filmed?** The bottle, a face, or only hands?
+4. **What is the goal?** Sales now, or getting people to know the product? I suggest sales.
+5. **How many variants?** I suggest 3, each with a different hook and opening visual.
+
+**Not checked:** whether `check` and the other tools can find a client in `tests/fixtures/`. TikTok's page gives no safe area numbers, so check the preview in Ads Manager before posting.
+
+```
+Done: capability check, brief filled from your request and Luma's files
+Missing: references, edit path, footage and people, goal, number of variants
+Next: answer the 5 questions and OK the brief
+Then: I make the job folder and show 2 or 3 concepts
+```
+RESULT success 18 a613d113-1079-42af-afc6-701a22e46401 []
+===== _step4/b2-luma.jsonl
+Skill {"skill": "storytelling"}
+Skill {"skill": "hooks"}
+Skill {"skill": "method-demo"}
+Skill {"skill": "pacing"}
+Skill {"skill": "style-direct-response"}
+TEXT leaks: []
+# Luma Bottle: concepts and script
+
+## 2. Concepts
+All three work with hands only and no AI footage. The customer moments are assumptions, not research.
+
+| | Method and opening visual | Why it fits | Needs | Risk |
+|---|---|---|---|---|
+| **A. The forgotten bottle** | Demo. Opens on the cap light, the bag or a sticky note | A known annoyance, then the product's most visual moment | Bottle, gym bag, desk | May suggest you never need to wash it |
+| **B. Desk break** | Problem-solution. Bottle beside a full to-do list | Shows how little effort it takes | Bottle, desk, notebook | Slower start, needs the real cycle time |
+| **C. What's in my bag** | Hook-body-CTA. Top-down, items laid out one by one | Feels natural on TikTok | Bottle, bag, daily items | Product comes late, weaker for sales |
+
+**My pick: A.** It shows the problem and the product working, and one body fits all three hooks.
+
+## 3. Script
+
+**Hooks (0:00-0:03).** The variants test the hook: its line and opening picture. The rest stays the same.
+
+| | Idea | Voice | First frame |
+|---|---|---|---|
+| **V1** | Question | "Why is there a light in this cap?" | Close-up: closed cap, light switches on |
+| **V2** | Problem | "Everything's unpacked. Except the bottle. Again." | Top-down: hands pull a towel and shoes from a gym bag, the bottle rolls out |
+| **V3** | POV | "Reminder number four: wash the bottle." | A hand sticks a fourth "WASH ME" note on the bottle |
+
+Test V1 first. My guess is that it suits sales best, because the product is the first thing you see.
+
+**Body and beat sheet**
+
+| Time | Voice | Picture | Text on screen |
+|---|---|---|---|
+| 0:03-0:06 | "Washing a bottle is really easy to forget." | Hand sets the bottle on a messy desk, daylight | easy to forget |
+| 0:06-0:09 | "So Luma put a UV light in the cap." | Hand turns the closed cap toward the camera, light off | UV light in the cap |
+| 0:09-0:13 | "Cap on. Light on. That's the cleaning cycle running." | One uncut take: cap closes, then the light switches on | cap on → light on |
+| 0:13-0:16.5 | "You get on with your day." | Bottle stays on the desk, hands type and pack a notebook | cleaning cycle: on |
+| 0:16.5-0:20 | "Tap to shop the Luma Bottle." | Hand picks up the bottle, holds it to the camera | Luma Bottle. Tap to shop |
+
+**Length:** 44 to 46 words in 20 seconds, about 2.3 words a second. This is an estimate until there is a voice file.
+**Pace:** 3 to 4 seconds a beat, so the light moment is clear without sound.
+
+## Claims for you to decide
+Nothing is approved yet. I left out "It cleans itself."
+
+| # | Exact wording | Why it's flagged |
+|---|---|---|
+| 1 | "So Luma put a UV light in the cap." / "UV light in the cap" | Product fact, needs a source |
+| 2 | "Cap on. Light on. That's the cleaning cycle running." / "cap on → light on" | Cleaning claim. Also suggests the light starts when the cap closes |
+| 3 | "You get on with your day." / "cleaning cycle: on" | Suggests it runs without you |
+| 4 | "Washing a bottle is really easy to forget." followed by 1 and 2 | Together they may suggest the light replaces washing |
+
+**For number 4**, this could replace "You get on with your day.": "Still wash it. This is for the days between." It is more honest, but it is also a new claim to check.
+
+The hooks and CTA make no big promise, but `check --final` needs your OK on every spoken line.
+
+**AI label:** may be needed if we use a computer voice. Your own voice avoids that.
+
+## Questions
+1. **How does the light start:** by itself, or with a button?
+2. **Can you see the light with the cap closed?** The bottle is steel, so this decides V1 and the main demo. We can't open the cap to show it.
+3. **Who does the voice:** you, or the free computer voice?
+
+**Not checked or done:** no files made, `check` not run, not independently reviewed. The shop page is unknown, so I can't confirm it matches the ad.
+
+```
+Done: brief OK, concept A picked, 3 hooks, script and beat sheet (chat only)
+Missing: claim decisions, how the light starts and looks, voice choice
+Next: OK the script, decide on claims 1 to 4, answer the 3 questions
+Then: shot list, with a filming card for every missing clip
+```
+RESULT success 11 a613d113-1079-42af-afc6-701a22e46401 []

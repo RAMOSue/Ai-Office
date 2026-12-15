@@ -1,0 +1,26 @@
+{
+  "clips": [
+    {
+      "file": "footage/clip1.mp4",
+      "stamp": "0d1bcd6672b63ea2b22d",
+      "description": "",
+      "transcript": null,
+      "scene": 0.3,
+      "duration": 2.5,
+      "shots": [
+        {
+          "in": 0.0,
+          "out": 2.5,
+          "description": "",
+          "frames": [
+            "frames/clips/clip1-0bef51/0001.jpg",
+            "frames/clips/clip1-0bef51/0002.jpg"
+          ]
+        }
+      ],
+      "sheets": [
+        "frames/clips/clip1-0bef51/sheet-01.png"
+      ]
+    }
+  ]
+}

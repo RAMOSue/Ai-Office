@@ -1,0 +1,44 @@
+{
+  "claims": [
+    {
+      "claim": "Een rustige ochtend, met koffie.",
+      "english": "A quiet morning, with coffee.",
+      "type": "test line",
+      "status": "needs review",
+      "approved_by": null,
+      "approved_wording_hash": null,
+      "source": "step 6 test script",
+      "date": "2026-12-09"
+    },
+    {
+      "claim": "Even zitten bij het raam.",
+      "english": "Sitting by the window for a moment.",
+      "type": "test line",
+      "status": "needs review",
+      "approved_by": null,
+      "approved_wording_hash": null,
+      "source": "step 6 test script",
+      "date": "2026-12-09"
+    },
+    {
+      "claim": "Dan de pen: klik.",
+      "english": "Then the pen: click.",
+      "type": "test line",
+      "status": "needs review",
+      "approved_by": null,
+      "approved_wording_hash": null,
+      "source": "step 6 test script",
+      "date": "2026-12-09"
+    },
+    {
+      "claim": "En daarna naar buiten.",
+      "english": "And then outside.",
+      "type": "test line",
+      "status": "needs review",
+      "approved_by": null,
+      "approved_wording_hash": null,
+      "source": "step 6 test script",
+      "date": "2026-12-09"
+    }
+  ]
+}

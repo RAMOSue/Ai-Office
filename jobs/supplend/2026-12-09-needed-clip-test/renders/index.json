@@ -1,0 +1,71 @@
+{
+  "variants": [
+    {
+      "id": "A",
+      "hook": "Een rustige ochtend, met koffie.",
+      "hook_type": "moment",
+      "angle": 1,
+      "en": "A quiet morning, with coffee.",
+      "given": false,
+      "dir": "renders/A",
+      "cuts": [
+        {
+          "id": "l1-talk",
+          "kind": "talking",
+          "again": false,
+          "at": 0.0,
+          "seconds": 1.3
+        },
+        {
+          "id": "l1-b",
+          "kind": "life",
+          "again": false,
+          "at": 1.3,
+          "seconds": 1.267
+        },
+        {
+          "id": "l2-a",
+          "kind": "life",
+          "again": false,
+          "at": 2.567,
+          "seconds": 0.867
+        },
+        {
+          "id": "l2-b",
+          "kind": "life",
+          "again": false,
+          "at": 3.433,
+          "seconds": 0.833
+        },
+        {
+          "id": "l3-a",
+          "kind": "pen",
+          "again": false,
+          "at": 4.267,
+          "seconds": 1.667
+        },
+        {
+          "id": "l4-a",
+          "kind": "life",
+          "again": false,
+          "at": 5.933,
+          "seconds": 1.167
+        },
+        {
+          "id": "l4-b",
+          "kind": "life",
+          "again": false,
+          "at": 7.1,
+          "seconds": 1.133
+        }
+      ],
+      "seconds": 8.23,
+      "files": {
+        "9:16": "A_9x16.mp4",
+        "4:5": "A_4x5.mp4"
+      },
+      "placeholders": true,
+      "hash": "aa0cf22e9a27ec82ab0c"
+    }
+  ]
+}

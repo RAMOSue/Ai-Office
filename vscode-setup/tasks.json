@@ -1,0 +1,15 @@
+{
+  "version": "2.0.0",
+  "inputs": [
+    { "id": "brief", "type": "promptString", "description": "Concept number, idea, length", "default": "C012, the pedicure gave up on me, 30s" },
+    { "id": "project", "type": "promptString", "description": "Ad project (folder in projects/)" }
+  ],
+  "tasks": [
+    { "label": "Ads: new ad from a brief", "type": "process", "command": "python", "args": ["agent.py", "ad", "${input:brief}"], "problemMatcher": [] },
+    { "label": "Ads: demo (no accounts)", "type": "process", "command": "python", "args": ["agent.py", "ad", "${input:brief}", "--demo"], "problemMatcher": [] },
+    { "label": "Ads: continue after my edits", "type": "process", "command": "python", "args": ["agent.py", "continue", "${input:project}"], "problemMatcher": [] },
+    { "label": "Ads: talk to the Manager", "type": "process", "command": "python", "args": ["agent.py", "chat"], "problemMatcher": [] },
+    { "label": "Ads: open the studio", "type": "process", "command": "python", "args": ["agent.py", "office"], "isBackground": true, "problemMatcher": [] },
+    { "label": "Ads: check setup", "type": "process", "command": "python", "args": ["agent.py", "doctor"], "problemMatcher": [] }
+  ]
+}

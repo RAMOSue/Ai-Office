@@ -1,0 +1,25 @@
+{
+  "_help": "Examples, replace them. status: needs review, approved or banned. approved only after Runard confirms that exact wording; then approved_by is the person, and approved_wording_hash is the SHA-256 of the claim text in UTF-8. If the text changes, set it back to needs review and clear both.",
+  "claims": [
+    {
+      "claim": "<exact wording as spoken or shown>",
+      "english": "<meaning in English>",
+      "type": "<ingredient, result, price, proof>",
+      "status": "needs review",
+      "approved_by": null,
+      "approved_wording_hash": null,
+      "source": "<file or page>",
+      "date": "<YYYY-MM-DD>"
+    },
+    {
+      "claim": "<wording on the client's never-list>",
+      "english": "<meaning in English>",
+      "type": "<medical>",
+      "status": "banned",
+      "approved_by": null,
+      "approved_wording_hash": null,
+      "source": "<client's claims.md>",
+      "date": "<YYYY-MM-DD>"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+Project: projects/demo-c012-the-pedicure-gave-up-on-me
+[03:21:20] Runard (Manager): Turns your brief into a plan
+[03:21:28] Runard (Manager): 30s Meta ad, 3 hooks on one body
+[03:21:28] Suno (Strategist): Customer insight, TEEP stage and angle
+[03:21:37] Suno (Strategist): Exploration (suggested), 1 angle
+[03:21:37] Head turner (Hook Writer): Dutch hooks, mistake first
+[03:21:45] Head turner (Hook Writer): 5 hooks, 3 picked for testing
+[03:21:45] Marites (Scriptwriter): Dutch scripts with English beside them
+[03:21:53] Marites (Scriptwriter): 1 script, each in 15s, 30s and 60s
+[03:21:53] Jaybee (Visual Director): Plans every shot, nail first
+[03:22:01] Jaybee (Visual Director): 18 clips for 3 ads: 2 real, 13 Drive, 2 AI, 1 graphic
+[03:22:02] DJ dawg (Audio Producer): Dutch voice, soft music, pen click
+[03:22:15] DJ dawg (Audio Producer): 9 voice lines (free voice), music and pen click
+[03:22:15] Jaybee (Visual Director): Collects the clips
+[03:22:41] Jaybee (Visual Director): 18 clips, 18 placeholders
+[03:22:41] KapeCut (Editor): Cuts, captions, exports and KapeCut
+[03:23:55] KapeCut (Editor): 3 ads in 9:16, 4:5, timelines ready for KapeCut
+[03:23:55] Overthinker (Performance Reviewer): Runs the Supplend checklist
+[03:24:12] Overthinker (Performance Reviewer): Checklist: 7 pass, 9 fail, 17 need a human look
+[03:24:12] Runard (Manager): Tells you what is ready and what needs you
+[03:24:20] Runard (Manager): 3 ads ready to review, 6 things for you to decide
+[03:24:20] Finished: projects/demo-c012-the-pedicure-gave-up-on-me/renders
+
+demo-c012-the-pedicure-gave-up-on-me: 3 ads are ready to review in KapeCut.
+Your call:
+- The voice is a free Dutch stand-in. Don't publish it. (DJ dawg, Audio Producer) Add ELEVENLABS_API_KEY to .env and the Supplend voice ID to config.json, or record the lines into audio/ with the same names, then continue --live
+- The pen click is a stand-in sound. (DJ dawg, Audio Producer) Record the real Pen 2.0 click and save it as brand/assets/click.wav
+- 16 clips still need footage: 2 real or HeyGen, 13 Drive b-roll, 1 edit graphics. (Jaybee, Visual Director) shots.md lists them. Drop each one into clips/ with the name shown, then continue --live
+- 2 AI shots need a still you approve before they can be animated. (Jaybee, Visual Director) Make the stills from shots.md, save them in stills/, then: python agent.py stills demo-c012-the-pedicure-gave-up-on-me
+- These are suggestions, Carlos decides: Customer insight: the pedicure gave up on me; TEEP stage: Exploration; Talks to: me now; Emotion: tired of trying things; Landing page: advertorial that tells the same story; Style: UGC; Destination: ADV; Proven or new: proven (Suno, Strategist) Put the right ones in brief.json, then continue
+- What is your Editor code in ClickUp? (Pav is PAV, Christian is CHR) (Runard, Manager) Put it in config.json under clickup_editor

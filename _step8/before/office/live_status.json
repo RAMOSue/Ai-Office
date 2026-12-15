@@ -1,0 +1,951 @@
+{
+  "project": "demo-c012-the-pedicure-gave-up-on-me-9",
+  "prompt": "C012, the pedicure gave up on me, 30s",
+  "state": "done",
+  "started": 1796800011.34168,
+  "updated": 1796800218.0462976,
+  "output": "projects/demo-c012-the-pedicure-gave-up-on-me-9/renders",
+  "stages": [
+    {
+      "id": "plan",
+      "agent": "manager",
+      "bot": "Manager",
+      "job": "Turns your brief into a plan",
+      "state": "done",
+      "message": "30s Meta ad, 3 hooks on one body",
+      "progress": 100,
+      "started": 1796800011.3649435,
+      "write": 1,
+      "ended": 1796800019.4034839
+    },
+    {
+      "id": "strategy",
+      "agent": "strategist",
+      "bot": "Strategist",
+      "job": "Customer insight, TEEP stage and angle",
+      "state": "done",
+      "message": "Exploration (suggested), 1 angle",
+      "progress": 100,
+      "started": 1796800019.4216142,
+      "write": 1,
+      "read": 1,
+      "ended": 1796800027.5463445
+    },
+    {
+      "id": "hooks",
+      "agent": "hookwriter",
+      "bot": "Hook Writer",
+      "job": "Dutch hooks, mistake first",
+      "state": "done",
+      "message": "5 hooks, 3 picked for testing",
+      "progress": 100,
+      "started": 1796800027.5612416,
+      "read": 3,
+      "write": 1,
+      "ended": 1796800035.7255082
+    },
+    {
+      "id": "scripts",
+      "agent": "scriptwriter",
+      "bot": "Scriptwriter",
+      "job": "Dutch scripts with English beside them",
+      "state": "done",
+      "message": "1 script, each in 15s, 30s and 60s",
+      "progress": 100,
+      "started": 1796800035.7467198,
+      "read": 3,
+      "write": 1,
+      "ended": 1796800043.8528953
+    },
+    {
+      "id": "shots",
+      "agent": "visual",
+      "bot": "Visual Director",
+      "job": "Plans every shot, nail first",
+      "state": "done",
+      "message": "18 clips for 3 ads: 2 real, 13 Drive, 2 AI, 1 graphic",
+      "progress": 100,
+      "started": 1796800043.866809,
+      "read": 4,
+      "write": 3,
+      "ended": 1796800051.974969
+    },
+    {
+      "id": "audio",
+      "agent": "audio",
+      "bot": "Audio Producer",
+      "job": "Dutch voice, soft music, pen click",
+      "state": "done",
+      "message": "9 voice lines (free voice), music and pen click",
+      "progress": 100,
+      "started": 1796800055.966392,
+      "api": 9,
+      "bash": 11,
+      "write": 1,
+      "ended": 1796800071.7260258
+    },
+    {
+      "id": "clips",
+      "agent": "visual",
+      "bot": "Visual Director",
+      "job": "Collects the clips",
+      "state": "done",
+      "message": "18 clips, 18 placeholders",
+      "progress": 100,
+      "started": 1796800071.736666,
+      "bash": 18,
+      "write": 1,
+      "ended": 1796800100.9803882
+    },
+    {
+      "id": "edit",
+      "agent": "editor",
+      "bot": "Editor",
+      "job": "Cuts, captions, exports and KapeCut",
+      "state": "done",
+      "message": "3 ads in 9:16, 4:5, timelines ready for KapeCut",
+      "progress": 100,
+      "started": 1796800101.006615,
+      "bash": 51,
+      "write": 1,
+      "ended": 1796800193.5491195
+    },
+    {
+      "id": "review",
+      "agent": "reviewer",
+      "bot": "Performance Reviewer",
+      "job": "Runs the Supplend checklist",
+      "state": "done",
+      "message": "Checklist: 7 pass, 9 fail, 17 need a human look",
+      "progress": 100,
+      "started": 1796800193.602249,
+      "write": 4,
+      "bash": 3,
+      "ended": 1796800209.9457912
+    },
+    {
+      "id": "report",
+      "agent": "manager",
+      "bot": "Manager",
+      "job": "Tells you what is ready and what needs you",
+      "state": "done",
+      "message": "3 ads ready to review, 6 things for you to decide",
+      "progress": 100,
+      "started": 1796800209.955808,
+      "write": 2,
+      "ended": 1796800218.0361001
+    }
+  ],
+  "decisions": [
+    {
+      "agent": "audio",
+      "what": "The voice is a free Dutch stand-in. Don't publish it.",
+      "how": "Add ELEVENLABS_API_KEY to .env and the Supplend voice ID to config.json, or record the lines into audio/ with the same names, then continue --live"
+    },
+    {
+      "agent": "audio",
+      "what": "The pen click is a stand-in sound.",
+      "how": "Record the real Pen 2.0 click and save it as clients/supplend/assets/click.wav"
+    },
+    {
+      "agent": "visual",
+      "what": "16 clips still need footage: 2 real or HeyGen, 13 Drive b-roll, 1 edit graphics.",
+      "how": "shots.md lists them. Drop each one into clips/ with the name shown, then continue --live"
+    },
+    {
+      "agent": "visual",
+      "what": "2 AI shots need a still you approve before they can be animated.",
+      "how": "Make the stills from shots.md, save them in stills/, then: python agent.py stills demo-c012-the-pedicure-gave-up-on-me-9"
+    },
+    {
+      "agent": "strategist",
+      "what": "These are suggestions, Carlos decides: Customer insight: the pedicure gave up on me; TEEP stage: Exploration; Talks to: me now; Emotion: tired of trying things; Landing page: advertorial that tells the same story; Style: UGC; Destination: ADV; Proven or new: proven",
+      "how": "Put the right ones in brief.json, then continue"
+    },
+    {
+      "agent": "manager",
+      "what": "What is your Editor code in ClickUp? (Pav is PAV, Christian is CHR)",
+      "how": "Put it in config.json under clickup_editor"
+    }
+  ],
+  "ads": [
+    {
+      "id": "A",
+      "hook": "De grootste fout bij kalknagels? Te vroeg stoppen.",
+      "en": "The biggest mistake with kalknagels? Stopping too early.",
+      "hook_type": "mistake",
+      "dir": "renders/A",
+      "files": {
+        "9:16": "A_9x16.mp4",
+        "4:5": "A_4x5.mp4"
+      },
+      "seconds": 25.63,
+      "placeholders": true
+    },
+    {
+      "id": "B",
+      "hook": "Waarom komt die kalknagel steeds terug?",
+      "en": "Why does that kalknagel keep coming back?",
+      "hook_type": "question",
+      "dir": "renders/B",
+      "files": {
+        "9:16": "B_9x16.mp4",
+        "4:5": "B_4x5.mp4"
+      },
+      "seconds": 23.97,
+      "placeholders": true
+    },
+    {
+      "id": "C",
+      "hook": "Al van alles geprobeerd tegen je kalknagel?",
+      "en": "Tried everything against your kalknagel already?",
+      "hook_type": "problem",
+      "dir": "renders/C",
+      "files": {
+        "9:16": "C_9x16.mp4",
+        "4:5": "C_4x5.mp4"
+      },
+      "seconds": 24.2,
+      "placeholders": true
+    }
+  ],
+  "log": [
+    "[15:06:51] Runard (Manager): Turns your brief into a plan",
+    "[15:06:59] Runard (Manager): 30s Meta ad, 3 hooks on one body",
+    "[15:06:59] Suno (Strategist): Customer insight, TEEP stage and angle",
+    "[15:07:07] Suno (Strategist): Exploration (suggested), 1 angle",
+    "[15:07:07] Head turner (Hook Writer): Dutch hooks, mistake first",
+    "[15:07:15] Head turner (Hook Writer): 5 hooks, 3 picked for testing",
+    "[15:07:15] Marites (Scriptwriter): Dutch scripts with English beside them",
+    "[15:07:23] Marites (Scriptwriter): 1 script, each in 15s, 30s and 60s",
+    "[15:07:23] Jaybee (Visual Director): Plans every shot, nail first",
+    "[15:07:31] Jaybee (Visual Director): 18 clips for 3 ads: 2 real, 13 Drive, 2 AI, 1 graphic",
+    "[15:07:35] DJ dawg (Audio Producer): Dutch voice, soft music, pen click",
+    "[15:07:51] DJ dawg (Audio Producer): 9 voice lines (free voice), music and pen click",
+    "[15:07:51] Jaybee (Visual Director): Collects the clips",
+    "[15:08:20] Jaybee (Visual Director): 18 clips, 18 placeholders",
+    "[15:08:21] KapeCut (Editor): Cuts, captions, exports and KapeCut",
+    "[15:09:53] KapeCut (Editor): 3 ads in 9:16, 4:5, timelines ready for KapeCut",
+    "[15:09:53] Overthinker (Performance Reviewer): Runs the Supplend checklist",
+    "[15:10:09] Overthinker (Performance Reviewer): Checklist: 7 pass, 9 fail, 17 need a human look",
+    "[15:10:09] Runard (Manager): Tells you what is ready and what needs you",
+    "[15:10:18] Runard (Manager): 3 ads ready to review, 6 things for you to decide",
+    "[15:10:18] Finished: projects/demo-c012-the-pedicure-gave-up-on-me-9/renders"
+  ],
+  "events": [
+    {
+      "t": 1796800019.3949778,
+      "stage": "plan",
+      "kind": "write",
+      "detail": "demo-c012-the-pedicure-gave-up-on-me-9/plan.md"
+    },
+    {
+      "t": 1796800027.5206077,
+      "stage": "strategy",
+      "kind": "write",
+      "detail": "demo-c012-the-pedicure-gave-up-on-me-9/strategy.md"
+    },
+    {
+      "t": 1796800027.5306034,
+      "stage": "strategy",
+      "kind": "read",
+      "detail": "demo-c012-the-pedicure-gave-up-on-me-9/strategy.md"
+    },
+    {
+      "t": 1796800035.5924435,
+      "stage": "hooks",
+      "kind": "read",
+      "detail": "demo-c012-the-pedicure-gave-up-on-me-9/strategy.md"
+    },
+    {
+      "t": 1796800035.65714,
+      "stage": "hooks",
+      "kind": "write",
+      "detail": "demo-c012-the-pedicure-gave-up-on-me-9/hooks.md"
+    },
+    {
+      "t": 1796800035.6912289,
+      "stage": "hooks",
+      "kind": "read",
+      "detail": "demo-c012-the-pedicure-gave-up-on-me-9/hooks.md"
+    },
+    {
+      "t": 1796800035.7029593,
+      "stage": "hooks",
+      "kind": "read",
+      "detail": "demo-c012-the-pedicure-gave-up-on-me-9/strategy.md"
+    },
+    {
+      "t": 1796800043.7898784,
+      "stage": "scripts",
+      "kind": "read",
+      "detail": "demo-c012-the-pedicure-gave-up-on-me-9/strategy.md"
+    },
+    {
+      "t": 1796800043.799582,
+      "stage": "scripts",
+      "kind": "write",
+      "detail": "demo-c012-the-pedicure-gave-up-on-me-9/scripts.md"
+    },
+    {
+      "t": 1796800043.828148,
+      "stage": "scripts",
+      "kind": "read",
+      "detail": "demo-c012-the-pedicure-gave-up-on-me-9/scripts.md"
+    },
+    {
+      "t": 1796800043.8331602,
+      "stage": "scripts",
+      "kind": "read",
+      "detail": "demo-c012-the-pedicure-gave-up-on-me-9/strategy.md"
+    },
+    {
+      "t": 1796800051.9022062,
+      "stage": "shots",
+      "kind": "read",
+      "detail": "demo-c012-the-pedicure-gave-up-on-me-9/hooks.md"
+    },
+    {
+      "t": 1796800051.9022062,
+      "stage": "shots",
+      "kind": "read",
+      "detail": "demo-c012-the-pedicure-gave-up-on-me-9/scripts.md"
+    },
+    {
+      "t": 1796800051.9178066,
+      "stage": "shots",
+      "kind": "read",
+      "detail": "demo-c012-the-pedicure-gave-up-on-me-9/scripts.md"
+    },
+    {
+      "t": 1796800051.9265895,
+      "stage": "shots",
+      "kind": "read",
+      "detail": "demo-c012-the-pedicure-gave-up-on-me-9/scripts.md"
+    },
+    {
+      "t": 1796800051.9405046,
+      "stage": "shots",
+      "kind": "write",
+      "detail": "demo-c012-the-pedicure-gave-up-on-me-9/shotlist.json"
+    },
+    {
+      "t": 1796800051.9520266,
+      "stage": "shots",
+      "kind": "write",
+      "detail": "demo-c012-the-pedicure-gave-up-on-me-9/prompts.json"
+    },
+    {
+      "t": 1796800055.9501112,
+      "stage": "shots",
+      "kind": "write",
+      "detail": "demo-c012-the-pedicure-gave-up-on-me-9/shots.md"
+    },
+    {
+      "t": 1796800057.4946613,
+      "stage": "audio",
+      "kind": "api",
+      "detail": "Free voice: \"De grootste fout bij kalknagels? Te vroeg stoppen.\""
+    },
+    {
+      "t": 1796800060.100753,
+      "stage": "audio",
+      "kind": "bash",
+      "detail": "ffmpeg -ss 0.062 -i hook-a1-01.mp3 -t 4.322 -ac 1 -ar 48000 hook-a1-01.wav"
+    },
+    {
+      "t": 1796800060.2493901,
+      "stage": "audio",
+      "kind": "api",
+      "detail": "Free voice: \"Veel mensen smeren een paar weken en stoppen dan.\""
+    },
+    {
+      "t": 1796800061.3444,
+      "stage": "audio",
+      "kind": "bash",
+      "detail": "ffmpeg -ss 0.062 -i angle1-01-mistake.mp3 -t 3.226 -ac 1 -ar 48000 angle1-01-mistake.wav"
+    },
+    {
+      "t": 1796800061.4915488,
+      "stage": "audio",
+      "kind": "api",
+      "detail": "Free voice: \"Maar een nagel groeit langzaam, vanuit de wortel.\""
+    },
+    {
+      "t": 1796800062.750362,
+      "stage": "audio",
+      "kind": "bash",
+      "detail": "ffmpeg -ss 0.062 -i angle1-02-root.mp3 -t 3.330 -ac 1 -ar 48000 angle1-02-root.wav"
+    },
+    {
+      "t": 1796800062.8904512,
+      "stage": "audio",
+      "kind": "api",
+      "detail": "Free voice: \"Een hele teennagel doet daar acht tot tien maanden\""
+    },
+    {
+      "t": 1796800064.1503072,
+      "stage": "audio",
+      "kind": "bash",
+      "detail": "ffmpeg -ss 0.062 -i angle1-03-root.mp3 -t 3.538 -ac 1 -ar 48000 angle1-03-root.wav"
+    },
+    {
+      "t": 1796800064.2890751,
+      "stage": "audio",
+      "kind": "api",
+      "detail": "Free voice: \"Klik, draai, en een dun laagje op de nagel.\""
+    },
+    {
+      "t": 1796800065.511275,
+      "stage": "audio",
+      "kind": "bash",
+      "detail": "ffmpeg -ss 0.062 -i angle1-04-demo.mp3 -t 3.226 -ac 1 -ar 48000 angle1-04-demo.wav"
+    },
+    {
+      "t": 1796800065.6641357,
+      "stage": "audio",
+      "kind": "api",
+      "detail": "Free voice: \"Tot aan de nagelriem. Twee keer per dag.\""
+    },
+    {
+      "t": 1796800067.002351,
+      "stage": "audio",
+      "kind": "bash",
+      "detail": "ffmpeg -ss 0.062 -i angle1-05-demo.mp3 -t 3.619 -ac 1 -ar 48000 angle1-05-demo.wav"
+    },
+    {
+      "t": 1796800067.1345577,
+      "stage": "audio",
+      "kind": "api",
+      "detail": "Free voice: \"Bekijk via de link hoeveel pennen jij nodig hebt.\""
+    },
+    {
+      "t": 1796800068.2780151,
+      "stage": "audio",
+      "kind": "bash",
+      "detail": "ffmpeg -ss 0.062 -i angle1-06-cta.mp3 -t 2.979 -ac 1 -ar 48000 angle1-06-cta.wav"
+    },
+    {
+      "t": 1796800068.4343665,
+      "stage": "audio",
+      "kind": "api",
+      "detail": "Free voice: \"Waarom komt die kalknagel steeds terug?\""
+    },
+    {
+      "t": 1796800069.6646674,
+      "stage": "audio",
+      "kind": "bash",
+      "detail": "ffmpeg -ss 0.062 -i hook-a1-02.mp3 -t 2.640 -ac 1 -ar 48000 hook-a1-02.wav"
+    },
+    {
+      "t": 1796800069.8101673,
+      "stage": "audio",
+      "kind": "api",
+      "detail": "Free voice: \"Al van alles geprobeerd tegen je kalknagel?\""
+    },
+    {
+      "t": 1796800070.896848,
+      "stage": "audio",
+      "kind": "bash",
+      "detail": "ffmpeg -ss 0.062 -i hook-a1-03.mp3 -t 2.887 -ac 1 -ar 48000 hook-a1-03.wav"
+    },
+    {
+      "t": 1796800071.0380514,
+      "stage": "audio",
+      "kind": "bash",
+      "detail": "ffmpeg -f lavfi -i aevalsrc='(0.08*sin(2*PI*110*t)+0.08*sin(2*PI*164.81*t)+0.08*sin(2*... -af lowpass=f=1800 _tmp-music.mp3"
+    },
+    {
+      "t": 1796800071.6081479,
+      "stage": "audio",
+      "kind": "bash",
+      "detail": "ffmpeg -f lavfi -i anoisesrc=d=0.06:c=white:a=0.9:s=7 -af bandpass=f=3200:w=2600,afade=t=out:st=0.004:d=0.05,apad=pad_dur=0.1 _tmp-click.mp3"
+    },
+    {
+      "t": 1796800071.7008975,
+      "stage": "audio",
+      "kind": "write",
+      "detail": "demo-c012-the-pedicure-gave-up-on-me-9/audio/manifest.json"
+    },
+    {
+      "t": 1796800073.2682574,
+      "stage": "clips",
+      "kind": "bash",
+      "detail": "ffmpeg -f lavfi -i color=c=0x5c4a1e:s=720x1280:r=30 -t 5.00 -vf scale=720:1280:force_original_aspect_ratio=increase,crop=720:1280,s... -r 30 -c:v libx264 -preset veryfast -pix_fmt yuv420p _tmp-hook-a1-01-a.mp4"
+    },
+    {
+      "t": 1796800073.277263,
+      "stage": "clips",
+      "kind": "bash",
+      "detail": "ffmpeg -f lavfi -i color=c=0x5c4a1e:s=720x1280:r=30 -t 5.00 -vf scale=720:1280:force_original_aspect_ratio=increase,crop=720:1280,s... -r 30 -c:v libx264 -preset veryfast -pix_fmt yuv420p _tmp-hook-a1-01-b.mp4"
+    },
+    {
+      "t": 1796800073.2812636,
+      "stage": "clips",
+      "kind": "bash",
+      "detail": "ffmpeg -f lavfi -i color=c=0x3d2522:s=720x1280:r=30 -t 5.00 -vf scale=720:1280:force_original_aspect_ratio=increase,crop=720:1280,s... -r 30 -c:v libx264 -preset veryfast -pix_fmt yuv420p _tmp-angle1-01-mistake-a.mp4"
+    },
+    {
+      "t": 1796800077.7589335,
+      "stage": "clips",
+      "kind": "bash",
+      "detail": "ffmpeg -f lavfi -i color=c=0x3d2522:s=720x1280:r=30 -t 5.00 -vf scale=720:1280:force_original_aspect_ratio=increase,crop=720:1280,s... -r 30 -c:v libx264 -preset veryfast -pix_fmt yuv420p _tmp-angle1-01-mistake-b.mp4"
+    },
+    {
+      "t": 1796800077.8224955,
+      "stage": "clips",
+      "kind": "bash",
+      "detail": "ffmpeg -f lavfi -i color=c=0x4a2a5c:s=720x1280:r=30 -t 5.00 -vf scale=720:1280:force_original_aspect_ratio=increase,crop=720:1280,s... -r 30 -c:v libx264 -preset veryfast -pix_fmt yuv420p _tmp-angle1-02-root-a.mp4"
+    },
+    {
+      "t": 1796800077.856094,
+      "stage": "clips",
+      "kind": "bash",
+      "detail": "ffmpeg -f lavfi -i color=c=0x5c4a1e:s=720x1280:r=30 -t 5.00 -vf scale=720:1280:force_original_aspect_ratio=increase,crop=720:1280,s... -r 30 -c:v libx264 -preset veryfast -pix_fmt yuv420p _tmp-angle1-02-root-b.mp4"
+    },
+    {
+      "t": 1796800082.3412309,
+      "stage": "clips",
+      "kind": "bash",
+      "detail": "ffmpeg -f lavfi -i color=c=0x4a2a5c:s=720x1280:r=30 -t 5.00 -vf scale=720:1280:force_original_aspect_ratio=increase,crop=720:1280,s... -r 30 -c:v libx264 -preset veryfast -pix_fmt yuv420p _tmp-angle1-03-root-a.mp4"
+    },
+    {
+      "t": 1796800082.3930326,
+      "stage": "clips",
+      "kind": "bash",
+      "detail": "ffmpeg -f lavfi -i color=c=0x5c4a1e:s=720x1280:r=30 -t 5.00 -vf scale=720:1280:force_original_aspect_ratio=increase,crop=720:1280,s... -r 30 -c:v libx264 -preset veryfast -pix_fmt yuv420p _tmp-angle1-03-root-b.mp4"
+    },
+    {
+      "t": 1796800082.4525266,
+      "stage": "clips",
+      "kind": "bash",
+      "detail": "ffmpeg -f lavfi -i color=c=0x1e4d5c:s=720x1280:r=30 -t 5.00 -vf scale=720:1280:force_original_aspect_ratio=increase,crop=720:1280,s... -r 30 -c:v libx264 -preset veryfast -pix_fmt yuv420p _tmp-angle1-04-demo-a.mp4"
+    },
+    {
+      "t": 1796800086.8367426,
+      "stage": "clips",
+      "kind": "bash",
+      "detail": "ffmpeg -f lavfi -i color=c=0x1e4d5c:s=720x1280:r=30 -t 5.00 -vf scale=720:1280:force_original_aspect_ratio=increase,crop=720:1280,s... -r 30 -c:v libx264 -preset veryfast -pix_fmt yuv420p _tmp-angle1-04-demo-b.mp4"
+    },
+    {
+      "t": 1796800086.8869576,
+      "stage": "clips",
+      "kind": "bash",
+      "detail": "ffmpeg -f lavfi -i color=c=0x1e4d5c:s=720x1280:r=30 -t 5.00 -vf scale=720:1280:force_original_aspect_ratio=increase,crop=720:1280,s... -r 30 -c:v libx264 -preset veryfast -pix_fmt yuv420p _tmp-angle1-05-demo-a.mp4"
+    },
+    {
+      "t": 1796800087.05134,
+      "stage": "clips",
+      "kind": "bash",
+      "detail": "ffmpeg -f lavfi -i color=c=0x1e4d5c:s=720x1280:r=30 -t 5.00 -vf scale=720:1280:force_original_aspect_ratio=increase,crop=720:1280,s... -r 30 -c:v libx264 -preset veryfast -pix_fmt yuv420p _tmp-angle1-05-demo-b.mp4"
+    },
+    {
+      "t": 1796800091.4683464,
+      "stage": "clips",
+      "kind": "bash",
+      "detail": "ffmpeg -f lavfi -i color=c=0x3d2522:s=720x1280:r=30 -t 5.00 -vf scale=720:1280:force_original_aspect_ratio=increase,crop=720:1280,s... -r 30 -c:v libx264 -preset veryfast -pix_fmt yuv420p _tmp-angle1-06-cta-a.mp4"
+    },
+    {
+      "t": 1796800091.5195782,
+      "stage": "clips",
+      "kind": "bash",
+      "detail": "ffmpeg -f lavfi -i color=c=0x26262a:s=720x1280:r=30 -t 5.00 -vf scale=720:1280:force_original_aspect_ratio=increase,crop=720:1280,s... -r 30 -c:v libx264 -preset veryfast -pix_fmt yuv420p _tmp-angle1-06-cta-b.mp4"
+    },
+    {
+      "t": 1796800091.7436137,
+      "stage": "clips",
+      "kind": "bash",
+      "detail": "ffmpeg -f lavfi -i color=c=0x5c4a1e:s=720x1280:r=30 -t 5.00 -vf scale=720:1280:force_original_aspect_ratio=increase,crop=720:1280,s... -r 30 -c:v libx264 -preset veryfast -pix_fmt yuv420p _tmp-hook-a1-02-a.mp4"
+    },
+    {
+      "t": 1796800096.099501,
+      "stage": "clips",
+      "kind": "bash",
+      "detail": "ffmpeg -f lavfi -i color=c=0x5c4a1e:s=720x1280:r=30 -t 5.00 -vf scale=720:1280:force_original_aspect_ratio=increase,crop=720:1280,s... -r 30 -c:v libx264 -preset veryfast -pix_fmt yuv420p _tmp-hook-a1-02-b.mp4"
+    },
+    {
+      "t": 1796800096.1905138,
+      "stage": "clips",
+      "kind": "bash",
+      "detail": "ffmpeg -f lavfi -i color=c=0x5c4a1e:s=720x1280:r=30 -t 5.00 -vf scale=720:1280:force_original_aspect_ratio=increase,crop=720:1280,s... -r 30 -c:v libx264 -preset veryfast -pix_fmt yuv420p _tmp-hook-a1-03-a.mp4"
+    },
+    {
+      "t": 1796800096.424747,
+      "stage": "clips",
+      "kind": "bash",
+      "detail": "ffmpeg -f lavfi -i color=c=0x5c4a1e:s=720x1280:r=30 -t 5.00 -vf scale=720:1280:force_original_aspect_ratio=increase,crop=720:1280,s... -r 30 -c:v libx264 -preset veryfast -pix_fmt yuv420p _tmp-hook-a1-03-b.mp4"
+    },
+    {
+      "t": 1796800100.9627974,
+      "stage": "clips",
+      "kind": "write",
+      "detail": "demo-c012-the-pedicure-gave-up-on-me-9/clips/manifest.json"
+    },
+    {
+      "t": 1796800103.5796254,
+      "stage": "edit",
+      "kind": "bash",
+      "detail": "ffmpeg -i hook-a1-01-a.mp4 -an -vf fps=30,scale=1080:1920:force_original_aspect_ratio=increase:flags=l... -frames:v 67 -c:v libx264 -preset veryfast -crf 17 hook-a1-01-a-0-67-1.mp4"
+    },
+    {
+      "t": 1796800104.4130418,
+      "stage": "edit",
+      "kind": "bash",
+      "detail": "ffmpeg -i hook-a1-01-b.mp4 -an -vf fps=30,scale=1080:1920:force_original_aspect_ratio=increase:flags=l... -frames:v 66 -c:v libx264 -preset veryfast -crf 17 hook-a1-01-b-0-66-1.mp4"
+    },
+    {
+      "t": 1796800105.305424,
+      "stage": "edit",
+      "kind": "bash",
+      "detail": "ffmpeg -i angle1-01-mistake-a.mp4 -an -vf fps=30,scale=1080:1920:force_original_aspect_ratio=increase:flags=l... -frames:v 50 -c:v libx264 -preset veryfast -crf 17 angle1-01-mistake-a-0-50-1.mp4"
+    },
+    {
+      "t": 1796800105.928833,
+      "stage": "edit",
+      "kind": "bash",
+      "detail": "ffmpeg -i angle1-01-mistake-b.mp4 -an -vf fps=30,scale=1080:1920:force_original_aspect_ratio=increase:flags=l... -frames:v 50 -c:v libx264 -preset veryfast -crf 17 angle1-01-mistake-b-0-50-1.mp4"
+    },
+    {
+      "t": 1796800106.4878716,
+      "stage": "edit",
+      "kind": "bash",
+      "detail": "ffmpeg -i angle1-02-root-a.mp4 -an -vf fps=30,scale=1080:1920:force_original_aspect_ratio=increase:flags=l... -frames:v 52 -c:v libx264 -preset veryfast -crf 17 angle1-02-root-a-0-52-1.mp4"
+    },
+    {
+      "t": 1796800107.0985572,
+      "stage": "edit",
+      "kind": "bash",
+      "detail": "ffmpeg -i angle1-02-root-b.mp4 -an -vf fps=30,scale=1080:1920:force_original_aspect_ratio=increase:flags=l... -frames:v 52 -c:v libx264 -preset veryfast -crf 17 angle1-02-root-b-0-52-1.mp4"
+    },
+    {
+      "t": 1796800107.7201602,
+      "stage": "edit",
+      "kind": "bash",
+      "detail": "ffmpeg -i angle1-03-root-a.mp4 -an -vf fps=30,scale=1080:1920:force_original_aspect_ratio=increase:flags=l... -frames:v 55 -c:v libx264 -preset veryfast -crf 17 angle1-03-root-a-0-55-1.mp4"
+    },
+    {
+      "t": 1796800108.3334858,
+      "stage": "edit",
+      "kind": "bash",
+      "detail": "ffmpeg -i angle1-03-root-b.mp4 -an -vf fps=30,scale=1080:1920:force_original_aspect_ratio=increase:flags=l... -frames:v 55 -c:v libx264 -preset veryfast -crf 17 angle1-03-root-b-0-55-1.mp4"
+    },
+    {
+      "t": 1796800109.052671,
+      "stage": "edit",
+      "kind": "bash",
+      "detail": "ffmpeg -i angle1-04-demo-a.mp4 -an -vf fps=30,scale=1080:1920:force_original_aspect_ratio=increase:flags=l... -frames:v 50 -c:v libx264 -preset veryfast -crf 17 angle1-04-demo-a-0-50-1.mp4"
+    },
+    {
+      "t": 1796800109.7211654,
+      "stage": "edit",
+      "kind": "bash",
+      "detail": "ffmpeg -i angle1-04-demo-b.mp4 -an -vf fps=30,scale=1080:1920:force_original_aspect_ratio=increase:flags=l... -frames:v 50 -c:v libx264 -preset veryfast -crf 17 angle1-04-demo-b-0-50-1.mp4"
+    },
+    {
+      "t": 1796800110.3473594,
+      "stage": "edit",
+      "kind": "bash",
+      "detail": "ffmpeg -i angle1-05-demo-a.mp4 -an -vf fps=30,scale=1080:1920:force_original_aspect_ratio=increase:flags=l... -frames:v 56 -c:v libx264 -preset veryfast -crf 17 angle1-05-demo-a-0-56-1.mp4"
+    },
+    {
+      "t": 1796800111.1049998,
+      "stage": "edit",
+      "kind": "bash",
+      "detail": "ffmpeg -i angle1-05-demo-b.mp4 -an -vf fps=30,scale=1080:1920:force_original_aspect_ratio=increase:flags=l... -frames:v 56 -c:v libx264 -preset veryfast -crf 17 angle1-05-demo-b-0-56-1.mp4"
+    },
+    {
+      "t": 1796800111.7890232,
+      "stage": "edit",
+      "kind": "bash",
+      "detail": "ffmpeg -i angle1-06-cta-a.mp4 -an -vf fps=30,scale=1080:1920:force_original_aspect_ratio=increase:flags=l... -frames:v 55 -c:v libx264 -preset veryfast -crf 17 angle1-06-cta-a-0-55-1.mp4"
+    },
+    {
+      "t": 1796800112.3926797,
+      "stage": "edit",
+      "kind": "bash",
+      "detail": "ffmpeg -i angle1-06-cta-b.mp4 -an -vf fps=30,scale=1080:1920:force_original_aspect_ratio=increase:flags=l... -frames:v 55 -c:v libx264 -preset veryfast -crf 17 angle1-06-cta-b-0-55-1.mp4"
+    },
+    {
+      "t": 1796800113.0467548,
+      "stage": "edit",
+      "kind": "bash",
+      "detail": "ffmpeg -f concat -safe 0 -i list.txt -c copy -movflags +faststart clean.mp4"
+    },
+    {
+      "t": 1796800113.3263166,
+      "stage": "edit",
+      "kind": "bash",
+      "detail": "ffmpeg -i hook-a1-01.wav -i angle1-01-mistake.wav -i angle1-02-root.wav -i angle1-03-root.wav -i angle1-04-demo.wav -i angle1-05-demo.wav -i angle1-06-cta.wav -filter_complex [0:a]apad,atrim=0:4.433333[a0];[1:a]apad,atrim=0:3.333333[a1];[2:a]... -map [v] voice.wav"
+    },
+    {
+      "t": 1796800113.497284,
+      "stage": "edit",
+      "kind": "bash",
+      "detail": "ffmpeg -i voice.wav -stream_loop -1 -i music.mp3 -filter_complex [1:a]aresample=48000,loudnorm=I=-16:TP=-2,aresample=48000,volume=0.... -map [o] music.wav"
+    },
+    {
+      "t": 1796800114.2286618,
+      "stage": "edit",
+      "kind": "bash",
+      "detail": "ffmpeg -i click.mp3 -filter_complex anullsrc=r=48000:cl=stereo,atrim=0:25.633333[z];[0:a]aresample=4800... -map [o] sfx.wav"
+    },
+    {
+      "t": 1796800114.3729439,
+      "stage": "edit",
+      "kind": "bash",
+      "detail": "ffmpeg -i voice.wav -i music.wav -i sfx.wav -filter_complex amix=inputs=3:duration=first:normalize=0[o] -map [o] raw.wav"
+    },
+    {
+      "t": 1796800114.7562828,
+      "stage": "edit",
+      "kind": "bash",
+      "detail": "ffmpeg -i voice.wav -af volume=4.40dB,alimiter=limit=0.84:level=0 -ar 48000 -ac 2 -c:a aac -b:a 192k voice.m4a"
+    },
+    {
+      "t": 1796800115.6519861,
+      "stage": "edit",
+      "kind": "bash",
+      "detail": "ffmpeg -i music.wav -af volume=4.40dB,alimiter=limit=0.84:level=0 -ar 48000 -ac 2 -c:a aac -b:a 192k music.m4a"
+    },
+    {
+      "t": 1796800116.5279953,
+      "stage": "edit",
+      "kind": "bash",
+      "detail": "ffmpeg -i sfx.wav -af volume=4.40dB,alimiter=limit=0.84:level=0 -ar 48000 -ac 2 -c:a aac -b:a 192k sfx.m4a"
+    },
+    {
+      "t": 1796800116.782279,
+      "stage": "edit",
+      "kind": "bash",
+      "detail": "ffmpeg -i raw.wav -af volume=4.40dB,alimiter=limit=0.84:level=0 -ar 48000 -ac 2 -c:a aac -b:a 192k mix.m4a"
+    },
+    {
+      "t": 1796800117.6620271,
+      "stage": "edit",
+      "kind": "bash",
+      "detail": "ffmpeg -i clean.mp4 -i mix.m4a -filter_complex [0:v]null,setsar=1,ass=c.ass,format=yuv420p[v] -map [v] -map 1:a -c:v libx264 -preset faster -crf 19 -c:a copy -movflags +faststart A_9x16.mp4"
+    },
+    {
+      "t": 1796800129.8542545,
+      "stage": "edit",
+      "kind": "bash",
+      "detail": "ffmpeg -i clean.mp4 -i mix.m4a -filter_complex [0:v]crop=1080:1350:0:285,setsar=1,ass=c.ass,format=yuv420p[v] -map [v] -map 1:a -c:v libx264 -preset faster -crf 19 -c:a copy -movflags +faststart A_4x5.mp4"
+    },
+    {
+      "t": 1796800139.9408648,
+      "stage": "edit",
+      "kind": "bash",
+      "detail": "ffmpeg -i hook-a1-02-a.mp4 -an -vf fps=30,scale=1080:1920:force_original_aspect_ratio=increase:flags=l... -frames:v 42 -c:v libx264 -preset veryfast -crf 17 hook-a1-02-a-0-42-1.mp4"
+    },
+    {
+      "t": 1796800140.7901328,
+      "stage": "edit",
+      "kind": "bash",
+      "detail": "ffmpeg -i hook-a1-02-b.mp4 -an -vf fps=30,scale=1080:1920:force_original_aspect_ratio=increase:flags=l... -frames:v 41 -c:v libx264 -preset veryfast -crf 17 hook-a1-02-b-0-41-1.mp4"
+    },
+    {
+      "t": 1796800141.9219868,
+      "stage": "edit",
+      "kind": "bash",
+      "detail": "ffmpeg -f concat -safe 0 -i list.txt -c copy -movflags +faststart clean.mp4"
+    },
+    {
+      "t": 1796800142.2529721,
+      "stage": "edit",
+      "kind": "bash",
+      "detail": "ffmpeg -i hook-a1-02.wav -i angle1-01-mistake.wav -i angle1-02-root.wav -i angle1-03-root.wav -i angle1-04-demo.wav -i angle1-05-demo.wav -i angle1-06-cta.wav -filter_complex [0:a]apad,atrim=0:2.766667[a0];[1:a]apad,atrim=0:3.333333[a1];[2:a]... -map [v] voice.wav"
+    },
+    {
+      "t": 1796800142.5197856,
+      "stage": "edit",
+      "kind": "bash",
+      "detail": "ffmpeg -i voice.wav -stream_loop -1 -i music.mp3 -filter_complex [1:a]aresample=48000,loudnorm=I=-16:TP=-2,aresample=48000,volume=0.... -map [o] music.wav"
+    },
+    {
+      "t": 1796800143.5320792,
+      "stage": "edit",
+      "kind": "bash",
+      "detail": "ffmpeg -i click.mp3 -filter_complex anullsrc=r=48000:cl=stereo,atrim=0:23.966667[z];[0:a]aresample=4800... -map [o] sfx.wav"
+    },
+    {
+      "t": 1796800143.6659794,
+      "stage": "edit",
+      "kind": "bash",
+      "detail": "ffmpeg -i voice.wav -i music.wav -i sfx.wav -filter_complex amix=inputs=3:duration=first:normalize=0[o] -map [o] raw.wav"
+    },
+    {
+      "t": 1796800144.0749905,
+      "stage": "edit",
+      "kind": "bash",
+      "detail": "ffmpeg -i voice.wav -af volume=4.20dB,alimiter=limit=0.84:level=0 -ar 48000 -ac 2 -c:a aac -b:a 192k voice.m4a"
+    },
+    {
+      "t": 1796800144.9229565,
+      "stage": "edit",
+      "kind": "bash",
+      "detail": "ffmpeg -i music.wav -af volume=4.20dB,alimiter=limit=0.84:level=0 -ar 48000 -ac 2 -c:a aac -b:a 192k music.m4a"
+    },
+    {
+      "t": 1796800145.743533,
+      "stage": "edit",
+      "kind": "bash",
+      "detail": "ffmpeg -i sfx.wav -af volume=4.20dB,alimiter=limit=0.84:level=0 -ar 48000 -ac 2 -c:a aac -b:a 192k sfx.m4a"
+    },
+    {
+      "t": 1796800146.0773923,
+      "stage": "edit",
+      "kind": "bash",
+      "detail": "ffmpeg -i raw.wav -af volume=4.20dB,alimiter=limit=0.84:level=0 -ar 48000 -ac 2 -c:a aac -b:a 192k mix.m4a"
+    },
+    {
+      "t": 1796800146.9830627,
+      "stage": "edit",
+      "kind": "bash",
+      "detail": "ffmpeg -i clean.mp4 -i mix.m4a -filter_complex [0:v]null,setsar=1,ass=c.ass,format=yuv420p[v] -map [v] -map 1:a -c:v libx264 -preset faster -crf 19 -c:a copy -movflags +faststart B_9x16.mp4"
+    },
+    {
+      "t": 1796800158.5247114,
+      "stage": "edit",
+      "kind": "bash",
+      "detail": "ffmpeg -i clean.mp4 -i mix.m4a -filter_complex [0:v]crop=1080:1350:0:285,setsar=1,ass=c.ass,format=yuv420p[v] -map [v] -map 1:a -c:v libx264 -preset faster -crf 19 -c:a copy -movflags +faststart B_4x5.mp4"
+    },
+    {
+      "t": 1796800168.179478,
+      "stage": "edit",
+      "kind": "bash",
+      "detail": "ffmpeg -i hook-a1-03-a.mp4 -an -vf fps=30,scale=1080:1920:force_original_aspect_ratio=increase:flags=l... -frames:v 45 -c:v libx264 -preset veryfast -crf 17 hook-a1-03-a-0-45-1.mp4"
+    },
+    {
+      "t": 1796800169.6981165,
+      "stage": "edit",
+      "kind": "bash",
+      "detail": "ffmpeg -i hook-a1-03-b.mp4 -an -vf fps=30,scale=1080:1920:force_original_aspect_ratio=increase:flags=l... -frames:v 45 -c:v libx264 -preset veryfast -crf 17 hook-a1-03-b-0-45-1.mp4"
+    },
+    {
+      "t": 1796800170.6577027,
+      "stage": "edit",
+      "kind": "bash",
+      "detail": "ffmpeg -f concat -safe 0 -i list.txt -c copy -movflags +faststart clean.mp4"
+    },
+    {
+      "t": 1796800171.0597055,
+      "stage": "edit",
+      "kind": "bash",
+      "detail": "ffmpeg -i hook-a1-03.wav -i angle1-01-mistake.wav -i angle1-02-root.wav -i angle1-03-root.wav -i angle1-04-demo.wav -i angle1-05-demo.wav -i angle1-06-cta.wav -filter_complex [0:a]apad,atrim=0:3.000000[a0];[1:a]apad,atrim=0:3.333333[a1];[2:a]... -map [v] voice.wav"
+    },
+    {
+      "t": 1796800171.5069072,
+      "stage": "edit",
+      "kind": "bash",
+      "detail": "ffmpeg -i voice.wav -stream_loop -1 -i music.mp3 -filter_complex [1:a]aresample=48000,loudnorm=I=-16:TP=-2,aresample=48000,volume=0.... -map [o] music.wav"
+    },
+    {
+      "t": 1796800173.3141656,
+      "stage": "edit",
+      "kind": "bash",
+      "detail": "ffmpeg -i click.mp3 -filter_complex anullsrc=r=48000:cl=stereo,atrim=0:24.200000[z];[0:a]aresample=4800... -map [o] sfx.wav"
+    },
+    {
+      "t": 1796800173.4898262,
+      "stage": "edit",
+      "kind": "bash",
+      "detail": "ffmpeg -i voice.wav -i music.wav -i sfx.wav -filter_complex amix=inputs=3:duration=first:normalize=0[o] -map [o] raw.wav"
+    },
+    {
+      "t": 1796800173.8639574,
+      "stage": "edit",
+      "kind": "bash",
+      "detail": "ffmpeg -i voice.wav -af volume=4.30dB,alimiter=limit=0.84:level=0 -ar 48000 -ac 2 -c:a aac -b:a 192k voice.m4a"
+    },
+    {
+      "t": 1796800174.9031286,
+      "stage": "edit",
+      "kind": "bash",
+      "detail": "ffmpeg -i music.wav -af volume=4.30dB,alimiter=limit=0.84:level=0 -ar 48000 -ac 2 -c:a aac -b:a 192k music.m4a"
+    },
+    {
+      "t": 1796800175.4840803,
+      "stage": "edit",
+      "kind": "bash",
+      "detail": "ffmpeg -i sfx.wav -af volume=4.30dB,alimiter=limit=0.84:level=0 -ar 48000 -ac 2 -c:a aac -b:a 192k sfx.m4a"
+    },
+    {
+      "t": 1796800175.6316469,
+      "stage": "edit",
+      "kind": "bash",
+      "detail": "ffmpeg -i raw.wav -af volume=4.30dB,alimiter=limit=0.84:level=0 -ar 48000 -ac 2 -c:a aac -b:a 192k mix.m4a"
+    },
+    {
+      "t": 1796800176.1764526,
+      "stage": "edit",
+      "kind": "bash",
+      "detail": "ffmpeg -i clean.mp4 -i mix.m4a -filter_complex [0:v]null,setsar=1,ass=c.ass,format=yuv420p[v] -map [v] -map 1:a -c:v libx264 -preset faster -crf 19 -c:a copy -movflags +faststart C_9x16.mp4"
+    },
+    {
+      "t": 1796800185.8241951,
+      "stage": "edit",
+      "kind": "bash",
+      "detail": "ffmpeg -i clean.mp4 -i mix.m4a -filter_complex [0:v]crop=1080:1350:0:285,setsar=1,ass=c.ass,format=yuv420p[v] -map [v] -map 1:a -c:v libx264 -preset faster -crf 19 -c:a copy -movflags +faststart C_4x5.mp4"
+    },
+    {
+      "t": 1796800192.9286244,
+      "stage": "edit",
+      "kind": "write",
+      "detail": "demo-c012-the-pedicure-gave-up-on-me-9/renders/index.json"
+    },
+    {
+      "t": 1796800201.6441953,
+      "stage": "review",
+      "kind": "write",
+      "detail": "demo-c012-the-pedicure-gave-up-on-me-9/review.md"
+    },
+    {
+      "t": 1796800201.6578953,
+      "stage": "review",
+      "kind": "bash",
+      "detail": "ffmpeg -ss 0.000 -i A_9x16.mp4 -ss 1.117 -i A_9x16.mp4 -ss 3.333 -i A_9x16.mp4 -ss 5.266 -i A_9x16.mp4 -ss 6.933 -i A_9x16.mp4 -ss 8.633 -i A_9x16.mp4 -ss 10.367 -i A_9x16.mp4 -ss 12.149 -i A_9x16.mp4 -ss 13.983 -i A_9x16.mp4 -ss 15.734 -i A_9x16.mp4 -ss 17.401 -i A_9x16.mp4 -ss 19.166 -i A_9x16.mp4"
+    },
+    {
+      "t": 1796800204.305504,
+      "stage": "review",
+      "kind": "bash",
+      "detail": "ffmpeg -ss 0.000 -i B_9x16.mp4 -ss 0.700 -i B_9x16.mp4 -ss 2.083 -i B_9x16.mp4 -ss 3.600 -i B_9x16.mp4 -ss 5.266 -i B_9x16.mp4 -ss 6.966 -i B_9x16.mp4 -ss 8.700 -i B_9x16.mp4 -ss 10.483 -i B_9x16.mp4 -ss 12.316 -i B_9x16.mp4 -ss 14.067 -i B_9x16.mp4 -ss 15.734 -i B_9x16.mp4 -ss 17.500 -i B_9x16.mp4 "
+    },
+    {
+      "t": 1796800206.8383749,
+      "stage": "review",
+      "kind": "bash",
+      "detail": "ffmpeg -ss 0.000 -i C_9x16.mp4 -ss 0.750 -i C_9x16.mp4 -ss 2.250 -i C_9x16.mp4 -ss 3.833 -i C_9x16.mp4 -ss 5.500 -i C_9x16.mp4 -ss 7.200 -i C_9x16.mp4 -ss 8.934 -i C_9x16.mp4 -ss 10.716 -i C_9x16.mp4 -ss 12.549 -i C_9x16.mp4 -ss 14.301 -i C_9x16.mp4 -ss 15.966 -i C_9x16.mp4 -ss 17.733 -i C_9x16.mp4 "
+    },
+    {
+      "t": 1796800209.5750735,
+      "stage": "review",
+      "kind": "write",
+      "detail": "demo-c012-the-pedicure-gave-up-on-me-9/renders/A/qa.md"
+    },
+    {
+      "t": 1796800209.7409265,
+      "stage": "review",
+      "kind": "write",
+      "detail": "demo-c012-the-pedicure-gave-up-on-me-9/renders/B/qa.md"
+    },
+    {
+      "t": 1796800209.889897,
+      "stage": "review",
+      "kind": "write",
+      "detail": "demo-c012-the-pedicure-gave-up-on-me-9/renders/C/qa.md"
+    },
+    {
+      "t": 1796800218.0124462,
+      "stage": "report",
+      "kind": "write",
+      "detail": "demo-c012-the-pedicure-gave-up-on-me-9/report.md"
+    },
+    {
+      "t": 1796800218.0224512,
+      "stage": "report",
+      "kind": "write",
+      "detail": "demo-c012-the-pedicure-gave-up-on-me-9/clickup.md"
+    }
+  ]
+}

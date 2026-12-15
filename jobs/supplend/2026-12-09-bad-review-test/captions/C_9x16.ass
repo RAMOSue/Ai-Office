@@ -1,0 +1,34 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, OutlineColour, BackColour, Bold, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: C,Arial Black,88,&H00FFFFFF,&H00000000,&H80000000,0,1,7,0,2,77,77,557,1
+Style: N,Arial,40,&H00FFFFFF,&H00000000,&H80000000,0,1,3,0,2,77,77,505,1
+
+[Events]
+Format: Layer, Start, End, Style, Text
+Dialogue: 0,0:00:00.04,0:00:01.51,C,Al van alles geprobeerd
+Dialogue: 0,0:00:01.51,0:00:03.04,C,tegen je kalknagel?
+Dialogue: 0,0:00:03.04,0:00:04.49,C,Veel mensen smeren een
+Dialogue: 0,0:00:04.49,0:00:05.33,C,paar weken en
+Dialogue: 0,0:00:05.33,0:00:06.37,C,stoppen dan.
+Dialogue: 0,0:00:06.37,0:00:07.28,C,Maar een nagel
+Dialogue: 0,0:00:07.28,0:00:08.56,C,groeit langzaam,
+Dialogue: 0,0:00:08.56,0:00:09.84,C,vanuit de wortel.
+Dialogue: 0,0:00:09.84,0:00:11.30,C,Een hele teennagel doet
+Dialogue: 0,0:00:11.30,0:00:12.33,C,daar acht tot tien
+Dialogue: 0,0:00:12.33,0:00:13.51,C,maanden over.
+Dialogue: 0,0:00:13.51,0:00:14.13,C,Klik,
+Dialogue: 0,0:00:14.13,0:00:14.83,C,draai,
+Dialogue: 0,0:00:14.83,0:00:15.76,C,en een dun laagje
+Dialogue: 0,0:00:15.76,0:00:16.84,C,op de nagel.
+Dialogue: 0,0:00:16.84,0:00:18.17,C,Tot aan de nagelriem.
+Dialogue: 0,0:00:19.07,0:00:20.57,C,Twee keer per dag.
+Dialogue: 0,0:00:20.57,0:00:21.77,C,Bekijk via de link
+Dialogue: 0,0:00:21.77,0:00:22.63,C,hoeveel pennen jij
+Dialogue: 0,0:00:22.63,0:00:23.41,C,nodig hebt.

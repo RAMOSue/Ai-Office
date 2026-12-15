@@ -1,0 +1,105 @@
+{
+  "matched": [
+    {
+      "n": 2,
+      "clip": "l1-b",
+      "need": "Coffee mug with steam on a wooden kitchen table",
+      "seconds": 1.27,
+      "file": "footage/clip1.mp4",
+      "in": 0.0,
+      "out": 2.5,
+      "description": "Flat cartoon drawing of a white mug of dark coffee with three steam lines, on a brown wooden table against a beige wall; medium shot, straight-on eye level, flat even light, mug centered just below the middle of a vertical frame, looks like a slow push-in (check in player). Usable as calm morning or break b-roll, or a soft hook visual; no people, text or logos.",
+      "fit": 0.83,
+      "result": "matched",
+      "reason": "83% of the wanted words are in the description"
+    },
+    {
+      "n": 3,
+      "clip": "l2-a",
+      "need": "Green plant in a pot on a windowsill",
+      "seconds": 0.87,
+      "file": "footage/pen-closeup.mp4",
+      "in": 0.0,
+      "out": 2.5,
+      "description": "Flat cartoon drawing of a green plant in an orange-brown pot on a white windowsill, in front of a four-pane window with light blue sky, on a pale cream wall; medium shot, straight-on eye level, flat even daylight, pot and window in the upper-middle of a vertical frame with empty wall below, looks like a slow push-in (check in player). Usable as calm home or growth b-roll, with room for text in the lower third; no pen, product, people, text or logos are visible.",
+      "fit": 1.0,
+      "result": "matched",
+      "reason": "100% of the wanted words are in the description"
+    },
+    {
+      "n": 6,
+      "clip": "l4-a",
+      "need": "Beach with blue sea, sand and the sun in the sky",
+      "seconds": 1.17,
+      "file": "footage/clip4.mp4",
+      "in": 0.0,
+      "out": 2.1,
+      "description": "Flat cartoon drawing of an empty beach by day: blue sky with a yellow sun top right, a dark blue sea band with white wave lines across the middle, and sand in the lower half; wide shot, straight-on eye level, bright flat daylight, horizon a little below center of a vertical frame, looks like a slow push-in (check in player). Usable as holiday or free-time b-roll, or a day half of a day-to-night contrast; no people, text or logos.",
+      "fit": 1.0,
+      "result": "matched",
+      "reason": "100% of the wanted words are in the description"
+    },
+    {
+      "n": 7,
+      "clip": "l4-b",
+      "need": "City street at night with lit windows and the moon",
+      "seconds": 1.13,
+      "file": "footage/clip4.mp4",
+      "in": 2.1,
+      "out": 4.2,
+      "description": "Flat cartoon drawing of a city skyline at night: dark buildings with yellow lit windows, a pale moon top right in a dark navy sky, and a grey road with a white line at the bottom; wide shot, straight-on eye level, dark night scene lit only by the windows, buildings fill the lower two thirds of a vertical frame, buildings cropped at the right edge, looks like a slow push-in (check in player). Usable as late-night, long-hours or busy-city b-roll, or a problem beat; hard cut from the beach at 2.1 s.",
+      "fit": 0.83,
+      "result": "matched",
+      "reason": "83% of the wanted words are in the description"
+    }
+  ],
+  "uncertain": [
+    {
+      "n": 4,
+      "clip": "l2-b",
+      "need": "Person typing on a laptop at a desk",
+      "seconds": 0.83,
+      "file": "footage/clip3.mp4",
+      "in": 0.0,
+      "out": 2.5,
+      "description": "Flat cartoon drawing of an open laptop on a grey desk, its screen showing a blue bar chart that rises left to right, against a light grey wall; medium shot, straight-on eye level, flat even light, laptop centered in the middle of a vertical frame, looks like a slow push-in (check in player). Usable as work or growth b-roll; the chart has no numbers or labels, so it shows no real result and must not be used as proof.",
+      "fit": 0.5,
+      "result": "uncertain",
+      "reason": "only 50% of the wanted words are in the description. Runard decides"
+    }
+  ],
+  "missing": [
+    {
+      "n": 1,
+      "clip": "l1-talk",
+      "need": "Creator talks to the camera and holds the pen up next to their face, kitchen in the background",
+      "seconds": 1.3,
+      "result": "missing",
+      "reason": "no described shot fits (best 12%)",
+      "closest": {
+        "file": "footage/pen-closeup.mp4",
+        "in": 0.0,
+        "out": 2.5,
+        "description": "Flat cartoon drawing of a green plant in an orange-brown pot on a white windowsill, in front of a four-pane window with light blue sky, on a pale cream wall; medium shot, straight-on eye level, flat even daylight, pot and window in the upper-middle of a vertical frame with empty wall below, looks like a slow push-in (check in player). Usable as calm home or growth b-roll, with room for text in the lower third; no pen, product, people, text or logos are visible.",
+        "fit": 0.12
+      }
+    },
+    {
+      "n": 5,
+      "clip": "l3-a",
+      "need": "Close-up: a hand clicks the pen twice, then brushes the tip over a toenail",
+      "seconds": 1.67,
+      "result": "missing",
+      "reason": "no described shot fits (best 14%)",
+      "closest": {
+        "file": "footage/pen-closeup.mp4",
+        "in": 0.0,
+        "out": 2.5,
+        "description": "Flat cartoon drawing of a green plant in an orange-brown pot on a white windowsill, in front of a four-pane window with light blue sky, on a pale cream wall; medium shot, straight-on eye level, flat even daylight, pot and window in the upper-middle of a vertical frame with empty wall below, looks like a slow push-in (check in player). Usable as calm home or growth b-roll, with room for text in the lower third; no pen, product, people, text or logos are visible.",
+        "fit": 0.14
+      }
+    }
+  ],
+  "edit": [],
+  "not_described": []
+}

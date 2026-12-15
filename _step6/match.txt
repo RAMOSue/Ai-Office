@@ -1,0 +1,9 @@
+4 matched, 1 uncertain (Runard decides), 2 missing, 0 made in the edit. See match.md
+MISSING: #01 l1-talk: no described shot fits (best 12%)
+MATCHED: #02 l1-b: footage/clip1.mp4 0.0-2.5s, 83% of the wanted words are in the description
+MATCHED: #03 l2-a: footage/pen-closeup.mp4 0.0-2.5s, 100% of the wanted words are in the description
+UNCERTAIN: #04 l2-b: footage/clip3.mp4 0.0-2.5s, only 50% of the wanted words are in the description. Runard decides
+MISSING: #05 l3-a: no described shot fits (best 14%)
+MATCHED: #06 l4-a: footage/clip4.mp4 0.0-2.1s, 100% of the wanted words are in the description
+MATCHED: #07 l4-b: footage/clip4.mp4 2.1-4.2s, 83% of the wanted words are in the description
+needed-clips.md: 2 full cards

@@ -1,0 +1,73 @@
+diff -r _step1/before/run/hooks.md _step1/after/run/hooks.md
+3c3
+< Tick [x] the hooks you want made. Each ticked hook becomes one ad on the same body. Only the Dutch is spoken. Then run: python agent.py continue demo-c012-the-pedicure-gave-up-on-me
+---
+> Tick [x] the hooks you want made. Each ticked hook becomes one ad on the same body. Only the Dutch is spoken. Then run: python agent.py continue demo-c012-the-pedicure-gave-up-on-me-2
+diff -r _step1/before/run/renders/A/project.json _step1/after/run/renders/A/project.json
+2c2
+<   "name": "demo-c012-the-pedicure-gave-up-on-me A",
+---
+>   "name": "demo-c012-the-pedicure-gave-up-on-me-2 A",
+diff -r _step1/before/run/renders/A/qa.md _step1/after/run/renders/A/qa.md
+19c19
+< After you looked or listened: python agent.py qa demo-c012-the-pedicure-gave-up-on-me A nail=pass pen=pass voice=pass safe=pass
+---
+> After you looked or listened: python agent.py qa demo-c012-the-pedicure-gave-up-on-me-2 A nail=pass pen=pass voice=pass safe=pass
+diff -r _step1/before/run/renders/B/project.json _step1/after/run/renders/B/project.json
+2c2
+<   "name": "demo-c012-the-pedicure-gave-up-on-me B",
+---
+>   "name": "demo-c012-the-pedicure-gave-up-on-me-2 B",
+diff -r _step1/before/run/renders/B/qa.md _step1/after/run/renders/B/qa.md
+19c19
+< After you looked or listened: python agent.py qa demo-c012-the-pedicure-gave-up-on-me B nail=pass pen=pass voice=pass safe=pass
+---
+> After you looked or listened: python agent.py qa demo-c012-the-pedicure-gave-up-on-me-2 B nail=pass pen=pass voice=pass safe=pass
+diff -r _step1/before/run/renders/C/project.json _step1/after/run/renders/C/project.json
+2c2
+<   "name": "demo-c012-the-pedicure-gave-up-on-me C",
+---
+>   "name": "demo-c012-the-pedicure-gave-up-on-me-2 C",
+diff -r _step1/before/run/renders/C/qa.md _step1/after/run/renders/C/qa.md
+19c19
+< After you looked or listened: python agent.py qa demo-c012-the-pedicure-gave-up-on-me C nail=pass pen=pass voice=pass safe=pass
+---
+> After you looked or listened: python agent.py qa demo-c012-the-pedicure-gave-up-on-me-2 C nail=pass pen=pass voice=pass safe=pass
+diff -r _step1/before/run/renders/index.json _step1/after/run/renders/index.json
+117c117
+<       "hash": "a9c369598814c29e6f4d"
+---
+>       "hash": "69aef30bedbd8532f38e"
+233c233
+<       "hash": "c5642cb255a18e53e003"
+---
+>       "hash": "51e208cab9aac16596e7"
+349c349
+<       "hash": "4e6b1755473020a58ebc"
+---
+>       "hash": "81dedaf3dbe14c9c042e"
+diff -r _step1/before/run/report.md _step1/after/run/report.md
+28c28
+< - The pen click is a stand-in sound. Talk to: DJ dawg (Audio Producer) through Runard. Record the real Pen 2.0 click and save it as brand/assets/click.wav
+---
+> - The pen click is a stand-in sound. Talk to: DJ dawg (Audio Producer) through Runard. Record the real Pen 2.0 click and save it as clients/supplend/assets/click.wav
+30c30
+< - 2 AI shots need a still you approve before they can be animated. Talk to: Jaybee (Visual Director) through Runard. Make the stills from shots.md, save them in stills/, then: python agent.py stills demo-c012-the-pedicure-gave-up-on-me
+---
+> - 2 AI shots need a still you approve before they can be animated. Talk to: Jaybee (Visual Director) through Runard. Make the stills from shots.md, save them in stills/, then: python agent.py stills demo-c012-the-pedicure-gave-up-on-me-2
+diff -r _step1/before/run/scripts.md _step1/after/run/scripts.md
+3c3
+< Each ad opens with a ticked hook from hooks.md, then one of these. Only the Dutch before | EN: is spoken and captioned. Edit freely, then run: python agent.py continue demo-c012-the-pedicure-gave-up-on-me
+---
+> Each ad opens with a ticked hook from hooks.md, then one of these. Only the Dutch before | EN: is spoken and captioned. Edit freely, then run: python agent.py continue demo-c012-the-pedicure-gave-up-on-me-2
+diff -r _step1/before/run/shots.md _step1/after/run/shots.md
+7c7
+< Keep nail and pen between y 285 and about 1000. Captions sit below that, and 4:5 cuts off everything outside 285 to 1635. Guide: brand/safe-zone.png
+---
+> Keep nail and pen between y 285 and about 1000. Captions sit below that, and 4:5 cuts off everything outside 285 to 1635. Guide: clients/supplend/assets/safe-zone.png
+55,56c55,56
+< Nano Banana Pro, 9:16, 1k. For pen shots add the Pen 2.0 packshot as reference. Save each one in stills/ under its name, look at it, then run: python agent.py stills demo-c012-the-pedicure-gave-up-on-me
+< That logs one take per still. Log extra takes and anything else you make by hand: python agent.py spent demo-c012-the-pedicure-gave-up-on-me nano_banana_pro 2 4
+---
+> Nano Banana Pro, 9:16, 1k. For pen shots add the Pen 2.0 packshot as reference. Save each one in stills/ under its name, look at it, then run: python agent.py stills demo-c012-the-pedicure-gave-up-on-me-2
+> That logs one take per still. Log extra takes and anything else you make by hand: python agent.py spent demo-c012-the-pedicure-gave-up-on-me-2 nano_banana_pro 2 4

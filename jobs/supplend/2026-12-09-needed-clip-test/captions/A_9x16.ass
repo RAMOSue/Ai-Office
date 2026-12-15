@@ -1,0 +1,21 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, OutlineColour, BackColour, Bold, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: C,Arial Black,88,&H00FFFFFF,&H00000000,&H80000000,0,1,7,0,2,77,77,557,1
+Style: N,Arial,40,&H00FFFFFF,&H00000000,&H80000000,0,1,3,0,2,77,77,505,1
+
+[Events]
+Format: Layer, Start, End, Style, Text
+Dialogue: 0,0:00:00.04,0:00:01.58,C,Een rustige ochtend,
+Dialogue: 0,0:00:01.58,0:00:02.61,C,met koffie.
+Dialogue: 0,0:00:02.61,0:00:03.43,C,Even zitten bij
+Dialogue: 0,0:00:03.43,0:00:04.31,C,het raam.
+Dialogue: 0,0:00:04.31,0:00:05.24,C,Dan de pen:
+Dialogue: 0,0:00:05.24,0:00:05.97,C,klik.
+Dialogue: 0,0:00:05.97,0:00:07.43,C,En daarna naar buiten.

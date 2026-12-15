@@ -1,0 +1,164 @@
+{
+  "clips": [
+    {
+      "file": "footage/demo-cut-a.mp4",
+      "stamp": "5f9b2a450443ed4834fc",
+      "description": "",
+      "transcript": null,
+      "scene": 0.03,
+      "duration": 25.633,
+      "shots": [
+        {
+          "in": 0.0,
+          "out": 2.233,
+          "description": "",
+          "frames": [
+            "frames/clips/demo-cut-a-a28cef/0001.jpg",
+            "frames/clips/demo-cut-a-a28cef/0002.jpg"
+          ]
+        },
+        {
+          "in": 2.233,
+          "out": 4.433,
+          "description": "",
+          "frames": [
+            "frames/clips/demo-cut-a-a28cef/0003.jpg",
+            "frames/clips/demo-cut-a-a28cef/0004.jpg"
+          ]
+        },
+        {
+          "in": 4.433,
+          "out": 7.767,
+          "description": "",
+          "frames": [
+            "frames/clips/demo-cut-a-a28cef/0005.jpg",
+            "frames/clips/demo-cut-a-a28cef/0006.jpg"
+          ]
+        },
+        {
+          "in": 7.767,
+          "out": 9.5,
+          "description": "",
+          "frames": [
+            "frames/clips/demo-cut-a-a28cef/0007.jpg"
+          ]
+        },
+        {
+          "in": 9.5,
+          "out": 11.233,
+          "description": "",
+          "frames": [
+            "frames/clips/demo-cut-a-a28cef/0008.jpg"
+          ]
+        },
+        {
+          "in": 11.233,
+          "out": 13.067,
+          "description": "",
+          "frames": [
+            "frames/clips/demo-cut-a-a28cef/0009.jpg"
+          ]
+        },
+        {
+          "in": 13.067,
+          "out": 14.9,
+          "description": "",
+          "frames": [
+            "frames/clips/demo-cut-a-a28cef/0010.jpg"
+          ]
+        },
+        {
+          "in": 14.9,
+          "out": 16.567,
+          "description": "",
+          "frames": [
+            "frames/clips/demo-cut-a-a28cef/0011.jpg"
+          ]
+        },
+        {
+          "in": 16.567,
+          "out": 18.233,
+          "description": "",
+          "frames": [
+            "frames/clips/demo-cut-a-a28cef/0012.jpg"
+          ]
+        },
+        {
+          "in": 18.233,
+          "out": 20.1,
+          "description": "",
+          "frames": [
+            "frames/clips/demo-cut-a-a28cef/0013.jpg"
+          ]
+        },
+        {
+          "in": 20.1,
+          "out": 21.967,
+          "description": "",
+          "frames": [
+            "frames/clips/demo-cut-a-a28cef/0014.jpg"
+          ]
+        },
+        {
+          "in": 21.967,
+          "out": 23.8,
+          "description": "",
+          "frames": [
+            "frames/clips/demo-cut-a-a28cef/0015.jpg"
+          ]
+        },
+        {
+          "in": 23.8,
+          "out": 25.633,
+          "description": "",
+          "frames": [
+            "frames/clips/demo-cut-a-a28cef/0016.jpg"
+          ]
+        }
+      ],
+      "sheets": [
+        "frames/clips/demo-cut-a-a28cef/sheet-01.png"
+      ]
+    },
+    {
+      "file": "footage/known-cuts.mp4",
+      "stamp": "06b36f4e1d68b9cb4ba4",
+      "description": "",
+      "transcript": null,
+      "scene": 0.3,
+      "duration": 7.52,
+      "shots": [
+        {
+          "in": 0.0,
+          "out": 2.0,
+          "description": "",
+          "frames": [
+            "frames/clips/known-cuts-79b995/0001.jpg",
+            "frames/clips/known-cuts-79b995/0002.jpg"
+          ]
+        },
+        {
+          "in": 2.0,
+          "out": 4.52,
+          "description": "",
+          "frames": [
+            "frames/clips/known-cuts-79b995/0003.jpg",
+            "frames/clips/known-cuts-79b995/0004.jpg"
+          ]
+        },
+        {
+          "in": 4.52,
+          "out": 7.52,
+          "description": "",
+          "frames": [
+            "frames/clips/known-cuts-79b995/0005.jpg",
+            "frames/clips/known-cuts-79b995/0006.jpg"
+          ]
+        }
+      ],
+      "sheets": [
+        "frames/clips/known-cuts-79b995/sheet-01.png"
+      ]
+    }
+  ]
+}
