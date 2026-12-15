@@ -6,3 +6,6 @@ __pycache__/
 usage.jsonl
 results.jsonl
 _backup/
+.vercel
+.env*
+!.env.example
