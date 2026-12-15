@@ -174,11 +174,49 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
-    def _ours(self):
-        """Only this page may use the server. Other websites open in your browser can't start jobs or approve credits."""
-        host = (self.headers.get("Host") or "").rsplit(":", 1)[0]
+    def _ours(self, require_origin=False):
+        """Allow local use or same-origin traffic on SSO-protected Vercel domains."""
+        host_header = self.headers.get("Host") or ""
+        try:
+            host = urlparse(f"//{host_header}").hostname or ""
+        except ValueError:
+            return False
+
         origin = self.headers.get("Origin")
-        return host in ("127.0.0.1", "localhost") and (not origin or urlparse(origin).netloc == self.headers.get("Host"))
+        if host in ("127.0.0.1", "localhost"):
+            if not origin:
+                return True
+            try:
+                return urlparse(origin).netloc.lower() == host_header.lower()
+            except ValueError:
+                return False
+
+        import os
+        vercel_hosts = set()
+        for key in ("VERCEL_URL", "VERCEL_PROJECT_PRODUCTION_URL", "VERCEL_BRANCH_URL"):
+            value = os.environ.get(key, "").strip()
+            if value:
+                candidate = urlparse(f"//{value}").hostname or ""
+                if candidate.endswith(".vercel.app"):
+                    vercel_hosts.add(candidate)
+        if host not in vercel_hosts:
+            return False
+        if not origin:
+            return not require_origin
+
+        try:
+            parsed_origin = urlparse(origin)
+            return (
+                parsed_origin.scheme == "https"
+                and parsed_origin.hostname == host
+                and parsed_origin.port in (None, 443)
+                and not parsed_origin.path
+                and not parsed_origin.params
+                and not parsed_origin.query
+                and not parsed_origin.fragment
+            )
+        except ValueError:
+            return False
 
     def do_GET(self):
         if not self._ours():
@@ -250,7 +288,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         u = urlparse(self.path)
-        if not self._ours():
+        if not self._ours(require_origin=True):
             return self._send(403, {"error": "not allowed"})
         try:
             body = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))) or b"{}")
